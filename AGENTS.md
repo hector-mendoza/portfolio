@@ -82,7 +82,6 @@ Home and classic routes work without Sanity. Blog returns empty when the client 
 5. Do not commit secrets. `.env.local` is gitignored; only `.env.local.example` is committed.
 6. Match existing file style (mostly `.jsx` for UI, `.ts` for Sanity/blog helpers). Avoid drive-by refactors.
 7. Preserve accessibility: focus states, reduced-motion paths (`usePrefersReducedMotion`), and meaningful `alt` text.
-8. JSON-LD must escape `<` (`components/seo/json-ld.jsx`). Reuse that helper.
 
 ## Security rules
 

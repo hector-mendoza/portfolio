@@ -1,4 +1,5 @@
-/** Renders one JSON-LD block (server component). `<` is escaped so content can never close the script tag. */
+import { jsonLdHtml } from "@/lib/site";
+
 export default function JsonLd({ data }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(data) }} />;
 }

@@ -3,6 +3,7 @@ import { ToasterProvider } from "@/components/toaster-provider";
 import ErrorBoundary from "@/components/error-boundary";
 import CuelumeProvider from "@/components/cuelume-provider";
 import SiteSpotlight from "@/components/site-spotlight";
+import JsonLd from "@/components/seo/json-ld";
 import { siteGraph } from "@/lib/site";
 import "./globals.css";
 
@@ -74,10 +75,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="mono" data-mode="light" suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph()).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={siteGraph()} />
       </head>
       <body
         className={`${outfit.variable} ${jetbrainsMono.variable} font-sans antialiased`}
