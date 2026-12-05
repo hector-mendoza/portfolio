@@ -104,6 +104,7 @@ Home and classic routes work without Sanity. Blog returns empty when the client 
 ## Testing
 
 - Unit tests live next to modules as `*.test.js` (city, sanitize helpers, etc.).
+- `lib/module-graph.test.js` fails when a file under `components/` or `lib/` is not imported from `app/`, `sanity/`, `bones/`, or `tools/`, and when a production dependency has no import. Delete the file (and the package it was the last user of) instead of leaving a screen no route renders.
 - Run `npm test` before finishing security or city changes.
 - Manual city checks: WebGL home, `?city=paris`, classic fallback, blog with/without Sanity.
 
