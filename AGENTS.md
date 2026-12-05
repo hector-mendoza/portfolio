@@ -30,13 +30,13 @@ Live: https://www.hectormendoza.me
 
 | Data | Canonical file | Consumers |
 | --- | --- | --- |
-| Person, experience, education, FAQ, JSON-LD helpers | `lib/site.js` | `/about`, SEO, `/api/agent` |
+| Person, experience, education, FAQ, JSON-LD helpers | `lib/site.js` | `/about`, `/classic`, SEO, `/api/agent` |
 | Project cards (gallery / classic / agent stacks) | `lib/projects.js` | Classic home, city landmarks, `/api/agent` |
 | City lots, districts, tram | `lib/lego-city/spec.js` + `cities/*.js` | Compiler + Three runtime |
 | Blog posts | Sanity (`sanity/schemaTypes/post.ts`) | `/blog` via `lib/blog.ts` |
 | Agent / crawler copy | `public/llms.txt` + `/api/agent` | AI crawlers |
 
-When profile or project facts change, update `lib/site.js` / `lib/projects.js` / `llms.txt` together. Prefer importing those modules over copying strings into API routes or components.
+`/classic` and `public/llms.txt` take experience, education, project names, and email from `lib/site.js`. `lib/profile-sources.test.js` fails when either copy drifts. Project cards for the city and the classic gallery are a separate list in `lib/projects.js`.
 
 ## Routes
 
