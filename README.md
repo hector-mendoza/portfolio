@@ -233,7 +233,7 @@ Open [http://localhost:3000](http://localhost:3000) for the site, [http://localh
 | Surface | Where to edit |
 | --- | --- |
 | The city: lots, colours, tram stops, card copy | `lib/lego-city/spec.js` (projects pull from `lib/projects.js`) |
-| Hero, about, projects, experience, contact | `components/` section files |
+| Classic page: hero, work, experience, contact | `components/portfolio-home.jsx` |
 | Blog posts | Sanity Studio at `/studio` |
 | Theme & design tokens | CSS variables in `app/globals.css` |
 | SEO & metadata | `app/layout.jsx` and route-level exports |
