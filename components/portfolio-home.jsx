@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/projects";
+import { EXPERIENCE, PERSON } from "@/lib/site";
 import HairlineLogo from "@/components/hairline-logo";
 import HairlineTerminal, {
   HairlineBranches,
@@ -13,14 +14,6 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import styles from "./portfolio-home.module.css";
 
 export default function PortfolioHome() {
-  const experience = [
-    ["2024—Now", "Head of Web Integrations", "UrVenue"],
-    ["2023—2024", "Web Services Developer", "UrVenue"],
-    ["2019—2023", "Office Manager & Lead Developer", "Once Interactive"],
-    ["2017—2023", "Senior Web Developer", "Once Interactive"],
-    ["2017", "Web Developer", "COPARMEX Michoacán"],
-  ];
-
   return (
     <main className={styles.page} data-portfolio-ui>
       <SiteHeader />
@@ -168,11 +161,11 @@ export default function PortfolioHome() {
           </div>
         </div>
         <div className={styles.timeline}>
-          {experience.map(([period, role, company]) => (
-            <div className={styles.role} key={`${role}-${company}`}>
-              <span>{period}</span>
-              <strong>{role}</strong>
-              <p>{company}</p>
+          {EXPERIENCE.map((job) => (
+            <div className={styles.role} key={`${job.role}-${job.org}`}>
+              <span>{job.years}</span>
+              <strong>{job.role}</strong>
+              <p>{job.org}</p>
             </div>
           ))}
         </div>
@@ -186,8 +179,8 @@ export default function PortfolioHome() {
             <br />
             worth building?
           </h2>
-          <a href="mailto:hey@hectormendoza.me">
-            hey@hectormendoza.me
+          <a href={`mailto:${PERSON.email}`}>
+            {PERSON.email}
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
