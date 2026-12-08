@@ -38,7 +38,7 @@
     "@animateicons/react": "^0.13.1",
     "@lucasmarkes/hairline": "^0.5.1",
     "@portabletext/react": "^8.0.2",
-    "@sanity/code-input": "^7.3.18",
+    "@sanity/code-input": "^8.0.0",
     "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^6.27.0",
     "boneyard-js": "^1.10.0",
