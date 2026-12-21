@@ -2,8 +2,9 @@
 #
 # Slack: .github/workflows/dependabot-slack.yml — SLACK_WEBHOOK_URL in Dependabot secrets (never commit URLs)
 #
-# Groups are limited to minor/patch so non-breaking updates can auto-merge.
-# Major bumps open as individual PRs for manual review.
+# Sanity packages and motion/framer-motion share peer ranges, so majors have to
+# land together. Those groups include major updates and stay manual.
+# Other minor/patch updates stay grouped so they can auto-merge.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -13,6 +14,15 @@ updates:
     open-pull-requests-limit: 10
     versioning-strategy: increase
     groups:
+      sanity:
+        patterns:
+          - "sanity"
+          - "@sanity/*"
+          - "next-sanity"
+      motion:
+        patterns:
+          - "motion"
+          - "framer-motion"
       production-dependencies:
         dependency-type: production
         update-types:
