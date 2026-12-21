@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { useMemo, useState } from "react";
 import BlogCard from "@/components/blog/blog-card";
 import BlogMasonryGrid from "@/components/blog/blog-masonry-grid";

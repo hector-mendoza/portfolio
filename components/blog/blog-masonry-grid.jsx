@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { formatPostDate } from "@/lib/blog";
 import { urlForImage } from "@/sanity/lib/image";
