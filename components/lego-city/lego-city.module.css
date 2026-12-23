@@ -95,6 +95,16 @@
   }
 }
 
+/* Christmas mode opens on a pale plan instead of the blue one, so the drawing runs straight into the 3D intro */
+.skeleton[data-christmas="true"] {
+  background: #edf1f2;
+}
+
+.skeleton[data-christmas="true"] svg {
+  filter: invert(1) hue-rotate(180deg) grayscale(0.55) brightness(1.12);
+  mix-blend-mode: multiply;
+}
+
 .vignette {
   position: absolute;
   inset: 0;
@@ -1439,6 +1449,145 @@
   }
 }
 
+/* ---------------------------------------------------------------- Christmas mode */
+
+.xmasToggle i {
+  font-style: normal;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.xmasToggle:focus-visible,
+.xmasBar button:focus-visible,
+.xmasSkip:focus-visible {
+  outline: 3px solid var(--lego-red);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.xmasBar {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(0.9rem, 2vw, 1.6rem);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.4rem;
+  border-radius: 999px;
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 40px rgba(11, 22, 32, 0.22), inset 0 -3px 0 var(--lego-red);
+  z-index: 5;
+}
+
+.xmasBar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.xmasBar button:hover {
+  background: rgba(242, 205, 55, 0.45);
+}
+
+.xmasBar button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.xmasTime {
+  display: inline-flex;
+  padding: 0 0.3rem;
+  border-inline: 1px solid var(--line);
+}
+
+/* everything else that lives at the bottom moves up a row */
+.shell[data-christmas="true"] :is(.navigator, .viewerBar, .hint, .enter, .talk, .stopCards) {
+  translate: 0 -4rem;
+}
+
+.xmasTitle {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.8rem 1.5rem 0.9rem;
+  border-radius: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgba(11, 22, 32, 0.22), inset 0 -4px 0 var(--lego-red);
+  font-size: clamp(1.3rem, 3.2vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 700ms ease, visibility 0s linear 700ms;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.xmasTitle[data-show="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 700ms ease;
+}
+
+.xmasTitle strong {
+  font-weight: 800;
+}
+
+.xmasTitle em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--lego-red);
+}
+
+.xmasSkip {
+  position: absolute;
+  right: clamp(0.9rem, 2vw, 1.6rem);
+  bottom: clamp(0.9rem, 2vw, 1.6rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 750;
+  cursor: pointer;
+  z-index: 7;
+}
+
+.xmasSkip .key {
+  width: auto;
+  padding: 0 0.4rem;
+  font-size: 0.66rem;
+}
+
+.skyChips button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .talk,
   .flight,
@@ -1760,5 +1909,44 @@
   .secondary {
     padding: 0.6rem 0.95rem;
     font-size: 0.82rem;
+  }
+
+  .xmasBar {
+    width: calc(100vw - 1.2rem);
+    bottom: 0.6rem;
+    justify-content: space-between;
+    gap: 0.1rem;
+    padding: 0.3rem;
+    border-radius: 18px;
+  }
+
+  .xmasBar button {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.15rem;
+    min-height: 2.9rem;
+    padding: 0.3rem 0.35rem;
+    border-radius: 13px;
+    font-size: 0.6rem;
+    line-height: 1.1;
+    white-space: normal;
+  }
+
+  .xmasTime {
+    flex: 1.5 1 0;
+    padding: 0 0.15rem;
+  }
+
+  .xmasTitle {
+    bottom: 22%;
+  }
+
+  .xmasSkip .key {
+    display: none;
+  }
+
+  .shell[data-christmas="true"] :is(.navigator, .viewerBar, .enter, .talk, .stopCards) {
+    translate: 0 -3.8rem;
   }
 }

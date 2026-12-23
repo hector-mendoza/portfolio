@@ -36,8 +36,10 @@ import {
   MoreHorizontal,
   Plane,
   ScanFace,
+  Gift,
 } from "lucide-react";
 import { resolveLandmark } from "@/lib/lego-city/content";
+import { browserStorage, CHRISTMAS_PARAM, resolveChristmas, saveChristmasChoice } from "@/lib/lego-city/christmas";
 import { CITIES, HOME_CITY, listDestinations, resolveCityId } from "@/lib/lego-city/cities";
 import { sanitizeSvgMarkup } from "@/lib/sanitize-svg";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
@@ -96,14 +98,16 @@ function skyLabel(sky) {
   if (!sky) return "Sky";
   const parts = [];
   parts.push(sky.timeMode === "live" ? sky.clock : sky.phase);
-  if (sky.weatherMode !== "live") parts.push(sky.weatherLabel);
+  if (sky.season) parts.push("Snow");
+  else if (sky.weatherMode !== "live") parts.push(sky.weatherLabel);
   else if (sky.temp != null) parts.push(`${sky.temp}°`);
   return parts.filter(Boolean).join(" · ");
 }
 
 function SkyPanel({ sky, app, onClose }) {
-  const liveLine =
-    sky.weatherMode !== "live"
+  const liveLine = sky.season
+    ? "Christmas mode: always snowing"
+    : sky.weatherMode !== "live"
       ? `${sky.weatherLabel} (preview)`
       : sky.status === "offline"
       ? `Live weather unavailable, showing the sun only`
@@ -144,13 +148,13 @@ function SkyPanel({ sky, app, onClose }) {
       <p className={styles.skyGroup}>Weather</p>
       <div className={styles.skyChips} role="group" aria-label="Weather">
         {WEATHER_CHOICES.map(([id, label, Icon]) => (
-          <button key={id} type="button" aria-pressed={sky.weatherMode === id} onClick={() => app?.setWeatherMode(id)}>
+          <button key={id} type="button" aria-pressed={sky.season ? id === "snow" : sky.weatherMode === id} disabled={sky.season} onClick={() => app?.setWeatherMode(id)}>
             {Icon && <Icon size={13} aria-hidden="true" />}
             {label}
           </button>
         ))}
       </div>
-      <p className={styles.skyFoot}>Live follows the real sun and weather in {sky.place}. Pick anything else to preview it.</p>
+      <p className={styles.skyFoot}>{sky.season ? "Turn Christmas mode off to get the live weather back. " : ""}Live follows the real sun and weather in {sky.place}. Pick anything else to preview it.</p>
     </div>
   );
 }
@@ -175,7 +179,7 @@ const HOME_POSTCARDS = [
 ];
 
 /** The city's plan drawing, inlined so its lines can be traced like a plotter pen while the bricks load. */
-function BlueprintSkeleton({ cityId, done }) {
+function BlueprintSkeleton({ cityId, done, christmas }) {
   const [markup, setMarkup] = useState("");
   useEffect(() => {
     let live = true;
@@ -191,6 +195,7 @@ function BlueprintSkeleton({ cityId, done }) {
     <div
       className={styles.skeleton}
       data-done={done ? "true" : "false"}
+      data-christmas={christmas ? "true" : undefined}
       aria-hidden="true"
       dangerouslySetInnerHTML={{ __html: markup }}
     />
@@ -359,6 +364,38 @@ function LandmarkCard({ landmark, onClose, onTravel, compact = false }) {
   );
 }
 
+/** Bottom controls while Christmas mode is on. */
+function ChristmasBar({ app, state, still }) {
+  const walking = state.mode === "walk";
+  const atHome = state.mode === "explore" && !state.santa;
+  return (
+    <nav className={styles.xmasBar} aria-label="Christmas village">
+      <button type="button" aria-pressed={atHome} onClick={() => app.christmas?.overview()}>
+        <Orbit size={16} aria-hidden="true" /> <span>Whole village</span>
+      </button>
+      <button type="button" aria-pressed={walking} onClick={() => app.setMode("walk")}>
+        <Footprints size={16} aria-hidden="true" /> <span>Take a walk</span>
+      </button>
+      <div className={styles.xmasTime} role="group" aria-label="Time of day">
+        <button type="button" aria-pressed={!state.night} onClick={() => app.setTimeMode("day")}>
+          <Sun size={16} aria-hidden="true" /> <span>Day</span>
+        </button>
+        <button type="button" aria-pressed={!!state.night} onClick={() => app.setTimeMode("night")} title="Night (N)">
+          <Moon size={16} aria-hidden="true" /> <span>Night</span>
+        </button>
+      </div>
+      <button type="button" aria-pressed={!!state.santa} onClick={() => app.christmas?.rideWithSanta()}>
+        <Gift size={16} aria-hidden="true" /> <span>Ride with Santa</span>
+      </button>
+      {!still && (
+        <button type="button" onClick={() => app.christmas?.replay()} title="Replay the opening flyover">
+          <RotateCcw size={16} aria-hidden="true" /> <span>Replay</span>
+        </button>
+      )}
+    </nav>
+  );
+}
+
 export default function LegoCity() {
   const containerRef = useRef(null);
   const minimapRef = useRef(null);
@@ -378,6 +415,8 @@ export default function LegoCity() {
   const [cityId, setCityId] = useState(null);
   const [showTravel, setShowTravel] = useState(false);
   const [flight, setFlight] = useState(null);
+  const [christmas, setChristmas] = useState(false); // what was asked for; `state.christmas` is what is on screen
+  const [christmasBusy, setChristmasBusy] = useState(false);
   const [drafted, setDrafted] = useState(false); // the blueprint stays up for a beat, even on a fast load
 
   useEffect(() => {
@@ -398,12 +437,14 @@ export default function LegoCity() {
     setStatus("loading");
     setOpen(null);
     setLandmarks([]);
+    const wantChristmas = cityId === HOME_CITY && resolveChristmas({ search: window.location.search, storage: browserStorage() });
+    setChristmas(wantChristmas);
     if (!supportsWebGL()) {
       setStatus("unsupported");
       return undefined;
     }
     import("@/lib/lego-city/three/city-app")
-      .then(({ CityApp }) => {
+      .then(async ({ CityApp }) => {
         if (cancelled || !containerRef.current) return;
         app = new CityApp(containerRef.current, {
           cityId,
@@ -416,8 +457,11 @@ export default function LegoCity() {
             if (next.open) setOpen(next.open);
           },
         });
+        // without its chunk the city simply opens in its everyday look
+        const dressed = wantChristmas && (await app.loadChristmas().catch(() => false));
+        if (cancelled) return;
         try {
-          app.init();
+          app.init({ christmas: dressed });
           appRef.current = app;
           setStatus("ready");
         } catch (err) {
@@ -506,6 +550,29 @@ export default function LegoCity() {
     a.setMode("walk");
   }, []);
 
+  const toggleChristmas = useCallback(async () => {
+    const a = appRef.current;
+    if (!a) return;
+    const want = !a.state.christmas;
+    setChristmasBusy(true);
+    try {
+      const on = await a.setChristmas(want);
+      setChristmas(on);
+      saveChristmasChoice(browserStorage(), on);
+      // a ?xmas link has done its job: from here on the visitor's own choice decides
+      const url = new URL(window.location.href);
+      if (url.searchParams.has(CHRISTMAS_PARAM)) {
+        url.searchParams.delete(CHRISTMAS_PARAM);
+        window.history.replaceState(null, "", url);
+      }
+    } catch (err) {
+      console.error("Christmas mode failed to load", err);
+    } finally {
+      setChristmasBusy(false);
+      setMenu(false);
+    }
+  }, []);
+
   if (status === "unsupported" || status === "error") {
     return (
       <div className={styles.fallback}>
@@ -520,10 +587,11 @@ export default function LegoCity() {
     );
   }
 
+  const flying = !!state?.flyover;
   return (
-    <div className={styles.shell} data-mode={mode} data-night={state?.night ? "true" : "false"}>
+    <div className={styles.shell} data-mode={mode} data-night={state?.night ? "true" : "false"} data-christmas={state?.christmas && !state.intro ? "true" : undefined}>
       <div ref={containerRef} className={styles.canvas} />
-      {cityId && <BlueprintSkeleton cityId={cityId} done={ready && drafted} />}
+      {cityId && <BlueprintSkeleton cityId={cityId} done={ready && drafted} christmas={christmas} />}
       <div className={styles.vignette} aria-hidden="true" />
 
       {/* top bar */}
@@ -594,6 +662,20 @@ export default function LegoCity() {
             <MoreHorizontal size={16} aria-hidden="true" />
           </button>
           <div className={`${styles.secondaryControls} ${menu ? styles.secondaryOpen : ""}`}>
+          {isHome && (
+            <button
+              type="button"
+              className={`${styles.pill} ${styles.xmasToggle}`}
+              onClick={toggleChristmas}
+              aria-pressed={!!state?.christmas}
+              aria-busy={christmasBusy}
+              disabled={!ready || christmasBusy}
+              title={state?.christmas ? "Back to the everyday city" : "Dress the city for Christmas"}
+            >
+              <i aria-hidden="true">🎄</i>
+              <span>Christmas</span>
+            </button>
+          )}
           {mode === "explore" ? (
             <button
               type="button"
@@ -641,6 +723,12 @@ export default function LegoCity() {
               <Eye size={15} aria-hidden="true" />
               <span>{state?.view === "first" ? "1st person" : "3rd person"}</span>
             </button>
+            {state?.christmas && (
+              <button type="button" className={`${styles.pill} ${styles.xmasToggle}`} onClick={() => app?.christmas?.setHat(!state.hat)} aria-pressed={!!state.hat} title="Wear the Santa hat">
+                <i aria-hidden="true">🎅</i>
+                <span>Santa hat</span>
+              </button>
+            )}
             </>
           )}
           <button
@@ -736,7 +824,7 @@ export default function LegoCity() {
       )}
 
       {/* explore (model viewer) toolbar */}
-      {ready && mode === "explore" && !state?.intro && (
+      {ready && mode === "explore" && !state?.intro && !flying && !state?.santa && (
         <>
           <nav className={styles.viewerBar} aria-label="Model viewer">
             <button type="button" className={styles.iconButton} onClick={() => app?.orbitZoom(0.8)} aria-label="Zoom in" title="Zoom in">
@@ -768,6 +856,22 @@ export default function LegoCity() {
             )}
           </nav>
           {!touch && <div className={styles.hint}>Drag to orbit · scroll to zoom · right-drag to pan · click a label to open it</div>}
+        </>
+      )}
+
+      {/* Christmas mode */}
+      {ready && state?.christmas && !flying && !state.intro && <ChristmasBar app={app} state={state} still={reducedMotion} />}
+      {ready && state?.santa && !flying && !touch && <div className={styles.hint}>Drag to look around · Esc to hop off the sleigh</div>}
+      {flying && (
+        <>
+          <div className={styles.xmasTitle} data-show={state.title ? "true" : "false"} role="status">
+            <strong>Pilleland</strong>
+            <span aria-hidden="true">·</span>
+            <em>Christmas</em>
+          </div>
+          <button type="button" className={styles.xmasSkip} onClick={() => app?.christmas?.skip()}>
+            Skip intro <span className={styles.key}>Esc</span>
+          </button>
         </>
       )}
 
@@ -898,6 +1002,12 @@ export default function LegoCity() {
             <dd>Open any building from afar</dd>
             <dt>V · N · M</dt>
             <dd>First person · night · mute</dd>
+            {isHome && (
+              <>
+                <dt>🎄</dt>
+                <dd>Dress the city for Christmas: market, skating rink, and a sleigh you can ride</dd>
+              </>
+            )}
             <dt>Sky</dt>
             <dd>The city follows the real time and weather in Morelia. Open Sky to preview any hour or condition.</dd>
           </dl>
@@ -908,7 +1018,7 @@ export default function LegoCity() {
       )}
 
       {/* intro / loading */}
-      {(!ready || state?.intro) && (
+      {(!ready || (state?.intro && !flying)) && (
         <div className={styles.intro} role="dialog" aria-label="Welcome">
           <div className={styles.introCard}>
             <p className={styles.eyebrow}>
