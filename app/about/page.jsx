@@ -1,7 +1,6 @@
-import Link from "next/link";
 import JsonLd from "@/components/seo/json-ld";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { EDUCATION, EXPERIENCE, FAQ, PERSON, PILLELAND, PROJECTS, SITE_URL, breadcrumbJsonLd, faqJsonLd, profilePageJsonLd } from "@/lib/site";
+import { EDUCATION, EXPERIENCE, FAQ, PERSON, PROJECTS, SITE_URL, breadcrumbJsonLd, faqJsonLd, profilePageJsonLd } from "@/lib/site";
 import styles from "../blog/blog.module.css";
 
 export const metadata = {
@@ -13,9 +12,9 @@ export const metadata = {
     description: PERSON.summary,
     url: "/about",
     type: "profile",
-    images: [{ url: "/og/pilleland.jpg", width: 1200, height: 630, alt: "Pilleland, Hector Mendoza's LEGO city portfolio" }],
+    images: [{ url: "/og/hector-mendoza.png", width: 1200, height: 630, alt: "Hector Mendoza, software engineer in Morelia, Mexico" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og/pilleland.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/og/hector-mendoza.png"] },
 };
 
 export default function AboutPage() {
@@ -62,9 +61,6 @@ export default function AboutPage() {
                   <a href={p.url}>{p.name}</a> ({p.year}): {p.text}
                 </li>
               ))}
-              <li>
-                <Link href="/">{PILLELAND.name}</Link>: {PILLELAND.summary}
-              </li>
             </ul>
           </section>
 

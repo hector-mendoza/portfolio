@@ -2,7 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import HomePage from "@/app/page";
 import PortfolioHome from "@/components/portfolio-home";
+import { projects } from "@/lib/projects";
 import { EDUCATION, EXPERIENCE, PERSON, PROJECTS } from "@/lib/site";
 
 vi.mock("@/components/hairline-terminal", () => ({
@@ -16,6 +18,17 @@ vi.mock("@/components/hairline-terminal", () => ({
 }));
 vi.mock("@/components/hairline-logo", () => ({ default: () => null }));
 vi.mock("@/components/site-chrome", () => ({ SiteHeader: () => null, SiteFooter: () => null }));
+
+describe("home page", () => {
+  it("links every project once, the email, and each profile", () => {
+    render(<HomePage />);
+    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+    for (const url of [...projects.map((project) => project.url), `mailto:${PERSON.email}`, ...PERSON.sameAs]) {
+      expect(hrefs.filter((href) => href === url), url).toHaveLength(1);
+    }
+    for (const project of projects) expect(screen.getByText(project.description)).toBeInTheDocument();
+  });
+});
 
 describe("classic page profile", () => {
   it("prints experience and email from lib/site.js", () => {

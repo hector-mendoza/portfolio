@@ -14,11 +14,7 @@
     "test:watch": "vitest",
     "bones:build": "boneyard-js build http://localhost:3000/bones",
     "sanity": "sanity dev",
-    "sanity:deploy": "sanity deploy",
-    "city:compile": "node tools/city/export-parts.mjs",
-    "city:blender": "blender -b -P tools/blender/build_lego_city.py -- --parts public/city/city-parts.json --out public/city/renders --glb public/city/lego-city.glb",
-    "city:blueprints:install": "npm --prefix tools/blueprint install",
-    "city:blueprints": "node tools/blueprint/export-blueprints.mjs"
+    "sanity:deploy": "sanity deploy"
   },
   "overrides": {
     "@sanity/workbench-cli": {
@@ -57,8 +53,7 @@
     "sanity": "^7.1.0",
     "sileo": "^0.1.6",
     "tailwind-merge": "^3.7.3",
-    "tailwindcss-animate": "^1.0.7",
-    "three": "^0.187.0"
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

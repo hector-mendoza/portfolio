@@ -50,18 +50,19 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/og/pilleland.jpg",
+        url: "/og/hector-mendoza.png",
         width: 1200,
         height: 630,
-        alt: "Hector Mendoza - Senior Software Engineer",
+        alt: "Hector Mendoza, software engineer in Morelia, Mexico",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hector Mendoza | Senior Software Engineer",
-    description: "Interactive LEGO-city portfolio: every building is a project, a job, or a chapter.",
-    images: ["/og/pilleland.jpg"],
+    description:
+      "Senior Web Developer with 8+ years of experience specializing in Next.js, WordPress, and Shopify. Based in Morelia, Mexico.",
+    images: ["/og/hector-mendoza.png"],
   },
 };
 

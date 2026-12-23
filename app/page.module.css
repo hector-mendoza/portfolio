@@ -1,0 +1,62 @@
+.shell {
+  min-height: 100vh;
+  background: #f7f7f5;
+  color: #111;
+}
+
+.page {
+  margin-inline: auto;
+  padding: clamp(3rem, 10vh, 7rem) 1.5rem 6rem;
+  max-width: 39rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.page h1 {
+  margin-bottom: 1.25rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.page h2 {
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.page > p + p {
+  margin-top: 1rem;
+}
+
+.page a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.page a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.projects {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.projects p,
+.year {
+  color: #595959;
+}
+
+.year {
+  margin-left: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
