@@ -50,7 +50,7 @@ The result is a fast, accessible site that reads like a product — not a templa
 | Brick builders (towers, shops, chapel, station, parks, vehicles, minifigs, 3×5 brick font) | `lib/lego-city/builders.js`, `font.js` |
 | Compiler → bricks, studs, colliders, walkable heights, landmarks, route | `lib/lego-city/compile.js` |
 | Three.js runtime: instanced bricks, day/night, tram ride, third/first-person walking, minimap | `lib/lego-city/three/` |
-| Christmas mode: on/off rules, brick scenery (tree, market, carousel, rink, train, sleigh), snow and light shaders | `lib/lego-city/christmas.js`, `christmas-village.js`, `three/christmas*.js` |
+| Christmas mode: on/off rules, models (tree, market, carousel, rink, train, sleigh), their places, snow and light shaders | `lib/lego-city/christmas.js`, `christmas-models.js`, `christmas-shapes.js`, `christmas-village.js`, `three/christmas*.js` |
 | HUD, cards, intro, joystick | `components/lego-city/` |
 | Blender script (materials, Nishita sky, postcards, glTF) | `tools/blender/build_lego_city.py` ([docs](tools/blender/README.md)) |
 

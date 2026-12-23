@@ -33,7 +33,7 @@ Live: https://www.hectormendoza.me
 | Person, experience, education, FAQ, JSON-LD helpers | `lib/site.js` | `/about`, `/classic`, SEO, `/api/agent` |
 | Project cards (gallery / classic / agent stacks) | `lib/projects.js` | Classic home, city landmarks, `/api/agent` |
 | City lots, districts, tram | `lib/lego-city/spec.js` + `cities/*.js` | Compiler + Three runtime |
-| Christmas mode (runtime layer over the home city) | `lib/lego-city/christmas.js` (on/off rules), `christmas-village.js` (scenery) | `three/christmas*.js`, loaded on demand |
+| Christmas mode (runtime layer over the home city) | `lib/lego-city/christmas.js` (on/off rules), `christmas-models.js` + `christmas-shapes.js` (what each thing looks like), `christmas-village.js` (where it goes) | `three/christmas*.js`, loaded on demand |
 | Blog posts | Sanity (`sanity/schemaTypes/post.ts`) | `/blog` via `lib/blog.ts` |
 | Agent / crawler copy | `public/llms.txt` + `/api/agent` | AI crawlers |
 
@@ -82,7 +82,7 @@ Home and classic routes work without Sanity. Blog returns empty when the client 
 4. After city geometry/content changes, run `npm run city:compile` so `public/city/city-parts.json` stays in sync.
 5. Do not commit secrets. `.env.local` is gitignored; only `.env.local.example` is committed.
 6. Match existing file style (mostly `.jsx` for UI, `.ts` for Sanity/blog helpers). Avoid drive-by refactors.
-7. Christmas mode never edits the compiled city: `ChristmasMode.disable()` in `lib/lego-city/three/christmas.js` must hand back every material, collider, car loop and light it touched. Keep new decorations in `christmas-village.js` so the overlap tests cover them.
+7. Christmas mode never edits the compiled city: `ChristmasMode.disable()` in `lib/lego-city/three/christmas.js` must hand back every material, collider, car loop and light it touched. Model new decorations in `christmas-models.js` and place them from `christmas-village.js` so the overlap tests cover them.
 8. Preserve accessibility: focus states, reduced-motion paths (`usePrefersReducedMotion`), and meaningful `alt` text.
 
 ## Security rules
