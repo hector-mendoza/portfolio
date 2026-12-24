@@ -1,0 +1,174 @@
+.section {
+  padding-bottom: 40px;
+  background: #ff6233;
+  color: #14181d;
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 44px clamp(30px, 5vw, 80px);
+}
+
+.text {
+  flex: 5 1 330px;
+  min-width: 0;
+}
+
+.title {
+  font-size: clamp(58px, 9.4vw, 136px);
+  line-height: 0.88;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.topics {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin-top: clamp(26px, 3vw, 40px);
+}
+
+.topic {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  font-size: clamp(20px, 1.9vw, 27px);
+  line-height: 1.15;
+  font-weight: 600;
+  text-align: left;
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.topic:hover {
+  transform: translateX(8px);
+}
+
+.topic::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px #14181d;
+  transition: box-shadow 200ms;
+}
+
+.topic[aria-pressed="true"]::before {
+  box-shadow: inset 0 0 0 10px #14181d;
+}
+
+.mail {
+  position: relative;
+  flex: 7 1 460px;
+  min-width: min(460px, 100%);
+  padding: clamp(18px, 2vw, 30px);
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 34px 60px -28px rgb(90 20 0 / 0.7);
+}
+
+.to {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #dde3e8;
+  font-size: clamp(19px, 1.7vw, 24px);
+  font-weight: 600;
+}
+
+.copy {
+  min-width: 92px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  background: #e8edf1;
+  font-size: 18px;
+  transition: background 180ms, transform 180ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.copy:hover {
+  background: #dbe2e8;
+}
+
+.copy:active {
+  transform: scale(0.96);
+}
+
+.subject {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid #dde3e8;
+}
+
+.subject span {
+  flex: none;
+  color: #46515d;
+}
+
+.subject input,
+.body {
+  background: transparent;
+  font-size: 19px;
+}
+
+.mail :is(input, textarea) {
+  outline-offset: -3px;
+}
+
+.subject input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  padding: 0 10px;
+  font-weight: 600;
+}
+
+.body {
+  display: block;
+  width: calc(100% + 24px);
+  height: clamp(230px, 20vw, 290px);
+  margin: 6px -12px 16px;
+  padding: 12px;
+  line-height: 1.45;
+  resize: none;
+}
+
+.send {
+  --edge: #aab3bc;
+
+  padding: 0 26px;
+  background: #14181d;
+  color: #fff;
+}
+
+.dock {
+  left: 34%;
+  top: 62%;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 40px;
+  margin-top: clamp(56px, 6vw, 90px);
+  padding-top: 18px;
+  border-top: 3px solid #14181d;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topic,
+  .topic::before,
+  .copy {
+    transition: none;
+  }
+}

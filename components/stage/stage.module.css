@@ -1,0 +1,125 @@
+/* A page with a second cursor, and the pieces its sections share. */
+
+html:has(.page) {
+  background: #e6eaee;
+}
+
+html[data-lights="off"]:has(.page) {
+  background: #161b22;
+}
+
+.page {
+  --bg: #e6eaee;
+  --ink: #14181d;
+  --soft: #46515d;
+  --card: #fff;
+  --chip: #eef1f4;
+  --chip-hover: #dbe2e8;
+  --bench: #ffd13d;
+  --court: #2b62b4;
+  --out: #1d745d;
+  --gutter: clamp(18px, 3.4vw, 50px);
+
+  position: relative;
+  overflow-x: clip;
+  font-family: var(--font-onest), "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+:global(html[data-lights="off"]) .page {
+  --bg: #161b22;
+  --ink: #f3f6f9;
+  --soft: #b3bec9;
+  --card: #262e38;
+  --chip: #36414e;
+  --chip-hover: #475463;
+  --bench: #3b3214;
+  --court: #1f4982;
+  --out: #123f35;
+}
+
+.page :where(button) {
+  cursor: pointer;
+}
+
+.page :where(a, button, [tabindex], input, textarea):focus-visible {
+  outline: 3px solid #ff4d1c;
+  outline-offset: 3px;
+}
+
+.page ::selection {
+  background: #ffd13d;
+  color: #14181d;
+}
+
+.section {
+  position: relative;
+  padding: clamp(100px, 8.4vw, 124px) var(--gutter) clamp(60px, 6vw, 90px);
+}
+
+.title {
+  font-size: clamp(38px, 4.5vw, 65px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.lead {
+  font-size: clamp(19px, 1.6vw, 23px);
+  line-height: 1.35;
+}
+
+/* Where the second cursor waits in a section. */
+.dock {
+  position: absolute;
+}
+
+.link {
+  padding: 10px 0;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 2px;
+}
+
+/* The links at the end of a page. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+/* A thick button that goes down when pressed. */
+.push {
+  --edge: #6d1b03;
+
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: 17px;
+  font-size: 20px;
+  font-weight: 700;
+  box-shadow: 0 6px 0 var(--edge);
+  transition: transform 120ms, box-shadow 120ms;
+}
+
+.push:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--edge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .push {
+    transition: none;
+  }
+}

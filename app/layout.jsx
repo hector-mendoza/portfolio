@@ -4,6 +4,7 @@ import ErrorBoundary from "@/components/error-boundary";
 import CuelumeProvider from "@/components/cuelume-provider";
 import SiteSpotlight from "@/components/site-spotlight";
 import JsonLd from "@/components/seo/json-ld";
+import { LIGHTS_SCRIPT } from "@/lib/lights-script";
 import { siteGraph } from "@/lib/site";
 import "./globals.css";
 
@@ -50,18 +51,19 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/og/pilleland.jpg",
+        url: "/og/hector-mendoza.png",
         width: 1200,
         height: 630,
-        alt: "Hector Mendoza - Senior Software Engineer",
+        alt: "Hector Mendoza, software engineer in Morelia, Mexico",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hector Mendoza | Senior Software Engineer",
-    description: "Interactive LEGO-city portfolio: every building is a project, a job, or a chapter.",
-    images: ["/og/pilleland.jpg"],
+    description:
+      "Senior Web Developer with 8+ years of experience specializing in Next.js, WordPress, and Shopify. Based in Morelia, Mexico.",
+    images: ["/og/hector-mendoza.png"],
   },
 };
 
@@ -76,6 +78,7 @@ export default function RootLayout({ children }) {
     <html lang="en" data-theme="mono" data-mode="light" suppressHydrationWarning>
       <head>
         <JsonLd data={siteGraph()} />
+        <script dangerouslySetInnerHTML={{ __html: LIGHTS_SCRIPT }} />
       </head>
       <body
         className={`${outfit.variable} ${jetbrainsMono.variable} font-sans antialiased`}

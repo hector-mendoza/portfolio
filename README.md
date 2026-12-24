@@ -4,7 +4,7 @@
 
 **Senior Software Engineer · Head of Web Integrations**
 
-A refined personal portfolio and writing platform — motion-rich, content-driven, and built for the modern web.
+Personal site and blog.
 
 <br />
 
@@ -24,47 +24,7 @@ A refined personal portfolio and writing platform — motion-rich, content-drive
 
 ## Overview
 
-This repository powers [hectormendoza.me](https://hectormendoza.me) — a portfolio you travel through. The home page is **Pilleland**, a LEGO®-style city rendered live in Three.js where every building is a project, a job, or a chapter: ride the tram for the guided tour or get off and walk anywhere. The same city spec also builds in Blender for postcard renders and a downloadable glTF. A classic single-page portfolio and a Sanity-backed blog sit alongside it.
-
-The result is a fast, accessible site that reads like a product — not a template.
-
----
-
-## Pilleland
-
-```
-/                 → the city (Three.js, client-rendered, falls back to /classic without WebGL)
-/classic          → the classic single-page portfolio
-/city/renders/*   → Blender postcards · /city/lego-city.glb → the model
-```
-
-| Piece | Where |
-| --- | --- |
-| City spec: 49 lots on a 7×7 grid (25 portfolio buildings plus an outer ring and the airport), districts, tram line and stops | `lib/lego-city/spec.js` |
-| Travel cities: Madrid, Paris, Rome, Punta Cana (4×4 grids with landmark builders, rivers and sea); `?city=<id>`, departures board, flights | `lib/lego-city/cities.js`, `cities/*.js`, `builders-world.js` |
-| Blueprints: minifig sheet and a plan of every city as SVG, from the real brick geometry via `three-edge-projection` (pinned GitHub commit, isolated dev package) | `tools/blueprint/`, `lib/lego-city/blueprint.js`, `public/city/blueprints/` |
-| Per-city Blender export: `node tools/city/export-parts.mjs --city paris`, then `build_lego_city.py --parts public/city/paris/city-parts.json --auto-shots` | `tools/city/export-parts.mjs`, `tools/blender/build_lego_city.py` |
-| Live sky: sun position, WMO weather mapping, clock (pure, tested) | `lib/lego-city/environment.js` |
-| Sky controller, rain/snow shaders, night lights | `lib/lego-city/three/environment-controller.js`, `weather-fx.js`, `night-lights.js` |
-| Scale: 1 unit = 1 stud; minifig 5 studs; storey 6 bricks (7.2); doors 5 bricks; roads 16 studs | `lib/lego-city/layout.js` |
-| Brick builders (towers, shops, chapel, station, parks, vehicles, minifigs, 3×5 brick font) | `lib/lego-city/builders.js`, `font.js` |
-| Compiler → bricks, studs, colliders, walkable heights, landmarks, route | `lib/lego-city/compile.js` |
-| Three.js runtime: instanced bricks, day/night, tram ride, third/first-person walking, minimap | `lib/lego-city/three/` |
-| Christmas mode: on/off rules, models (tree, market, carousel, rink, train, sleigh), their places, snow and light shaders | `lib/lego-city/christmas.js`, `christmas-models.js`, `christmas-shapes.js`, `christmas-village.js`, `three/christmas*.js` |
-| HUD, cards, intro, joystick | `components/lego-city/` |
-| Blender script (materials, Nishita sky, postcards, glTF) | `tools/blender/build_lego_city.py` ([docs](tools/blender/README.md)) |
-
-**How it travels.** The page opens on the finished city turning slowly on a turntable; the welcome card docks to the side so you can already drag it around. Three modes: **Ride**, **Walk**, and **Explore**, a model viewer with orbit, scroll/pinch zoom, pan, Top/Front/Side views, reset, auto-rotate and a glTF download. Plastic walls carry a brick-seam shader so every surface reads as stacked 1×1 bricks, and trees are brick-built oaks (roots, segmented trunk, branch tiers, hundreds of leaf plates). On phones the secondary controls collapse into a single ⋯ menu so the city stays visible. The city builds itself brick by brick on first load. Ride mode seats you on Line 1, a tram that stops at every district with a bell; each stop shows the buildings on either side as cards, and the camera turns to face them. Walk mode drops your minifig (pick its colours on the welcome card) on the sidewalk: `WASD` / joystick to move, `Space` to jump, drag to look, `E` to enter the building you are standing at, `Tab` to hop back on the tram. Citizens stroll the sidewalks and wave when you walk up; 58 gold studs are hidden around town to collect (progress is saved in your browser). Tap any floating label to open it from afar. The sky is live: Pilleland follows the real sun and weather in Morelia (solar position computed locally, weather from the keyless Open-Meteo API, cached for 10 minutes; offline it falls back to the sun alone). Sunrise and sunset glow, clouds gather, rain and snow fall, storms flash lightning with thunder, fog rolls in, plastic gets glossy when wet, citizens open umbrellas. The Sky pill shows the local time and conditions and opens a panel to preview any hour or weather. `N` jumps to night (street lamps with real lights and ground pools, glowing signs, a random pattern of lit windows, tram and car headlights, bulbs on the Ferris wheel, stars and fireflies in the parks), `V` first person, `M` mute. Sounds are synthesised with WebAudio, nothing to download.
-
-**Christmas mode.** The 🎄 pill (or `/?xmas=1`) puts the same city under snow, with a market street, a giant tree, a carousel, a rink, a red train and Santa's sleigh to ride behind. It is on by default from Dec 1 to Jan 6 until a visitor turns it off, and the choice is saved in the browser. The scenery is added at runtime and loaded on demand, so `city-parts.json` and the everyday city stay as they are.
-
-**One spec, two renderers.** `npm run city:compile` writes `public/city/city-parts.json` (5.6k bricks + 26k studs with positions, colours and finishes). The browser rebuilds the same list into a handful of `InstancedMesh`es at load (~20 ms); Blender turns it into linked-duplicate objects with ABS-plastic, glass and chrome materials, then renders and exports.
-
-```bash
-npm run city:compile   # regenerate the parts file after editing the spec or builders
-npm run city:blender   # render postcards + export the glTF (needs Blender on PATH)
-npm test               # includes the city's layout / compile / font tests
-```
+This repository powers [hectormendoza.me](https://hectormendoza.me): a home page where a second cursor shows the projects and carries out requests, a Sanity-backed blog, and the earlier single-page portfolio at `/classic`.
 
 ---
 
@@ -74,16 +34,16 @@ npm test               # includes the city's layout / compile / font tests
 <tr>
 <td width="50%" valign="top">
 
-### Experience-first home
+### A second cursor
 
-A bento-style hero anchors the page — identity, stack, social presence, and interactive moments arranged in a responsive grid. Scroll-driven reveals, mouse-reactive glow, and Framer Motion orchestration give the first impression weight without sacrificing performance.
+The home page has a second cursor that takes requests: it opens projects, books a table, plays tennis and starts your email. Take over at any time and it lets go. Everything also works by keyboard, by touch, with reduced motion, and the projects open without JavaScript.
 
 </td>
 <td width="50%" valign="top">
 
-### Editorial blog
+### A blog in a drawer
 
-Long-form writing lives in Sanity CMS with Portable Text, syntax-highlighted code blocks, and structured metadata. Drafts, previews, and a built-in Studio at `/studio` keep publishing effortless.
+Every post is a folder. The second cursor pulls out its picture, the folder grows into the post, and the cursor reads along at the speed it promises. The writing lives in Sanity, with a built-in Studio at `/studio`.
 
 </td>
 </tr>
@@ -92,7 +52,7 @@ Long-form writing lives in Sanity CMS with Portable Text, syntax-highlighted cod
 
 ### Instant perceived speed
 
-[Boneyard](https://github.com/hectormendoza/boneyard-js) snapshots pre-render skeleton states so routes feel populated the moment navigation begins — no layout shift, no empty flash.
+Every page a visitor sees is static and prefetched, so a post opens without a loading state. [Boneyard](https://github.com/hectormendoza/boneyard-js) skeletons of the post cards can be captured at `/bones`.
 
 </td>
 <td width="50%" valign="top">
@@ -139,7 +99,6 @@ flowchart TB
 | Layer | Technology |
 | --- | --- |
 | Framework | Next.js 16 · React 19 · App Router |
-| 3D | Three.js (instanced LEGO® bricks) · Blender for offline renders & glTF |
 | Styling | Tailwind CSS 4 · CSS custom properties · Outfit & JetBrains Mono |
 | Motion | Framer Motion · scroll-linked animations |
 | Content | Sanity 6 · Portable Text · embedded Studio |
@@ -152,18 +111,17 @@ flowchart TB
 
 ```
 app/
-├── page.jsx              # Home — Pilleland (3D LEGO portfolio)
-├── classic/              # Classic single-page portfolio
+├── page.jsx              # Home
+├── classic/              # Earlier single-page portfolio
 ├── blog/                 # Blog index & dynamic post routes
 ├── studio/               # Sanity Studio (embedded CMS)
 ├── bones/                # Boneyard snapshot target
 └── api/                  # Agent metadata & crawl rules
 
-components/               # Sections, blog UI, shared primitives
-components/lego-city/     # City HUD, cards, joystick
-lib/lego-city/            # City spec, builders, compiler, Three.js runtime
-tools/blender/            # Blender build/render/export script
-public/city/              # Compiled parts, Blender postcards, glTF
+components/
+├── home/                 # Home page sections
+├── blog/                 # Folders and posts
+└── stage/                # The second cursor, its request bar, the light switch
 lib/                      # Utilities & blog helpers
 sanity/                   # Schema, client, GROQ queries
 bones/                    # Pre-built skeleton snapshots
@@ -224,8 +182,6 @@ Open [http://localhost:3000](http://localhost:3000) for the site, [http://localh
 | `npm test` | Run Vitest test suite |
 | `npm run test:watch` | Run tests in watch mode |
 | `npm run bones:build` | Rebuild Boneyard snapshots *(requires dev server)* |
-| `npm run city:compile` | Compile the city spec to `public/city/city-parts.json` |
-| `npm run city:blender` | Render postcards and export the glTF with Blender |
 | `npm run sanity` | Launch Sanity Studio standalone |
 | `npm run sanity:deploy` | Deploy Studio to Sanity hosting |
 
@@ -235,7 +191,9 @@ Open [http://localhost:3000](http://localhost:3000) for the site, [http://localh
 
 | Surface | Where to edit |
 | --- | --- |
-| The city: lots, colours, tram stops, card copy | `lib/lego-city/spec.js` (projects pull from `lib/projects.js`) |
+| Home page sections and text | `components/home/` |
+| Projects and their one-line descriptions | `lib/projects.js` |
+| Project colors, order and pictures on the home page | `components/home/project-looks.js` · `public/work/` |
 | Classic page: hero, work, experience, contact | `components/portfolio-home.jsx` |
 | Blog posts | Sanity Studio at `/studio` |
 | Theme & design tokens | CSS variables in `app/globals.css` |

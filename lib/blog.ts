@@ -17,6 +17,8 @@ export type BlogPost = {
     alt?: string;
   };
   body?: unknown;
+  /** The body as plain text. */
+  text?: string;
 };
 
 export async function getPosts(): Promise<BlogPost[]> {

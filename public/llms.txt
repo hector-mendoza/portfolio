@@ -4,9 +4,9 @@
 
 ## Key pages
 
-- [Pilleland, the interactive 3D portfolio](https://www.hectormendoza.me/): a LEGO-style city built from bricks in Three.js; every building is a project, a job or a chapter. Ride the tram, walk as a minifig, or fly to Madrid, Paris, Rome and Punta Cana.
+- [Home](https://www.hectormendoza.me/): introduction, client sites and own projects with screenshots, experience by year, and contact.
 - [About and FAQ](https://www.hectormendoza.me/about): plain-text profile, experience, projects and answers to common questions.
-- [Classic portfolio](https://www.hectormendoza.me/classic): the single-page version.
+- [Classic portfolio](https://www.hectormendoza.me/classic): the earlier single-page portfolio.
 - [Blog](https://www.hectormendoza.me/blog): articles on web development, design and building products.
 
 ## About

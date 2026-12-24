@@ -16,7 +16,7 @@ import styles from "./portfolio-home.module.css";
 export default function PortfolioHome() {
   return (
     <main className={styles.page} data-portfolio-ui>
-      <SiteHeader />
+      <SiteHeader workHref="/classic#work" />
 
       <section className={styles.hero} id="top">
         <div className={styles.heroCopy}>

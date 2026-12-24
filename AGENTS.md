@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Portfolio agent guide
 
-Personal site for Hector Mendoza: interactive Three.js city (Pilleland), classic portfolio, and Sanity blog.
+Personal site for Hector Mendoza: a home page with a second cursor that works on requests, the earlier single-page portfolio, and a Sanity blog.
 
 Live: https://www.hectormendoza.me
 
@@ -21,7 +21,6 @@ Live: https://www.hectormendoza.me
 | Framework | Next.js 16 (App Router) · React 19 |
 | Styling | Tailwind CSS 4 · CSS modules · CSS variables in `app/globals.css` |
 | Motion | Framer Motion / Motion · GSAP (selective) |
-| 3D | Three.js (`lib/lego-city/three/`) · Blender offline pipeline |
 | CMS | Sanity 6 · `next-sanity` · embedded Studio at `/studio` |
 | Tests | Vitest · Testing Library |
 | Skeletons | Boneyard (`/bones`, `bones/`) |
@@ -31,26 +30,46 @@ Live: https://www.hectormendoza.me
 | Data | Canonical file | Consumers |
 | --- | --- | --- |
 | Person, experience, education, FAQ, JSON-LD helpers | `lib/site.js` | `/about`, `/classic`, SEO, `/api/agent` |
-| Project cards (gallery / classic / agent stacks) | `lib/projects.js` | Classic home, city landmarks, `/api/agent` |
-| City lots, districts, tram | `lib/lego-city/spec.js` + `cities/*.js` | Compiler + Three runtime |
-| Christmas mode (runtime layer over the home city) | `lib/lego-city/christmas.js` (on/off rules), `christmas-models.js` + `christmas-shapes.js` (what each thing looks like), `christmas-village.js` (where it goes) | `three/christmas*.js`, loaded on demand |
+| Projects (slug, one-line description, client or own, stack) | `lib/projects.js` | `/`, `/classic`, `/api/agent` |
+| How a project looks on the home page (order, colors, short label, the cursor's remark) | `components/home/project-looks.js` · pictures in `public/work/` | `/` |
+| Year-by-year lines and timeline | `lib/career.js` (bars come from `lib/site.js`) | `/` |
 | Blog posts | Sanity (`sanity/schemaTypes/post.ts`) | `/blog` via `lib/blog.ts` |
 | Agent / crawler copy | `public/llms.txt` + `/api/agent` | AI crawlers |
 
-`/classic` and `public/llms.txt` take experience, education, project names, and email from `lib/site.js`. `lib/profile-sources.test.js` fails when either copy drifts. Project cards for the city and the classic gallery are a separate list in `lib/projects.js`.
+`/classic` and `public/llms.txt` take experience, education, project names, and email from `lib/site.js`. `lib/profile-sources.test.js` fails when either copy drifts. The project list on the home page and in the classic gallery is separate, in `lib/projects.js`.
 
 ## Routes
 
 | Path | Role |
 | --- | --- |
-| `/` | Pilleland (client Three.js; falls back messaging without WebGL) |
-| `/classic` | Static single-page portfolio |
+| `/` | Home page (`app/page.jsx`, `components/home/`). `/#<slug>` opens a project |
+| `/classic` | Earlier single-page portfolio |
 | `/about` | Crawlable profile + FAQ |
 | `/blog`, `/blog/[slug]` | Sanity posts (`revalidate = 60`) |
 | `/studio` | Embedded Sanity Studio — **noindex**, authenticated via Sanity |
 | `/bones` | Boneyard snapshot target — **noindex**, not for visitors |
 | `/api/agent` | Public JSON profile (CORS `*`, intentional) |
 | `/api/crawl-rules` | Served as `/robots.txt` |
+
+## The second cursor
+
+The home page and the blog share `components/stage/`.
+
+- The cursor carries out the requests in the bar. `second-cursor.js` moves it and shows its line and checklist. A section starts work with `cursor.task(steps, run)`, and small things of its own with `cursor.errand(run)`; anything the visitor does takes over through `cursor.giveWay()`.
+- A page gets all of it from `useNewStage()` and passes `stage` to `<StageContext>`. Its sections are marked `data-section` and each has a `data-dock`, where the cursor rests. Each section keeps its own requests in `<SectionAsks>`.
+- Dark mode is `data-lights="off"` on `<html>`, set before paint by `lib/lights-script.js`. Only pages with a `data-stage` root use it.
+- Every movement needs a calm version. Check `isCalm()` from `motion.js`, or use its `animate()` and `Loop`.
+
+## Home page
+
+- Projects open in place. `open-project.js` keeps the address and Back in step, and `seam.js` draws the page being pulled in. All project pages are in the server HTML and open through `:target` without JavaScript.
+- To add a project: add it to `lib/projects.js`, add its look to `project-looks.js`, and add `<slug>-800.webp`, `<slug>-1600.webp` and `<slug>-phone.webp` to `public/work/`.
+
+## Blog
+
+- `lib/blog-folders.ts` turns posts into folders: reading time from the real word count, color, and the cursor's remark. Colors are dealt out from the oldest post on, so a post keeps its color.
+- `drawer.jsx` is `/blog`, `post.jsx` a post, `folder.jsx` the folder both show. A folder turns into the post's page through React's `<ViewTransition>`: the names come from `<Morph>`, the movement from the end of `app/globals.css`. Links back to the drawer need `transitionTypes={[PUT_BACK]}`. Try it on a production build, because in development the page is not prefetched and the pair does not match.
+- `read-along.js` marks the words with the CSS Custom Highlight API. `::highlight(read-along)` has to stay in `globals.css`: CSS modules rename it.
 
 ## Commands
 
@@ -61,7 +80,6 @@ npm run dev                        # http://localhost:3000
 npm run lint
 npm test
 npm run build
-npm run city:compile               # after editing city spec/builders
 npm run bones:build                # needs dev server; rebuilds skeletons
 ```
 
@@ -77,40 +95,43 @@ Home and classic routes work without Sanity. Blog returns empty when the client 
 ## Conventions for agents
 
 1. **Read Next.js docs in `node_modules/next/dist/docs/`** before inventing App Router APIs.
-2. Prefer **Server Components** by default. Mark `"use client"` only for interactivity, Three.js, or browser APIs.
-3. Keep the city behind `next/dynamic` + `ssr: false` (`components/lego-city/lego-city-page.jsx`). Do not eagerly import `city-app` into server graphs.
-4. After city geometry/content changes, run `npm run city:compile` so `public/city/city-parts.json` stays in sync.
-5. Do not commit secrets. `.env.local` is gitignored; only `.env.local.example` is committed.
-6. Match existing file style (mostly `.jsx` for UI, `.ts` for Sanity/blog helpers). Avoid drive-by refactors.
-7. Christmas mode never edits the compiled city: `ChristmasMode.disable()` in `lib/lego-city/three/christmas.js` must hand back every material, collider, car loop and light it touched. Model new decorations in `christmas-models.js` and place them from `christmas-village.js` so the overlap tests cover them.
-8. Preserve accessibility: focus states, reduced-motion paths (`usePrefersReducedMotion`), and meaningful `alt` text.
+2. Prefer **Server Components** by default. Mark `"use client"` only for interactivity or browser APIs.
+3. Do not commit secrets. `.env.local` is gitignored; only `.env.local.example` is committed.
+4. Match existing file style (mostly `.jsx` for UI, `.ts` for Sanity/blog helpers). Avoid drive-by refactors.
+5. Preserve accessibility: focus states, reduced-motion paths (`usePrefersReducedMotion`), and meaningful `alt` text.
 
 ## Security rules
 
 - Sanitize any user- or CMS-influenced URLs with `lib/safe-href.js` before rendering `href`.
-- Never `dangerouslySetInnerHTML` on unsanitized markup. SVG blueprints go through `lib/sanitize-svg.js`; city ids must stay allowlisted via `resolveCityId`.
+- Never `dangerouslySetInnerHTML` on unsanitized markup.
 - Do not re-enable Sanity Vision in production (`sanity.config.ts` gates it to development).
 - Keep `/bones` and `/studio` out of search indexes (metadata + robots).
-- Security headers live in `next.config.mjs`. Extend carefully — Studio and WebGL are sensitive to aggressive CSP.
+- Security headers live in `next.config.mjs`. Extend carefully — Studio is sensitive to aggressive CSP.
 - Public CORS on `/api/agent` is intentional (read-only profile). Do not attach secrets to that payload.
 - Portable Text links are scheme-restricted in the Sanity schema; still validate at render time.
 
 ## Performance notes
 
 - `images.unoptimized: true` is intentional today (static/remote mix). Do not flip it without verifying deploy image support for `cdn.sanity.io`.
-- Three.js quality already scales down on coarse pointers / low `hardwareConcurrency`.
-- Prefer dynamic imports for heavy client-only surfaces; avoid pulling `lib/lego-city/three/*` into blog or classic routes.
+- Prefer dynamic imports for heavy client-only surfaces.
 - Blog fetch failures fail soft to `[]` / `null` — keep that resilience.
 
 ## Testing
 
-- Unit tests live next to modules as `*.test.js` (city, sanitize helpers, etc.).
-- `lib/module-graph.test.js` fails when a file under `components/` or `lib/` is not imported from `app/`, `sanity/`, `bones/`, or `tools/`, and when a production dependency has no import. Delete the file (and the package it was the last user of) instead of leaving a screen no route renders.
-- Run `npm test` before finishing security or city changes.
-- Manual city checks: WebGL home, `?city=paris`, classic fallback, blog with/without Sanity.
+- Unit tests live next to modules as `*.test.js`.
+- `lib/module-graph.test.js` fails when a file under `components/` or `lib/` is not imported from `app/`, `sanity/`, or `bones/`, and when a production dependency has no import. Delete the file (and the package it was the last user of) instead of leaving a screen no route renders.
+- Run `npm test` before finishing a change.
+- Manual checks: home, classic, blog with/without Sanity.
 
 ## Out of scope / careful areas
 
 - Do not treat `/bones` as a product page.
-- Blender / blueprint toolchains under `tools/` are offline pipelines; do not break their CLI contracts casually.
 - Dependabot already tracks production vulns; prefer upstream bumps over local patches unless a fix is required now.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

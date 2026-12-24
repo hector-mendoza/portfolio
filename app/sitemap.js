@@ -8,7 +8,6 @@ export default async function sitemap() {
   return [
     {
       url: base,
-      images: [`${base}/og/pilleland.jpg`],
       lastModified: new Date(SITE_UPDATED),
       changeFrequency: "monthly",
       priority: 1,
