@@ -2,11 +2,12 @@
 
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { Ask, SectionAsks, onPlainClick, useHome } from "./home-context";
-import { EASE_POP, animate, boxIn, isCalm } from "./motion";
+import { inWords } from "@/lib/in-words";
+import { Ask, SectionAsks, onPlainClick, useStage } from "@/components/stage/stage-context";
+import { EASE_POP, animate, boxIn, isCalm } from "@/components/stage/motion";
 import { findProject, homeProjects } from "./project-looks";
 import { DesktopShot, PhoneShot } from "./shots";
-import shared from "./home.module.css";
+import shared from "@/components/stage/stage.module.css";
 import styles from "./projects.module.css";
 
 const FILTERS = [
@@ -15,8 +16,6 @@ const FILTERS = [
   { id: "mine", label: "Mine", line: "The ones without invoices.", shows: (project) => !project.client },
 ];
 
-const WORDS = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-const inWords = (number) => WORDS[number] ?? String(number);
 const clientCount = homeProjects.filter((project) => project.client).length;
 const FAVORITE = "agent-ready";
 
@@ -43,7 +42,7 @@ function TilePicture({ project, wide }) {
 }
 
 export default function Projects() {
-  const { cursor, openProject } = useHome();
+  const { cursor, openProject } = useStage();
   const [filterId, setFilterId] = useState("all");
   const wallRef = useRef(null);
   const filtersRef = useRef(null);
@@ -114,7 +113,7 @@ export default function Projects() {
     cursor.cancel(peekTimer.current);
     peekTimer.current = cursor.later(() => {
       if (cursor.busy) return;
-      const { x, y, w, h } = boxIn(tile.closest("[data-home]"), tile);
+      const { x, y, w, h } = boxIn(tile.closest("[data-stage]"), tile);
       cursor.wander(x + w * (onRight ? 0.16 : 0.62), y + h * 0.34);
       cursor.say(project.line);
     }, 240);

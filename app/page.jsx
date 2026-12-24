@@ -1,10 +1,5 @@
-import { Onest } from "next/font/google";
 import Home from "@/components/home/home";
-
-const onest = Onest({
-  subsets: ["latin"],
-  variable: "--font-onest",
-});
+import { onest } from "./fonts";
 
 export const viewport = {
   themeColor: "#e6eaee",

@@ -5,12 +5,9 @@ import { PILLE, startHairlineAmbient } from "@/lib/hairline-ambient";
 import {
   branches,
   cabinet,
-  drawer,
   keyboard,
   lockers,
-  loupe,
   phone,
-  phosphor,
   plot,
   query,
   riffle,
@@ -148,17 +145,6 @@ export function HairlineSlow() {
   );
 }
 
-export function HairlinePhosphor() {
-  return (
-    <HairlineFigure
-      mount={phosphor}
-      intensity={0.62}
-      label="An animated Hairline phosphor matrix that can be painted with the pointer"
-      variant="phosphor"
-    />
-  );
-}
-
 export function HairlineCabinet() {
   return (
     <HairlineFigure
@@ -218,17 +204,6 @@ export function HairlineRiffle() {
   );
 }
 
-export function HairlineLoupe() {
-  return (
-    <HairlineFigure
-      mount={loupe}
-      intensity={0.58}
-      label="A Hairline loupe that follows the pointer across a blank sheet"
-      variant="loupe"
-    />
-  );
-}
-
 export function HairlineVault() {
   return (
     <HairlineFigure
@@ -247,17 +222,6 @@ export function HairlineLockers() {
       intensity={0.58}
       label="A bank of Hairline lockers that open under the pointer"
       variant="lockers"
-    />
-  );
-}
-
-export function HairlineDrawer() {
-  return (
-    <HairlineFigure
-      mount={drawer}
-      intensity={0.58}
-      label="A Hairline cabinet whose drawers slide toward the pointer"
-      variant="drawer"
     />
   );
 }

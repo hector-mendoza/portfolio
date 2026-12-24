@@ -1,0 +1,231 @@
+/* The whole screen is the folder. The color comes from Post. */
+.post {
+  background: none;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--folder);
+}
+
+.front {
+  position: relative;
+}
+
+.top {
+  position: relative;
+  padding-bottom: 150px;
+  color: var(--on-folder);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: clamp(24px, 2.6vw, 40px) var(--gutter) 0;
+  padding: 0 20px 0 16px;
+  border-radius: 26px;
+  background: #fff;
+  color: #14181d;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -12px rgb(16 24 34 / 0.6);
+}
+
+.back svg {
+  width: 21px;
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.back:hover svg {
+  transform: translateX(-4px);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 26px 40px;
+  margin-top: clamp(24px, 2.6vw, 38px);
+  padding: 0 var(--gutter);
+}
+
+.head > div {
+  flex: 1 1 560px;
+  min-width: 0;
+}
+
+.title {
+  width: fit-content;
+  max-width: 14.5em;
+  font-size: clamp(36px, 5.2vw, 78px);
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.subtitle {
+  max-width: 30em;
+  margin-top: 24px;
+  font-size: clamp(20px, 1.75vw, 25px);
+  line-height: 1.32;
+}
+
+.facts {
+  margin-top: 16px;
+}
+
+.time {
+  flex: none;
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.time span {
+  display: block;
+  font-size: clamp(76px, 12vw, 176px);
+  line-height: 0.82;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  margin-bottom: 14px;
+}
+
+.factsDock {
+  position: relative;
+  left: 34px;
+  top: -4px;
+}
+
+.emptyDock {
+  left: 62%;
+  top: calc(100% - 215px);
+}
+
+.paper {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 34%);
+  align-items: start;
+  gap: clamp(36px, 5vw, 80px);
+  margin: 0 var(--gutter);
+  padding: clamp(64px, 6vw, 92px) clamp(22px, 5vw, 80px) 210px;
+  border-radius: 26px 26px 0 0;
+  background: #fff;
+  color: #14181d;
+  box-shadow: 0 30px 60px -20px rgb(16 24 34 / 0.55), 0 1px 3px rgb(16 24 34 / 0.3);
+}
+
+:global(html[data-lights="off"]) .paper {
+  background: #1d242d;
+  color: #f3f6f9;
+}
+
+.body {
+  max-width: 33em;
+  font-size: clamp(20px, 1.6vw, 23px);
+  line-height: 1.55;
+}
+
+.aside {
+  position: sticky;
+  top: 112px;
+  display: grid;
+  gap: 34px;
+}
+
+.reply p {
+  margin-bottom: 16px;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.answer {
+  background: #c93206;
+  color: #fff;
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  font-weight: 600;
+}
+
+.share > span {
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.textDock {
+  right: 34px;
+  top: calc(100% + 26px);
+}
+
+.empty {
+  min-height: 100svh;
+}
+
+/* The next folder stands in front of the paper. */
+.next {
+  position: relative;
+  margin-top: -120px;
+  border-radius: 26px 26px 0 0;
+  background: var(--folder);
+  color: var(--on-folder);
+}
+
+.next [data-face] {
+  min-height: 210px;
+  box-shadow: none;
+}
+
+.nextDock {
+  left: 58%;
+  top: 190px;
+}
+
+.footer {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 40px;
+  padding: 0 clamp(18px, 2.2vw, 32px) 26px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+@media (max-width: 899px) {
+  .paper {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 10px;
+    padding-bottom: 190px;
+  }
+
+  .aside {
+    position: static;
+  }
+
+  .emptyDock {
+    left: 50%;
+    top: calc(100% - 140px);
+  }
+
+  .textDock {
+    right: 60px;
+    top: -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back svg {
+    transition: none;
+  }
+}

@@ -41,9 +41,9 @@ The home page has a second cursor that takes requests: it opens projects, books 
 </td>
 <td width="50%" valign="top">
 
-### Editorial blog
+### A blog in a drawer
 
-Long-form writing lives in Sanity CMS with Portable Text, syntax-highlighted code blocks, and structured metadata. Drafts, previews, and a built-in Studio at `/studio` keep publishing effortless.
+Every post is a folder. The second cursor pulls out its picture, the folder grows into the post, and the cursor reads along at the speed it promises. The writing lives in Sanity, with a built-in Studio at `/studio`.
 
 </td>
 </tr>
@@ -52,7 +52,7 @@ Long-form writing lives in Sanity CMS with Portable Text, syntax-highlighted cod
 
 ### Instant perceived speed
 
-[Boneyard](https://github.com/hectormendoza/boneyard-js) snapshots pre-render skeleton states so routes feel populated the moment navigation begins — no layout shift, no empty flash.
+Every page a visitor sees is static and prefetched, so a post opens without a loading state. [Boneyard](https://github.com/hectormendoza/boneyard-js) skeletons of the post cards can be captured at `/bones`.
 
 </td>
 <td width="50%" valign="top">
@@ -118,7 +118,10 @@ app/
 ├── bones/                # Boneyard snapshot target
 └── api/                  # Agent metadata & crawl rules
 
-components/               # Sections, blog UI, shared primitives
+components/
+├── home/                 # Home page sections
+├── blog/                 # Folders and posts
+└── stage/                # The second cursor, its request bar, the light switch
 lib/                      # Utilities & blog helpers
 sanity/                   # Schema, client, GROQ queries
 bones/                    # Pre-built skeleton snapshots

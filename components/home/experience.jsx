@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CAREER_LANES, FIRST_YEAR, LAST_YEAR, YEAR_LINES } from "@/lib/career";
-import { Ask, SectionAsks, useHome } from "./home-context";
-import { EASE_OUT, Loop, animate, boxIn, clamp, isCalm, spring } from "./motion";
-import shared from "./home.module.css";
+import { Ask, SectionAsks, useStage } from "@/components/stage/stage-context";
+import { EASE_OUT, Loop, animate, boxIn, clamp, isCalm, spring } from "@/components/stage/motion";
+import shared from "@/components/stage/stage.module.css";
 import styles from "./experience.module.css";
 
 const START = 2024;
@@ -58,7 +58,7 @@ function Span({ span, active }) {
 }
 
 export default function Experience() {
-  const { cursor } = useHome();
+  const { cursor } = useStage();
   const [year, setYear] = useState(START);
   const numberRef = useRef(null);
   const tensRef = useRef(null);
@@ -152,7 +152,7 @@ export default function Experience() {
     cursor.task(null, async () => {
       cursor.say(first);
       for (const to of years) {
-        const ruler = boxIn(rulerRef.current.closest("[data-home]"), rulerRef.current);
+        const ruler = boxIn(rulerRef.current.closest("[data-stage]"), rulerRef.current);
         const xOf = (value) => ruler.x + (percent(value) / 100) * ruler.w;
         await cursor.move(xOf(dial.current.goal), ruler.y + 12);
         await cursor.press();

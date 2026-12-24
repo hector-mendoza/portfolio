@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { PERSON } from "@/lib/site";
 import { Cables } from "./cables";
-import { Ask, SectionAsks, useHome } from "./home-context";
-import { EASE_OUT, animate, boxIn, clamp } from "./motion";
-import shared from "./home.module.css";
+import { Ask, SectionAsks, useStage } from "@/components/stage/stage-context";
+import { EASE_OUT, animate, boxIn, clamp } from "@/components/stage/motion";
+import shared from "@/components/stage/stage.module.css";
 import styles from "./booking.module.css";
 
 /** What the form asks for, in order. Each device is at the end of a cable. */
@@ -42,7 +42,7 @@ function Plug({ color }) {
 
 /** What I do for a living, as something to play with: a booking that needs three systems to answer. */
 export default function Booking() {
-  const { cursor, section, projectOpen } = useHome();
+  const { cursor, section, projectOpen } = useStage();
   const sectionRef = useRef(null);
   const benchRef = useRef(null);
   const guestsRef = useRef(null);
@@ -78,7 +78,7 @@ export default function Booking() {
 
   /* The bench is the frame for plugs, the page for the cursor. */
   function benchOnPage() {
-    return boxIn(benchRef.current.closest("[data-home]"), benchRef.current);
+    return boxIn(benchRef.current.closest("[data-stage]"), benchRef.current);
   }
 
   /** The cursor takes a plug by its body, above the tip. */

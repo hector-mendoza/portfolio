@@ -165,12 +165,6 @@
   font-weight: 600;
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 28px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .topic,
   .topic::before,

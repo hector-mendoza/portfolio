@@ -3,6 +3,9 @@
   left: 0;
   top: 0;
   z-index: 70;
+  /* A page transition ignores a box without a size. */
+  width: 1px;
+  height: 1px;
   pointer-events: none;
 }
 

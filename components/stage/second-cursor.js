@@ -37,9 +37,10 @@ export class SecondCursor {
   /** `parts`: root, body, arrow, ring and bubble elements. */
   attach(parts) {
     this.parts = parts;
+    // Shown first: the bubble has no width to lean with while it is hidden.
+    parts.body.hidden = false;
     const start = this.dock("top");
     this.place(start.x, start.y);
-    parts.body.hidden = false;
     this.hush();
   }
 
@@ -74,9 +75,10 @@ export class SecondCursor {
     this.hush();
   }
 
-  hush() {
+  /** Puts the speech bubble away after a while. */
+  hush(after = QUIET_AFTER) {
     this.cancel(this.hushTimer);
-    this.hushTimer = this.later(() => this.show({ quiet: true }), QUIET_AFTER);
+    this.hushTimer = this.later(() => this.show({ quiet: true }), after);
   }
 
   /** Keeps the bubble on the screen: it flips to the left near the right edge, and above the arrow near the bottom. */
@@ -114,31 +116,38 @@ export class SecondCursor {
     });
   }
 
-  /** `onMove` is called along the way, for carrying something. */
-  move(x, y, onMove) {
+  /** Calls `step` with the time passed, in milliseconds, once per frame until it returns false. */
+  follow(step) {
     const { run } = this;
+    return new Promise((resolve, reject) => {
+      const start = performance.now();
+      const tick = (now) => {
+        if (run !== this.run || !this.parts) return reject(STOPPED);
+        if (step(Math.max(0, now - start)) === false) resolve();
+        else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /** `onMove` is called along the way, for carrying something. A higher `pace` gets there sooner. */
+  move(x, y, onMove, pace = 1) {
     const top = -this.parts.root.getBoundingClientRect().top;
     // Coming from off the screen, start at its edge instead of crossing the whole page.
     const from = onMove ? this.position : { x: this.position.x, y: clamp(this.position.y, top - 40, top + window.innerHeight + 40) };
     const dx = x - from.x;
     const dy = y - from.y;
     const distance = Math.hypot(dx, dy) || 1;
-    const duration = isCalm() ? 1 : Math.min(1000, 300 + distance * 0.55);
+    const duration = isCalm() ? 1 : Math.min(1000, 300 + distance * 0.55) / pace;
     const bend = Math.min(60, distance * 0.12);
 
-    return new Promise((resolve, reject) => {
-      const start = performance.now();
-      const tick = (now) => {
-        if (run !== this.run || !this.parts) return reject(STOPPED);
-        const progress = clamp((now - start) / duration, 0, 1);
-        const eased = easeInOut(progress);
-        const side = (Math.sin(eased * Math.PI) * bend) / distance;
-        this.place(from.x + dx * eased + dy * side, from.y + dy * eased - dx * side);
-        onMove?.(this.position.x, this.position.y);
-        if (progress < 1) requestAnimationFrame(tick);
-        else resolve();
-      };
-      requestAnimationFrame(tick);
+    return this.follow((passed) => {
+      const progress = Math.min(1, passed / duration);
+      const eased = easeInOut(progress);
+      const side = (Math.sin(eased * Math.PI) * bend) / distance;
+      this.place(from.x + dx * eased + dy * side, from.y + dy * eased - dx * side);
+      onMove?.(this.position.x, this.position.y);
+      return progress < 1;
     });
   }
 
@@ -176,13 +185,22 @@ export class SecondCursor {
     }
   }
 
-  /** A move nobody waits for. */
-  wander(x, y) {
+  /** Something small it does on its own. Whatever comes next simply replaces it. */
+  async errand(body) {
     this.run++;
-    this.move(x, y).catch(ignoreStop);
+    try {
+      await body();
+    } catch (error) {
+      ignoreStop(error);
+    }
+  }
+
+  wander(x, y) {
+    this.errand(() => this.move(x, y));
   }
 
   rest(section) {
+    if (!this.parts) return;
     const { x, y } = this.dock(section);
     this.wander(x, y);
   }

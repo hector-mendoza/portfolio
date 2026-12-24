@@ -984,94 +984,6 @@ body {
   background-color: hsl(0 84.2% 60.2%) !important;
 }
 
-/* Blog article prose */
-.blog-prose {
-  color: hsl(var(--foreground));
-}
-
-.blog-prose > * + * {
-  margin-top: 1.25rem;
-}
-
-.blog-prose-h2 {
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: hsl(var(--foreground));
-}
-
-.blog-prose-h3 {
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-  font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1.3;
-  color: hsl(var(--foreground));
-}
-
-.blog-prose-h4 {
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: hsl(var(--foreground));
-}
-
-.blog-prose-p {
-  font-size: 1.0625rem;
-  line-height: 1.8;
-  color: hsl(var(--muted-foreground));
-}
-
-.blog-prose-blockquote {
-  margin: 1.5rem 0;
-  border-left: 3px solid hsl(var(--primary));
-  padding-left: 1rem;
-  font-size: 1.125rem;
-  font-style: italic;
-  line-height: 1.7;
-  color: hsl(var(--foreground));
-}
-
-.blog-prose-ul,
-.blog-prose-ol {
-  margin: 1rem 0;
-  padding-left: 1.5rem;
-  color: hsl(var(--muted-foreground));
-}
-
-.blog-prose-ul {
-  list-style: disc;
-}
-
-.blog-prose-ol {
-  list-style: decimal;
-}
-
-.blog-prose-ul li + li,
-.blog-prose-ol li + li {
-  margin-top: 0.5rem;
-}
-
-.blog-prose-figure {
-  margin: 2rem 0;
-}
-
-.blog-prose-pre {
-  overflow-x: auto;
-  border-radius: 1rem;
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--secondary));
-  padding: 1rem 1.25rem;
-  font-family: var(--font-jetbrains), monospace;
-  font-size: 0.875rem;
-  line-height: 1.7;
-  color: hsl(var(--foreground));
-}
-
 /* ── Ambient fog (auto-moving, fixed) ── */
 @keyframes fog-drift-a {
   0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
@@ -1487,7 +1399,7 @@ body {
   --hi-border: hsl(var(--border));
 }
 
-/* The home page's lights go on and off in a growing circle. See components/home/lights.js. */
+/* The lights go on and off in a growing circle. See components/stage/lights.js. */
 html[data-lights-sweep]::view-transition-old(root),
 html[data-lights-sweep]::view-transition-new(root) {
   animation: none;
@@ -1503,7 +1415,227 @@ html[data-lights-sweep]::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:has([data-home]) {
+  html:has([data-stage]) {
     scroll-behavior: auto;
+  }
+}
+
+/* The blog jumps to the top of the next page instead of scrolling there, so the page transition starts in place. */
+html:has([data-blog]) {
+  scroll-behavior: auto;
+}
+
+/* The words the cursor has read so far. See components/blog/read-along.js. */
+::highlight(read-along) {
+  background-color: #ffd13d;
+  color: #14181d;
+}
+
+/*
+ * A folder turns into the post's page and back. The classes are given out in components/blog/folder.jsx and post.jsx.
+ * --covered and --tucked are the hidden parts of the folder and of its photo at the start. See measureFolder.
+ */
+[data-blog] [data-cursor] {
+  view-transition-name: second-cursor;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.folder),
+::view-transition-group(.title),
+::view-transition-group(.photo),
+::view-transition-group(.folder-back),
+::view-transition-group(.title-back),
+::view-transition-group(.photo-back),
+::view-transition-group(second-cursor) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1);
+}
+
+::view-transition-group(.folder),
+::view-transition-group(.folder-back) {
+  z-index: 1;
+}
+
+::view-transition-group(.post-in),
+::view-transition-group(.post-out) {
+  z-index: 2;
+}
+
+::view-transition-group(.title),
+::view-transition-group(.title-back),
+::view-transition-group(.photo),
+::view-transition-group(.photo-back) {
+  z-index: 3;
+}
+
+::view-transition-group(second-cursor) {
+  z-index: 4;
+}
+
+/* React shows the new page right away. The drawer has to stay in sight until the folder has covered it. */
+html:has([data-post])::view-transition-group(root) {
+  opacity: 1 !important;
+}
+
+html:has([data-post])::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-old(.photo),
+::view-transition-new(.photo),
+::view-transition-old(.photo-back),
+::view-transition-new(.photo-back),
+::view-transition-new(.title),
+::view-transition-new(.title-back),
+::view-transition-new(second-cursor) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Same words, other size: only the new ones, or they would show double. */
+::view-transition-old(.title),
+::view-transition-old(.title-back),
+::view-transition-old(second-cursor) {
+  display: none;
+}
+
+/* The post's page is one flat color. It fills the shape while the folder's face fades. */
+::view-transition-new(.folder),
+::view-transition-old(.folder-back) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(.folder) {
+  animation: square-corners 600ms cubic-bezier(0.6, 0, 0.1, 1) both;
+}
+
+::view-transition-old(.folder-back) {
+  animation: square-corners 600ms cubic-bezier(0.4, 0, 0.9, 1) reverse both;
+}
+
+::view-transition-image-pair(.folder) {
+  animation: folder-out 600ms cubic-bezier(0.6, 0, 0.1, 1) both;
+}
+
+::view-transition-old(.folder) {
+  z-index: 1;
+  animation: view-fade-out 200ms linear both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-image-pair(.folder-back) {
+  animation: folder-in 600ms cubic-bezier(0.6, 0, 0.1, 1) both;
+}
+
+::view-transition-new(.folder-back) {
+  animation: view-fade-in 200ms 280ms linear both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-image-pair(.photo) {
+  animation: photo-out 600ms cubic-bezier(0.6, 0, 0.1, 1) both;
+}
+
+/* On a phone the photo ends up below the screen, so there is nothing for it to turn into. */
+::view-transition-old(.photo):only-child,
+::view-transition-old(.photo-back):only-child {
+  animation: view-fade-out 200ms linear both;
+}
+
+::view-transition-image-pair(.photo-back) {
+  animation: photo-in 600ms cubic-bezier(0.6, 0, 0.1, 1) both;
+}
+
+::view-transition-new(.post-in) {
+  animation: post-in 460ms 340ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+::view-transition-old(.post-out) {
+  animation: post-out 240ms cubic-bezier(0.5, 0, 0.9, 0.4) both;
+}
+
+@keyframes square-corners {
+  from {
+    border-radius: 26px 26px 0 0;
+  }
+  to {
+    border-radius: 0;
+  }
+}
+
+@keyframes folder-out {
+  from {
+    clip-path: inset(-50px 0 var(--covered, 70%));
+  }
+  to {
+    clip-path: inset(-50px 0 0);
+  }
+}
+
+@keyframes folder-in {
+  from {
+    clip-path: inset(-50px 0 0);
+  }
+  to {
+    clip-path: inset(-50px 0 70%);
+  }
+}
+
+@keyframes photo-out {
+  from {
+    clip-path: inset(-60px -60px var(--tucked, 30%));
+  }
+  to {
+    clip-path: inset(-60px);
+  }
+}
+
+@keyframes photo-in {
+  from {
+    clip-path: inset(-60px);
+  }
+  to {
+    clip-path: inset(-60px -60px 100%);
+  }
+}
+
+@keyframes post-in {
+  from {
+    transform: translateY(22vh);
+    opacity: 0;
+  }
+}
+
+@keyframes post-out {
+  to {
+    transform: translateY(12vh);
+    opacity: 0;
+  }
+}
+
+@keyframes view-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes view-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

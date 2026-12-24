@@ -1,0 +1,103 @@
+.text > * + * {
+  margin-top: 1.05em;
+}
+
+.text :is(h2, h3, h4) {
+  margin-top: 1.7em;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.text > :first-child {
+  margin-top: 0;
+}
+
+.text h2 {
+  font-size: 1.6em;
+}
+
+.text h3 {
+  font-size: 1.3em;
+}
+
+.text h4 {
+  font-size: 1.1em;
+}
+
+.text :is(h2, h3, h4) + * {
+  margin-top: 0.7em;
+}
+
+.text :is(ul, ol) {
+  padding-left: 1.25em;
+}
+
+.text ul {
+  list-style: disc;
+}
+
+.text ol {
+  list-style: decimal;
+}
+
+.text li + li {
+  margin-top: 0.5em;
+}
+
+.text li::marker {
+  color: #c93206;
+}
+
+.text a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.18em;
+}
+
+.text a:hover {
+  text-decoration-thickness: 0.18em;
+}
+
+.text blockquote {
+  padding-left: 0.9em;
+  border-left: 5px solid #ffd13d;
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.text code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.35em;
+  background: rgb(120 134 150 / 0.2);
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.86em;
+}
+
+.text pre {
+  padding: 1.1em 1.3em;
+  border-radius: 16px;
+  overflow-x: auto;
+  background: #14181d;
+  color: #f3f6f9;
+  font-size: 0.8em;
+  line-height: 1.6;
+}
+
+.text pre code {
+  padding: 0;
+  background: none;
+  font-size: 1em;
+}
+
+.text figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.text figcaption {
+  margin-top: 0.6em;
+  font-size: 0.8em;
+}

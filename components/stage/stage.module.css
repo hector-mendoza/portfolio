@@ -1,4 +1,4 @@
-/* The page, and the pieces its sections share. */
+/* A page with a second cursor, and the pieces its sections share. */
 
 html:has(.page) {
   background: #e6eaee;
@@ -86,6 +86,13 @@ html[data-lights="off"]:has(.page) {
 .link:hover,
 .link:focus-visible {
   background-size: 100% 2px;
+}
+
+/* The links at the end of a page. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
 }
 
 /* A thick button that goes down when pressed. */

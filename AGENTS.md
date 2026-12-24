@@ -51,14 +51,25 @@ Live: https://www.hectormendoza.me
 | `/api/agent` | Public JSON profile (CORS `*`, intentional) |
 | `/api/crawl-rules` | Served as `/robots.txt` |
 
+## The second cursor
+
+The home page and the blog share `components/stage/`.
+
+- The cursor carries out the requests in the bar. `second-cursor.js` moves it and shows its line and checklist. A section starts work with `cursor.task(steps, run)`, and small things of its own with `cursor.errand(run)`; anything the visitor does takes over through `cursor.giveWay()`.
+- A page gets all of it from `useNewStage()` and passes `stage` to `<StageContext>`. Its sections are marked `data-section` and each has a `data-dock`, where the cursor rests. Each section keeps its own requests in `<SectionAsks>`.
+- Dark mode is `data-lights="off"` on `<html>`, set before paint by `lib/lights-script.js`. Only pages with a `data-stage` root use it.
+- Every movement needs a calm version. Check `isCalm()` from `motion.js`, or use its `animate()` and `Loop`.
+
 ## Home page
 
-- A second cursor carries out the requests in the bar. `components/home/second-cursor.js` moves it and shows its line and checklist. A section starts work with `cursor.task(steps, run)`; anything the visitor does takes over through `cursor.giveWay()`.
-- `home.jsx` holds the sections and the shared state in `home-context.jsx`. Each section keeps its own requests in `<SectionAsks>`.
 - Projects open in place. `open-project.js` keeps the address and Back in step, and `seam.js` draws the page being pulled in. All project pages are in the server HTML and open through `:target` without JavaScript.
-- Dark mode is `data-lights="off"` on `<html>`, set before paint by `lib/lights-script.js`. Only the home page uses it.
-- Every movement needs a calm version. Check `isCalm()` from `motion.js`, or use its `animate()` and `Loop`.
 - To add a project: add it to `lib/projects.js`, add its look to `project-looks.js`, and add `<slug>-800.webp`, `<slug>-1600.webp` and `<slug>-phone.webp` to `public/work/`.
+
+## Blog
+
+- `lib/blog-folders.ts` turns posts into folders: reading time from the real word count, color, and the cursor's remark. Colors are dealt out from the oldest post on, so a post keeps its color.
+- `drawer.jsx` is `/blog`, `post.jsx` a post, `folder.jsx` the folder both show. A folder turns into the post's page through React's `<ViewTransition>`: the names come from `<Morph>`, the movement from the end of `app/globals.css`. Links back to the drawer need `transitionTypes={[PUT_BACK]}`. Try it on a production build, because in development the page is not prefetched and the pair does not match.
+- `read-along.js` marks the words with the CSS Custom Highlight API. `::highlight(read-along)` has to stay in `globals.css`: CSS modules rename it.
 
 ## Commands
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
-import { Ask, useHome } from "./home-context";
+import { Ask, useStage } from "./stage-context";
 import LightSwitch from "./light-switch";
 import { toggleLights, useLightsOff } from "./lights";
 import { EASE_OUT, animate } from "./motion";
@@ -42,8 +42,8 @@ function visibleSwitch() {
 }
 
 /** Follows the visitor down the page with the requests of the section on screen. Sections fill it with <SectionAsks>. */
-export default function AskBar({ ref, onSlot }) {
-  const { cursor, section, docked, askSlot } = useHome();
+export default function AskBar() {
+  const { cursor, section, docked, askSlot, setAskSlot, barRef } = useStage();
   const { plan } = useSyncExternalStore(cursor.subscribe, cursor.getView, cursor.getView);
   const lightsOff = useLightsOff();
   const pillRef = useRef(null);
@@ -81,11 +81,11 @@ export default function AskBar({ ref, onSlot }) {
   }
 
   return (
-    <div ref={ref} className={styles.bar} data-docked={docked || undefined} data-ready={askSlot ? "" : undefined}>
+    <div ref={barRef} className={styles.bar} data-docked={docked || undefined} data-ready={askSlot ? "" : undefined}>
       <div className={styles.frame}>
         <Plan plan={plan} />
         <div ref={pillRef} className={styles.pill} role="group" aria-label="Ask the second cursor">
-          <div ref={onSlot} className={styles.slot} />
+          <div ref={setAskSlot} className={styles.slot} />
           <Ask onClick={askForLights}>{lightsOff ? "Lights on" : "Lights off"}</Ask>
           {docked && <LightSwitch />}
         </div>

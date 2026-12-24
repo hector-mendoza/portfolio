@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { MAIL_TOPICS, mailDraft, mailtoHref } from "@/lib/mail-draft";
 import { PERSON } from "@/lib/site";
-import { Ask, SectionAsks, useHome } from "./home-context";
-import shared from "./home.module.css";
+import { Ask, SectionAsks, useStage } from "@/components/stage/stage-context";
+import ProfileLinks from "@/components/stage/profile-links";
+import shared from "@/components/stage/stage.module.css";
 import styles from "./contact.module.css";
 
 const LINES = {
@@ -14,15 +15,9 @@ const LINES = {
   hello: ["Those are the best ones.", "Send it. I dare you."],
 };
 const EMPTY = { subject: "", body: "" };
-const PROFILE_NAMES = { "github.com": "GitHub", "linkedin.com": "LinkedIn", "threads.com": "Threads" };
-
-function profileName(url) {
-  const host = new URL(url).hostname.replace(/^www\./, "");
-  return PROFILE_NAMES[host] ?? host;
-}
 
 export default function Contact() {
-  const { cursor, tennis } = useHome();
+  const { cursor, tennis } = useStage();
   const [mail, setMail] = useState(EMPTY);
   const [topic, setTopic] = useState(null);
   const [copied, setCopied] = useState("Copy");
@@ -116,16 +111,11 @@ export default function Contact() {
       </div>
 
       <footer className={styles.footer}>
-        <div className={styles.links}>
-          {PERSON.sameAs.map((url) => (
-            <a key={url} href={url} rel="me" className={shared.link}>
-              {profileName(url)}
-            </a>
-          ))}
+        <ProfileLinks>
           <Link href="/blog" className={shared.link}>
             Blog
           </Link>
-        </div>
+        </ProfileLinks>
         <a href="#top" className={shared.link}>
           Back to the top
         </a>

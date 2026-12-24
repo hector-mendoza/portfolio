@@ -1,7 +1,7 @@
 import JsonLd from "@/components/seo/json-ld";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { EDUCATION, EXPERIENCE, FAQ, PERSON, PROJECTS, SITE_URL, breadcrumbJsonLd, faqJsonLd, profilePageJsonLd } from "@/lib/site";
-import styles from "../blog/blog.module.css";
+import styles from "./about.module.css";
 
 export const metadata = {
   title: "About Hector Mendoza | Senior Software Engineer in Morelia, Mexico",

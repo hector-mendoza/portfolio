@@ -1,11 +1,11 @@
 "use client";
 
-import { useHome } from "./home-context";
+import { useStage } from "./stage-context";
 import { toggleLights, useLightsOff } from "./lights";
 import styles from "./light-switch.module.css";
 
 export default function LightSwitch() {
-  const { cursor } = useHome();
+  const { cursor } = useStage();
   const off = useLightsOff();
 
   function flip(event) {

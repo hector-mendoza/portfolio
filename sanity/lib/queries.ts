@@ -12,7 +12,8 @@ export const postsQuery = groq`
     featured,
     accent,
     publishedAt,
-    coverImage
+    coverImage,
+    "text": pt::text(body)
   }
 `;
 
@@ -36,6 +37,7 @@ export const postBySlugQuery = groq`
     accent,
     publishedAt,
     coverImage,
-    body
+    body,
+    "text": pt::text(body)
   }
 `;

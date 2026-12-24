@@ -1,4 +1,4 @@
-import { EASE_OUT, Loop, animate, boxIn, clamp, isCalm, spring } from "./motion";
+import { EASE_OUT, Loop, animate, boxIn, clamp, isCalm, spring } from "@/components/stage/motion";
 
 /** From a plug's tip to where its cable starts. */
 const PLUG_LENGTH = 71;

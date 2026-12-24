@@ -1,4 +1,4 @@
-import { Loop, clamp, isCalm, spring } from "./motion";
+import { Loop, clamp, isCalm, spring } from "@/components/stage/motion";
 
 /** The seam's rest is this far above the bottom of the screen. */
 const REST_HEIGHT = 84;

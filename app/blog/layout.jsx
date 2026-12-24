@@ -1,6 +1,4 @@
-import BoneyardProvider from "@/components/boneyard-provider";
-import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import styles from "./blog.module.css";
+import { onest } from "../fonts";
 
 export const metadata = {
   title: "Blog | Hector Mendoza",
@@ -16,13 +14,10 @@ export const metadata = {
   },
 };
 
+export const viewport = {
+  themeColor: "#e6eaee",
+};
+
 export default function BlogLayout({ children }) {
-  return (
-    <div className={styles.shell} data-portfolio-ui>
-      <BoneyardProvider />
-      <SiteHeader />
-      {children}
-      <SiteFooter />
-    </div>
-  );
+  return <div className={onest.variable}>{children}</div>;
 }

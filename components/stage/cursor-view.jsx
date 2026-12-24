@@ -1,28 +1,29 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
-import { useHome } from "./home-context";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { useStage } from "./stage-context";
 import styles from "./cursor-view.module.css";
 
 /** The second cursor's arrow and speech bubble. Decoration: everything it does can also be done by hand. */
-export default function CursorView({ rootRef, onDark }) {
-  const { cursor } = useHome();
+export default function CursorView({ onDark }) {
+  const { cursor } = useStage();
   const { line, quiet } = useSyncExternalStore(cursor.subscribe, cursor.getView, cursor.getView);
   const bodyRef = useRef(null);
   const arrowRef = useRef(null);
   const ringRef = useRef(null);
   const bubbleRef = useRef(null);
 
-  useEffect(() => {
+  // Before the first paint, so that a page transition can take the cursor along. The root's ref is not set yet by then.
+  useLayoutEffect(() => {
     cursor.attach({
-      root: rootRef.current,
+      root: bodyRef.current.closest("[data-stage]"),
       body: bodyRef.current,
       arrow: arrowRef.current,
       ring: ringRef.current,
       bubble: bubbleRef.current,
     });
     return () => cursor.detach();
-  }, [cursor, rootRef]);
+  }, [cursor]);
 
   useLayoutEffect(() => cursor.lean(), [cursor, line]);
 

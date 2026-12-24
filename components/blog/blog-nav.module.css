@@ -1,0 +1,29 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 32px;
+  padding: 34px var(--gutter) 0;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(12px, 2vw, 30px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 899px) {
+  .header {
+    padding-top: 20px;
+  }
+}

@@ -1,4 +1,4 @@
-import { Loop, clamp, isCalm, isSmall, spring } from "./motion";
+import { Loop, clamp, isCalm, isSmall, spring } from "@/components/stage/motion";
 
 /** How far down its title bar a window is held. */
 const GRIP = 24;

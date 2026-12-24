@@ -3,8 +3,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { safeHref } from "@/lib/safe-href";
-import { useHome } from "./home-context";
-import { EASE_OUT, EASE_SWEEP, animate, boxIn, isCalm } from "./motion";
+import { useStage } from "@/components/stage/stage-context";
+import { EASE_OUT, EASE_SWEEP, animate, boxIn, isCalm } from "@/components/stage/motion";
 import { findProject, homeProjects } from "./project-looks";
 import { Seam } from "./seam";
 import { DesktopShot, PhoneShot } from "./shots";
@@ -103,7 +103,7 @@ function ProjectPage({ project, place }) {
  * one is the target of its own link (/#astes), so without JavaScript the links still open them.
  */
 export default function ProjectPages({ project, live, onTurn, onClose, onClosed }) {
-  const { cursor } = useHome();
+  const { cursor } = useStage();
   const panelRef = useRef(null);
   const closeRef = useRef(null);
   const handleRef = useRef(null);

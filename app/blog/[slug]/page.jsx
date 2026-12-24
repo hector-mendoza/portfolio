@@ -1,17 +1,11 @@
 import { notFound } from "next/navigation";
-import BlogPortableText from "@/components/blog-portable-text";
-import BlogBackLink from "@/components/blog-back-link";
-import { HairlineLoupe } from "@/components/hairline-terminal";
-import BlogShare from "@/components/blog-share";
-import {
-  formatPostDate,
-  getPostBySlug,
-  getPostSlugs,
-} from "@/lib/blog";
-import { urlForImage } from "@/sanity/lib/image";
+import Post from "@/components/blog/post";
+import PostBody from "@/components/blog/post-body";
 import JsonLd from "@/components/seo/json-ld";
+import { getPostBySlug, getPostSlugs, getPosts } from "@/lib/blog";
+import { toFolders } from "@/lib/blog-folders";
 import { articleJsonLd } from "@/lib/site";
-import styles from "../blog.module.css";
+import { urlForImage } from "@/sanity/lib/image";
 
 export const revalidate = 60;
 
@@ -48,68 +42,35 @@ export async function generateMetadata({ params }) {
   };
 }
 
+/** The browser's own bars take the color of the folder. */
+export async function generateViewport({ params }) {
+  const { slug } = await params;
+  const folder = toFolders(await getPosts()).find((candidate) => candidate.slug === slug);
+  return folder ? { themeColor: folder.background } : {};
+}
+
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const [post, posts] = await Promise.all([getPostBySlug(slug), getPosts()]);
 
   if (!post) {
     notFound();
   }
 
-  const coverUrl = post.coverImage
-    ? urlForImage(post.coverImage)?.width(1400).height(780).url()
-    : null;
+  const folders = toFolders(posts);
+  const index = folders.findIndex((folder) => folder.slug === slug);
+  const folder = folders[index] ?? toFolders([post])[0];
+  // The post published before this one. After the first post comes the newest.
+  const next = folders.length > 1 ? folders[(index + 1) % folders.length] : null;
+  const large = post.coverImage ? urlForImage(post.coverImage)?.width(2000).url() : null;
+  const photo = folder.photo && { ...folder.photo, large, alt: post.coverImage?.alt ?? "" };
 
   return (
-    <main className={styles.page} id="top">
-      <JsonLd data={articleJsonLd({ ...post, image: coverUrl ?? undefined })} />
-      <article className={styles.article}>
-        <BlogBackLink />
-
-        <div className={styles.articleFigure}>
-          <HairlineLoupe />
-        </div>
-
-        <header className={styles.articleHeader}>
-          <div className={styles.meta}>
-            <span>{post.category}</span>
-            <span>{formatPostDate(post.publishedAt)}</span>
-          </div>
-
-          <h1 className={styles.articleTitle}>{post.title}</h1>
-
-          {post.subtitle ? (
-            <p className={styles.subtitle}>{post.subtitle}</p>
-          ) : null}
-
-          <p className={styles.articleDescription}>{post.description}</p>
-
-          {post.tags?.length ? (
-            <div className={styles.tags}>
-              {post.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
-          ) : null}
-
-          <BlogShare
-            title={post.title}
-            url={`https://www.hectormendoza.me/blog/${post.slug}`}
-            description={post.description}
-          />
-        </header>
-
-        {coverUrl ? (
-          <div className={styles.cover}>
-            <img
-              src={coverUrl}
-              alt={post.coverImage?.alt ?? post.title}
-            />
-          </div>
-        ) : null}
-
-        <BlogPortableText value={post.body} />
-      </article>
-    </main>
+    <>
+      <JsonLd data={articleJsonLd({ ...post, image: large ?? undefined })} />
+      <Post folder={folder} photo={photo} next={next} url={`https://www.hectormendoza.me/blog/${post.slug}`}>
+        <PostBody value={post.body} />
+      </Post>
+    </>
   );
 }

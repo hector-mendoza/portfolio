@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PERSON } from "@/lib/site";
-import { Ask, SectionAsks, onPlainClick, useHome } from "./home-context";
-import LightSwitch from "./light-switch";
-import { boxIn, isSmall } from "./motion";
+import { Ask, SectionAsks, onPlainClick, useStage } from "@/components/stage/stage-context";
+import LightSwitch from "@/components/stage/light-switch";
+import { boxIn, isSmall } from "@/components/stage/motion";
 import { findProject } from "./project-looks";
 import { DesktopShot } from "./shots";
 import { WindowStack } from "./window-stack";
-import shared from "./home.module.css";
+import shared from "@/components/stage/stage.module.css";
 import styles from "./hero.module.css";
 
 /** Percentages of the first screen. `phone` is the place on a narrow one. */
@@ -24,7 +24,7 @@ const FORMAL = `I lead web integrations at ${PERSON.employer}. I also build webs
 const PLAIN = "I get booking systems to talk to websites. If I do it well, nobody notices.";
 
 export default function Hero() {
-  const { cursor, openProject } = useHome();
+  const { cursor, openProject } = useStage();
   const heroRef = useRef(null);
   const introRef = useRef(null);
   const stackRef = useRef(null);

@@ -1,4 +1,4 @@
-import { animate, boxIn, clamp } from "./motion";
+import { animate, boxIn, clamp } from "@/components/stage/motion";
 
 const POINTS_TO_WIN = 4;
 /** Where in a shot the ball bounces, and where it is out of reach. */
@@ -159,7 +159,7 @@ export class TennisMatch {
     put(parts.theirs, them.x, them.y);
     put(parts.ball, ball.x, ball.y, 1 + lift / 130);
     put(parts.shade, ball.x + 5 + lift * 0.35, ball.y + 7 + lift * 0.45);
-    const court = boxIn(parts.court.closest("[data-home]"), parts.court);
+    const court = boxIn(parts.court.closest("[data-stage]"), parts.court);
     this.cursor.place(court.x + them.x + 5, court.y + them.y + 8);
   }
 

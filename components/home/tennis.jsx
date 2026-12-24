@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Ask, SectionAsks, useHome } from "./home-context";
+import { Ask, SectionAsks, useStage } from "@/components/stage/stage-context";
 import { TennisMatch } from "./tennis-match";
-import shared from "./home.module.css";
+import shared from "@/components/stage/stage.module.css";
 import styles from "./tennis.module.css";
 
 const POINTS = ["love", "15", "30", "40", "game"];
@@ -13,7 +13,7 @@ const WON_POINT = ["Sorry.", "That was the wind.", "Out? No. In.", "I barely tou
 const NO_SCORE = { me: 0, them: 0 };
 
 export default function Tennis() {
-  const { cursor, section, tennis } = useHome();
+  const { cursor, section, tennis } = useStage();
   const [score, setScore] = useState(NO_SCORE);
   const [playing, setPlaying] = useState(false);
   const [easy, setEasy] = useState(false);
