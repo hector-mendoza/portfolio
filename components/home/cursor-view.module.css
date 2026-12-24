@@ -1,0 +1,65 @@
+.body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.body[hidden] {
+  display: none;
+}
+
+.ring {
+  position: absolute;
+  left: -26px;
+  top: -26px;
+  width: 52px;
+  height: 52px;
+  border: 3px solid #ff4d1c;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.arrow {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 34px;
+  max-width: none;
+  overflow: visible;
+  filter: drop-shadow(0 4px 5px rgb(16 24 34 / 0.35));
+  transform-origin: 3px 3px;
+}
+
+/* Its side and corner are set by SecondCursor.lean(). */
+.bubble {
+  position: absolute;
+  left: 26px;
+  top: 28px;
+  width: max-content;
+  max-width: min(270px, 60vw);
+  padding: 9px 15px 10px;
+  border-radius: 5px 19px 19px 19px;
+  background: #c93206;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.28;
+  font-weight: 600;
+  box-shadow: 0 10px 20px -8px rgb(16 24 34 / 0.5);
+  transition: transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.bubble[data-dark] {
+  background: #14181d;
+}
+
+.bubble[data-quiet] {
+  transform: scale(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    transition: none;
+  }
+}

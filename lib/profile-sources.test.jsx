@@ -1,12 +1,15 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import HomePage from "@/app/page";
 import PortfolioHome from "@/components/portfolio-home";
+import { homeProjects } from "@/components/home/project-looks";
 import { projects } from "@/lib/projects";
+import { safeHref } from "@/lib/safe-href";
 import { EDUCATION, EXPERIENCE, PERSON, PROJECTS } from "@/lib/site";
 
+vi.mock("next/font/google", () => ({ Onest: () => ({ variable: "font-onest" }) }));
 vi.mock("@/components/hairline-terminal", () => ({
   default: () => null,
   HairlineBranches: () => null,
@@ -22,11 +25,40 @@ vi.mock("@/components/site-chrome", () => ({ SiteHeader: () => null, SiteFooter:
 describe("home page", () => {
   it("links every project once, the email, and each profile", () => {
     render(<HomePage />);
-    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-    for (const url of [...projects.map((project) => project.url), `mailto:${PERSON.email}`, ...PERSON.sameAs]) {
+    // The project pages are in the document but closed, so their links count as hidden.
+    const hrefs = screen.getAllByRole("link", { hidden: true }).map((link) => link.getAttribute("href"));
+    // safeHref writes https://example.com as https://example.com/
+    for (const url of [...projects.map((project) => safeHref(project.url)), `mailto:${PERSON.email}`, ...PERSON.sameAs]) {
       expect(hrefs.filter((href) => href === url), url).toHaveLength(1);
     }
     for (const project of projects) expect(screen.getByText(project.description)).toBeInTheDocument();
+  });
+
+  it("shows every project in lib/projects.js, with its pictures", () => {
+    expect(homeProjects.map((project) => project.slug).sort()).toEqual(projects.map((project) => project.slug).sort());
+    const { container } = render(<HomePage />);
+    for (const { slug } of projects) {
+      expect(container.querySelector(`[data-tile="${slug}"]`), slug).toHaveAttribute("href", `#${slug}`);
+      expect(container.querySelector(`article#${slug}`), slug).not.toBeNull();
+    }
+    const files = [...container.querySelectorAll("img")].flatMap((image) => [
+      image.getAttribute("src"),
+      ...(image.getAttribute("srcset")?.split(",").map((source) => source.trim().split(" ")[0]) ?? []),
+    ]);
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) expect(fs.existsSync(path.resolve(import.meta.dirname, `../public${file}`)), file).toBe(true);
+  });
+
+  it("opens a project at its own address and closes it again", async () => {
+    const { container } = render(<HomePage />);
+    const { slug, title } = projects[0];
+    const panel = container.querySelector('[role="dialog"]');
+    fireEvent.click(container.querySelector(`[data-tile="${slug}"]`));
+    await waitFor(() => expect(panel).toHaveAttribute("aria-label", title));
+    expect(window.location.hash).toBe(`#${slug}`);
+    fireEvent.keyDown(document.activeElement, { key: "Escape" });
+    await waitFor(() => expect(panel).not.toHaveAttribute("data-open"));
+    expect(window.location.hash).toBe("");
   });
 });
 

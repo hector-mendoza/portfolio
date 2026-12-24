@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Portfolio agent guide
 
-Personal site for Hector Mendoza: a plain home page, the earlier single-page portfolio, and a Sanity blog.
+Personal site for Hector Mendoza: a home page with a second cursor that works on requests, the earlier single-page portfolio, and a Sanity blog.
 
 Live: https://www.hectormendoza.me
 
@@ -30,7 +30,9 @@ Live: https://www.hectormendoza.me
 | Data | Canonical file | Consumers |
 | --- | --- | --- |
 | Person, experience, education, FAQ, JSON-LD helpers | `lib/site.js` | `/about`, `/classic`, SEO, `/api/agent` |
-| Projects (one-line description, client or own, stack) | `lib/projects.js` | `/`, `/classic`, `/api/agent` |
+| Projects (slug, one-line description, client or own, stack) | `lib/projects.js` | `/`, `/classic`, `/api/agent` |
+| How a project looks on the home page (order, colors, short label, the cursor's remark) | `components/home/project-looks.js` · pictures in `public/work/` | `/` |
+| Year-by-year lines and timeline | `lib/career.js` (bars come from `lib/site.js`) | `/` |
 | Blog posts | Sanity (`sanity/schemaTypes/post.ts`) | `/blog` via `lib/blog.ts` |
 | Agent / crawler copy | `public/llms.txt` + `/api/agent` | AI crawlers |
 
@@ -40,7 +42,7 @@ Live: https://www.hectormendoza.me
 
 | Path | Role |
 | --- | --- |
-| `/` | Plain home page: short introduction, projects, contact (`app/page.jsx`) |
+| `/` | Home page (`app/page.jsx`, `components/home/`). `/#<slug>` opens a project |
 | `/classic` | Earlier single-page portfolio |
 | `/about` | Crawlable profile + FAQ |
 | `/blog`, `/blog/[slug]` | Sanity posts (`revalidate = 60`) |
@@ -48,6 +50,15 @@ Live: https://www.hectormendoza.me
 | `/bones` | Boneyard snapshot target — **noindex**, not for visitors |
 | `/api/agent` | Public JSON profile (CORS `*`, intentional) |
 | `/api/crawl-rules` | Served as `/robots.txt` |
+
+## Home page
+
+- A second cursor carries out the requests in the bar. `components/home/second-cursor.js` moves it and shows its line and checklist. A section starts work with `cursor.task(steps, run)`; anything the visitor does takes over through `cursor.giveWay()`.
+- `home.jsx` holds the sections and the shared state in `home-context.jsx`. Each section keeps its own requests in `<SectionAsks>`.
+- Projects open in place. `open-project.js` keeps the address and Back in step, and `seam.js` draws the page being pulled in. All project pages are in the server HTML and open through `:target` without JavaScript.
+- Dark mode is `data-lights="off"` on `<html>`, set before paint by `lib/lights-script.js`. Only the home page uses it.
+- Every movement needs a calm version. Check `isCalm()` from `motion.js`, or use its `animate()` and `Loop`.
+- To add a project: add it to `lib/projects.js`, add its look to `project-looks.js`, and add `<slug>-800.webp`, `<slug>-1600.webp` and `<slug>-phone.webp` to `public/work/`.
 
 ## Commands
 
@@ -105,3 +116,11 @@ Home and classic routes work without Sanity. Blog returns empty when the client 
 
 - Do not treat `/bones` as a product page.
 - Dependabot already tracks production vulns; prefer upstream bumps over local patches unless a fix is required now.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

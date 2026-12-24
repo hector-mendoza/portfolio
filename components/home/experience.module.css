@@ -1,0 +1,174 @@
+.section {
+  padding-bottom: clamp(70px, 7vw, 104px);
+}
+
+.year {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px clamp(24px, 3.4vw, 54px);
+  margin-top: clamp(24px, 3vw, 46px);
+}
+
+.dock {
+  left: 75%;
+  top: 0;
+}
+
+/* Cut to the height of the digits, so only one row of each wheel shows. */
+.number {
+  flex: none;
+  display: flex;
+  height: 0.75em;
+  margin-left: -0.055em;
+  overflow: visible clip;
+  font-size: clamp(140px, 27vw, 390px);
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.number > span {
+  margin-top: -0.112em;
+}
+
+.wheel {
+  display: block;
+  text-align: center;
+}
+
+.wheel span {
+  display: block;
+  height: 1em;
+}
+
+.line {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: flex-end;
+  min-height: 6em;
+  font-size: clamp(23px, 2.15vw, 31px);
+  line-height: 1.22;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.ruler {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin-top: clamp(40px, 4.4vw, 64px);
+  padding: 26px 0 10px;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lane {
+  position: relative;
+  height: 54px;
+}
+
+.span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 13px;
+  opacity: 0.32;
+  transition: opacity 260ms;
+}
+
+.span[data-active] {
+  opacity: 1;
+}
+
+.span[data-kind="school"] {
+  background: #8db8ff;
+}
+
+.span[data-kind="short"] {
+  background: #ffd13d;
+}
+
+.span[data-kind="before"] {
+  background: #79d1ad;
+}
+
+.span[data-kind="now"] {
+  background: #ff8457;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 54px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.1;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.label[data-active] {
+  color: #14181d;
+}
+
+.head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+}
+
+.head::before,
+.head::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+}
+
+.head::before {
+  left: -2px;
+  top: 10px;
+  bottom: 0;
+  width: 4px;
+  border-radius: 2px;
+}
+
+.head::after {
+  left: -15px;
+  top: -8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px 9px 15px 15px;
+}
+
+@media (max-width: 899px) {
+  .dock {
+    left: 5%;
+    top: calc(100% + 14px);
+  }
+
+  .line {
+    align-items: flex-start;
+    min-height: 5em;
+  }
+
+  .ruler {
+    margin-top: 104px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .span {
+    transition: none;
+  }
+}

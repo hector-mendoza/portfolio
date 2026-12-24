@@ -13,7 +13,8 @@ export function BrandLogo({ className = "" }) {
   );
 }
 
-export function SiteHeader() {
+/** `workHref` is for /classic, which has its own list of projects. */
+export function SiteHeader({ workHref = "/#projects" }) {
   return (
     <header className={styles.header}>
       <Link className={styles.brand} href="/" aria-label="Hector Mendoza, home">
@@ -21,7 +22,7 @@ export function SiteHeader() {
       </Link>
       <nav className={styles.nav} aria-label="Primary navigation">
         <Link href="/">Home</Link>
-        <Link href="/classic#work">Work</Link>
+        <Link href={workHref}>Work</Link>
         <Link href="/classic#about">About</Link>
         <Link href="/blog">Writing</Link>
       </nav>

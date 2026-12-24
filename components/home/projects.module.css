@@ -1,0 +1,234 @@
+.section {
+  padding: clamp(100px, 9vw, 132px) var(--gutter) clamp(70px, 7vw, 110px);
+}
+
+.dock {
+  left: 41%;
+  top: calc(clamp(100px, 9vw, 132px) + 20px);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 40px;
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+
+.title {
+  font-size: clamp(38px, 5vw, 72px);
+}
+
+.filters {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 5px;
+  border-radius: 30px;
+  background: var(--card);
+  font-weight: 600;
+}
+
+.filters button {
+  position: relative;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 25px;
+  transition: color 200ms;
+}
+
+.filters button[aria-pressed="true"] {
+  color: #fff;
+}
+
+.thumb {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  bottom: 5px;
+  width: calc((100% - 10px) / 3);
+  border-radius: 25px;
+  background: #14181d;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 420ms;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tile {
+  --inset: clamp(16px, 1.9vw, 28px);
+
+  position: relative;
+  grid-column: span var(--columns);
+  height: 420px;
+  border-radius: 22px;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+
+.tile[hidden] {
+  display: none;
+}
+
+.label {
+  position: absolute;
+  left: var(--inset);
+  right: var(--inset);
+  top: clamp(16px, 1.8vw, 26px);
+}
+
+.name {
+  font-size: clamp(23px, 2.35vw, 34px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.name span {
+  display: inline-block;
+}
+
+.what {
+  margin-top: 6px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.25;
+}
+
+.desktop,
+.phone {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  transition: transform 620ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.desktop {
+  left: var(--inset);
+  top: 36%;
+  width: 104%;
+  aspect-ratio: 8 / 5;
+  object-position: 0 0;
+  border-radius: 12px 0 0;
+  box-shadow: 0 20px 50px -10px rgb(0 0 0 / 0.5);
+}
+
+.phone {
+  left: 50%;
+  top: 39%;
+  width: min(232px, 68%);
+  margin-left: max(-116px, -34%);
+  aspect-ratio: 1 / 2;
+  object-position: top;
+  border: 6px solid #0f1216;
+  border-radius: 28px;
+  box-shadow: 0 20px 44px -10px rgb(0 0 0 / 0.55);
+}
+
+/* Four sheets of paper in a stack that fans out. */
+.file {
+  position: absolute;
+  left: calc(33% - var(--index) * 8.6%);
+  top: calc(29% + var(--index) * 14%);
+  width: min(250px, 62%);
+  height: 260px;
+  padding: 15px 18px;
+  border-radius: 10px 26px 10px 10px;
+  background: #fff;
+  color: #14181d;
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 600;
+  box-shadow: 0 12px 26px -10px rgb(10 20 50 / 0.5);
+  transform: rotate(calc(5deg - var(--index) * 3.4deg));
+  transition: transform 520ms cubic-bezier(0.2, 1.2, 0.3, 1);
+}
+
+.countdown {
+  position: absolute;
+  left: var(--inset);
+  bottom: clamp(12px, 1.6vw, 22px);
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 600;
+}
+
+.countdown span {
+  display: block;
+}
+
+.countdown span:first-child {
+  margin-bottom: 14px;
+  font-size: clamp(130px, 14vw, 205px);
+  line-height: 0.8;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.arrow {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  color: #14181d;
+  transform: scale(0);
+  transition: transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.arrow svg {
+  width: 22px;
+}
+
+.tile:is(:hover, :focus-visible) .desktop,
+.tile:is(:hover, :focus-visible) .phone {
+  transform: translateY(-26px) rotate(-1.2deg);
+}
+
+.tile:is(:hover, :focus-visible) .arrow {
+  transform: none;
+}
+
+.tile:is(:hover, :focus-visible) .file {
+  transform: translate(calc(28px - var(--index) * 14px), calc(26px - var(--index) * 20px)) rotate(calc(12deg - var(--index) * 7deg));
+}
+
+.tile:active {
+  transform: scale(0.985);
+}
+
+@media (max-width: 899px) {
+  .dock {
+    left: 12%;
+    top: 408px;
+  }
+
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tile {
+    grid-column: span var(--phone-columns);
+    height: 310px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filters button,
+  .thumb,
+  .desktop,
+  .phone,
+  .file,
+  .arrow {
+    transition: none;
+  }
+}

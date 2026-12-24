@@ -1,0 +1,311 @@
+.section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 44px clamp(30px, 5vw, 80px);
+  background: var(--bench);
+}
+
+.text {
+  position: relative;
+  flex: 5 1 320px;
+  min-width: 0;
+}
+
+.title {
+  margin-bottom: 24px;
+  font-size: clamp(38px, 4vw, 60px);
+  text-wrap: balance;
+}
+
+.text p {
+  max-width: 25em;
+}
+
+.text .hint {
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.dock {
+  left: 8%;
+  top: calc(100% + 46px);
+}
+
+/* The bench. Its form, cables and devices keep their own colors when the lights are off. */
+.bench {
+  position: relative;
+  flex: 7 1 520px;
+  min-width: min(520px, 100%);
+  height: clamp(580px, 45vw, 650px);
+  color: #14181d;
+}
+
+.form {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 0;
+  display: grid;
+  gap: 16px;
+  width: min(440px, 100%);
+  margin-left: max(-220px, -50%);
+  padding: 24px 26px 40px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.12), 0 30px 50px -22px rgb(60 40 0 / 0.55);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.table {
+  font-size: clamp(24px, 2.2vw, 31px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.guests {
+  display: inline-block;
+  min-width: 0.65em;
+  text-align: center;
+}
+
+.steps {
+  display: flex;
+  gap: 6px;
+}
+
+.round {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #e8edf1;
+  font-size: 26px;
+  line-height: 1;
+  transition: background 180ms, transform 180ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.round:hover {
+  background: #dbe2e8;
+}
+
+.round:active {
+  transform: scale(0.96);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  min-height: 2.5em;
+  line-height: 1.25;
+}
+
+.book {
+  min-width: 132px;
+  min-height: 54px;
+  padding: 0 22px;
+  background: #c93206;
+  color: #fff;
+  font-size: 19px;
+}
+
+.jack {
+  position: absolute;
+  bottom: -9px;
+  width: 30px;
+  height: 18px;
+  margin-left: -15px;
+  border-radius: 5px 5px 8px 8px;
+  background: #14181d;
+}
+
+/* Drawn by Cables. */
+.cables {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cables path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.cable {
+  filter: drop-shadow(9px 14px 0 rgb(40 26 0 / 0.28));
+}
+
+.plug {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 52px;
+  height: 74px;
+  margin: -72px 0 0 -26px;
+  transform-origin: 26px 72px;
+  touch-action: none;
+}
+
+.bench .plug {
+  cursor: grab;
+}
+
+.bench .plug:active {
+  cursor: grabbing;
+}
+
+.plug svg {
+  width: 52px;
+  height: 74px;
+  max-width: none;
+  overflow: visible;
+}
+
+.devices {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.8vw, 26px);
+  pointer-events: none;
+}
+
+.calendar,
+.terminal,
+.clipboard {
+  position: relative;
+  height: clamp(170px, 14.6vw, 210px);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.16), 0 26px 40px -20px rgb(60 40 0 / 0.55);
+}
+
+.socket {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 60px;
+  height: 24px;
+  margin-left: -30px;
+  border-radius: 7px;
+  background: #14181d;
+}
+
+.calendar {
+  border-radius: 16px;
+  background: #fff;
+}
+
+.calendar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 44px;
+  border-radius: 16px 16px 0 0;
+  background: #1f4fd1;
+}
+
+.page {
+  position: absolute;
+  inset: 54px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.15;
+  font-weight: 600;
+  text-align: center;
+}
+
+.day {
+  font-size: clamp(30px, 3.9vw, 56px);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.terminal {
+  border-radius: 18px 18px 30px 30px;
+  background: #2a323c;
+}
+
+.display {
+  position: absolute;
+  inset: 24px clamp(8px, 1.1vw, 16px) auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(46% + 8px);
+  padding: 4px;
+  border-radius: 9px;
+  background: #cfe9d8;
+  color: #0e2a1b;
+  font-size: clamp(16px, 1.45vw, 21px);
+  line-height: 1.12;
+  font-weight: 700;
+  text-align: center;
+}
+
+.keys {
+  position: absolute;
+  left: clamp(12px, 1.6vw, 24px);
+  right: clamp(12px, 1.6vw, 24px);
+  bottom: 18px;
+  height: 24%;
+  background: radial-gradient(circle, #6b7784 0 6px, transparent 6.5px) 0 0 / 25% 50%;
+}
+
+.clipboard {
+  border-radius: 14px;
+  background: #9a5b2c;
+}
+
+.list {
+  position: absolute;
+  inset: 24px clamp(7px, 0.9vw, 13px) clamp(7px, 0.9vw, 13px);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 8px clamp(8px, 1vw, 16px);
+  border-radius: 4px;
+  background: #fff;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.door {
+  padding-bottom: 6px;
+  border-bottom: 2px solid #14181d;
+  font-weight: 700;
+}
+
+@media (max-width: 899px) {
+  .section {
+    row-gap: 112px;
+  }
+
+  .dock {
+    left: 3%;
+    top: calc(100% + 20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .round {
+    transition: none;
+  }
+}

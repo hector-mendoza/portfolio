@@ -1486,3 +1486,24 @@ body {
   --hi-text-muted: hsl(var(--muted-foreground));
   --hi-border: hsl(var(--border));
 }
+
+/* The home page's lights go on and off in a growing circle. See components/home/lights.js. */
+html[data-lights-sweep]::view-transition-old(root),
+html[data-lights-sweep]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-lights-sweep]::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-lights-sweep]::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has([data-home]) {
+    scroll-behavior: auto;
+  }
+}

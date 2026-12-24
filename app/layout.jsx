@@ -4,6 +4,7 @@ import ErrorBoundary from "@/components/error-boundary";
 import CuelumeProvider from "@/components/cuelume-provider";
 import SiteSpotlight from "@/components/site-spotlight";
 import JsonLd from "@/components/seo/json-ld";
+import { LIGHTS_SCRIPT } from "@/lib/lights-script";
 import { siteGraph } from "@/lib/site";
 import "./globals.css";
 
@@ -77,6 +78,7 @@ export default function RootLayout({ children }) {
     <html lang="en" data-theme="mono" data-mode="light" suppressHydrationWarning>
       <head>
         <JsonLd data={siteGraph()} />
+        <script dangerouslySetInnerHTML={{ __html: LIGHTS_SCRIPT }} />
       </head>
       <body
         className={`${outfit.variable} ${jetbrainsMono.variable} font-sans antialiased`}

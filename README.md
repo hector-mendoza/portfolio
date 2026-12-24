@@ -24,7 +24,7 @@ Personal site and blog.
 
 ## Overview
 
-This repository powers [hectormendoza.me](https://hectormendoza.me): a plain home page with the projects and contact details, a Sanity-backed blog, and the earlier single-page portfolio at `/classic`.
+This repository powers [hectormendoza.me](https://hectormendoza.me): a home page where a second cursor shows the projects and carries out requests, a Sanity-backed blog, and the earlier single-page portfolio at `/classic`.
 
 ---
 
@@ -34,9 +34,9 @@ This repository powers [hectormendoza.me](https://hectormendoza.me): a plain hom
 <tr>
 <td width="50%" valign="top">
 
-### Plain home page
+### A second cursor
 
-A short introduction, client sites, personal projects and contact details, as server-rendered text and links.
+The home page has a second cursor that takes requests: it opens projects, books a table, plays tennis and starts your email. Take over at any time and it lets go. Everything also works by keyboard, by touch, with reduced motion, and the projects open without JavaScript.
 
 </td>
 <td width="50%" valign="top">
@@ -188,8 +188,9 @@ Open [http://localhost:3000](http://localhost:3000) for the site, [http://localh
 
 | Surface | Where to edit |
 | --- | --- |
-| Home page text | `app/page.jsx` |
+| Home page sections and text | `components/home/` |
 | Projects and their one-line descriptions | `lib/projects.js` |
+| Project colors, order and pictures on the home page | `components/home/project-looks.js` · `public/work/` |
 | Classic page: hero, work, experience, contact | `components/portfolio-home.jsx` |
 | Blog posts | Sanity Studio at `/studio` |
 | Theme & design tokens | CSS variables in `app/globals.css` |

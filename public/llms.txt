@@ -4,7 +4,7 @@
 
 ## Key pages
 
-- [Home](https://www.hectormendoza.me/): short introduction, client sites, own projects and contact.
+- [Home](https://www.hectormendoza.me/): introduction, client sites and own projects with screenshots, experience by year, and contact.
 - [About and FAQ](https://www.hectormendoza.me/about): plain-text profile, experience, projects and answers to common questions.
 - [Classic portfolio](https://www.hectormendoza.me/classic): the earlier single-page portfolio.
 - [Blog](https://www.hectormendoza.me/blog): articles on web development, design and building products.
