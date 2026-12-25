@@ -9,7 +9,8 @@ import { projects } from "@/lib/projects";
  * bar: the title bar of its window on the first screen
  * columns: how many of the 12 columns its tile takes, with every project showing and with the wall filtered
  * phoneColumns: out of 2, on a phone
- * shape: what the tile shows. "desktop" and "phone" are screenshots, "files" the names in `files`, "zero" a countdown
+ * shape: what the tile shows. "desktop" and "phone" are screenshots, "files" the names in `files`, "zero" a countdown,
+ *   "pets" the characters of Orbit
  */
 const LOOKS = [
   {
@@ -47,15 +48,14 @@ const LOOKS = [
     shape: "phone",
   },
   {
-    slug: "astes",
-    what: "Gas stations",
-    line: "Gas stations, and a lot of permits.",
-    background: "#143a6e",
-    color: "#fff",
-    bar: "#0f2d55",
-    columns: [3, 5],
-    phoneColumns: 1,
-    shape: "phone",
+    slug: "orbit",
+    what: "Desktop pets for AI agents",
+    line: "They stare. It's their job.",
+    background: "#bfe6dc",
+    color: "#10312b",
+    columns: [7, 7],
+    phoneColumns: 2,
+    shape: "pets",
   },
   {
     slug: "cantera-diez",
@@ -69,12 +69,23 @@ const LOOKS = [
     shape: "desktop",
   },
   {
+    slug: "astes",
+    what: "Gas stations",
+    line: "Gas stations, and a lot of permits.",
+    background: "#143a6e",
+    color: "#fff",
+    bar: "#0f2d55",
+    columns: [3, 5],
+    phoneColumns: 1,
+    shape: "phone",
+  },
+  {
     slug: "agent-ready",
     what: "Files that AI crawlers read",
     line: "This one is for my kind.",
     background: "#a9c8ff",
     color: "#10203f",
-    columns: [4, 7],
+    columns: [5, 7],
     phoneColumns: 2,
     shape: "files",
     files: ["API catalog", "sitemap.xml", "llms.txt", "robots.txt"],
@@ -85,7 +96,7 @@ const LOOKS = [
     line: "It diagnosed me once. I'm fine.",
     background: "#ffd13d",
     color: "#14181d",
-    columns: [4, 4],
+    columns: [4, 5],
     phoneColumns: 1,
     shape: "phone",
   },
@@ -96,7 +107,7 @@ const LOOKS = [
     line: "Scroll it. Don't drink it.",
     background: "#174a35",
     color: "#fff",
-    columns: [5, 4],
+    columns: [7, 7],
     phoneColumns: 1,
     shape: "desktop",
   },
@@ -106,7 +117,7 @@ const LOOKS = [
     line: "I wasn't invited. I'm not upset.",
     background: "#ffd9df",
     color: "#56182a",
-    columns: [3, 4],
+    columns: [5, 5],
     phoneColumns: 2,
     shape: "zero",
   },

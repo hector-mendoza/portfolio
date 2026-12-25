@@ -1,0 +1,28 @@
+.pet {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  transform-origin: 50% 90%;
+  transition: rotate 180ms ease-out;
+}
+
+/* A sheet of nine by three pictures, moved so that one of them shows. */
+.pet img {
+  --column: 4;
+  --row: 1;
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 900%;
+  max-width: none;
+  height: 300%;
+  transform: translate(calc(var(--column) * -100% / 9), calc(var(--row) * -100% / 3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet {
+    transition: none;
+  }
+}

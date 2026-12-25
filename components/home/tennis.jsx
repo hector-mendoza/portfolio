@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Ask, SectionAsks, useStage } from "@/components/stage/stage-context";
+import TennisCrowd from "./tennis-crowd";
 import { TennisMatch } from "./tennis-match";
 import shared from "@/components/stage/stage.module.css";
 import styles from "./tennis.module.css";
@@ -13,7 +14,7 @@ const WON_POINT = ["Sorry.", "That was the wind.", "Out? No. In.", "I barely tou
 const NO_SCORE = { me: 0, them: 0 };
 
 export default function Tennis() {
-  const { cursor, section, tennis } = useStage();
+  const { cursor, section, tennis, openProject } = useStage();
   const [score, setScore] = useState(NO_SCORE);
   const [playing, setPlaying] = useState(false);
   const [easy, setEasy] = useState(false);
@@ -21,6 +22,8 @@ export default function Tennis() {
   const matchRef = useRef(null);
   const pointsPlayed = useRef(0);
   const courtRef = useRef(null);
+  const crowdRef = useRef(null);
+  const booed = useRef(false);
   const mineRef = useRef(null);
   const theirsRef = useRef(null);
   const ballRef = useRef(null);
@@ -38,14 +41,24 @@ export default function Tennis() {
     finishRef.current = finish;
   });
   useEffect(() => {
-    if (section === "tennis") return () => finishRef.current();
+    if (section !== "tennis") return;
+    return () => {
+      if (matchRef.current) crowdRef.current?.leave();
+      finishRef.current();
+    };
   }, [section]);
 
   function onPoint(winner, newScore, over) {
     setScore(newScore);
+    const boo = crowdRef.current.point(winner, over);
     if (over) {
       tennis.current = winner === "me" ? "won" : "lost";
       cursor.say(winner === "me" ? "Game to you. I let you." : "I live here. I get to practice.");
+      return;
+    }
+    if (boo && !booed.current) {
+      booed.current = true;
+      cursor.say("That's just its name.");
       return;
     }
     const lines = winner === "me" ? LOST_POINT : WON_POINT;
@@ -59,6 +72,7 @@ export default function Tennis() {
     cursor.say("Your serve. Just move.");
     setScore(NO_SCORE);
     setPlaying(true);
+    crowdRef.current.wake();
     courtRef.current.focus({ preventScroll: true });
     matchRef.current = new TennisMatch({
       parts: {
@@ -70,6 +84,7 @@ export default function Tennis() {
       },
       cursor,
       isEasy: () => easyRef.current,
+      onBall: (x, y) => crowdRef.current.follow(x, y),
       onPoint,
       onEnd: finish,
     });
@@ -78,6 +93,7 @@ export default function Tennis() {
   function serveOrStop() {
     if (!matchRef.current) return serve();
     finish();
+    crowdRef.current.leave();
     cursor.say("Another time.");
   }
 
@@ -85,6 +101,19 @@ export default function Tennis() {
     easyRef.current = !easy;
     setEasy(!easy);
     cursor.say(easy ? "You asked for it." : "I always do.");
+  }
+
+  function introduceCrowd() {
+    cursor.task(null, async () => {
+      cursor.say("Those? They're from Orbit.");
+      await cursor.toElement(crowdRef.current.element, 0.5, 0.3);
+      await cursor.press();
+      crowdRef.current.wave();
+      await cursor.wait(1700);
+      cursor.say("Hector built it. Come and see.");
+      await cursor.wait(1500);
+      openProject("orbit");
+    });
   }
 
   function swing(event) {
@@ -126,6 +155,7 @@ export default function Tennis() {
         </div>
       </div>
 
+      <TennisCrowd ref={crowdRef} />
       <div
         ref={courtRef}
         className={styles.court}
@@ -158,6 +188,7 @@ export default function Tennis() {
       <SectionAsks section="tennis">
         <Ask onClick={serveOrStop}>{playing ? "I give up" : "Play me"}</Ask>
         <Ask onClick={changeLevel}>{easy ? "Play for real" : "Go easy on me"}</Ask>
+        {!playing && <Ask onClick={introduceCrowd}>Who&apos;s watching?</Ask>}
       </SectionAsks>
     </section>
   );
