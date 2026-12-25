@@ -57,6 +57,7 @@ Every page except the Studio is built on `components/stage/`.
 - The cursor carries out the requests in the bar. `second-cursor.js` moves it and shows its line and checklist. A section starts work with `cursor.task(steps, run)`, and small things of its own with `cursor.errand(run)`; anything the visitor does takes over through `cursor.giveWay()`.
 - A page gets all of it from `useNewStage()` and passes `stage` to `<StageContext>`. Its sections are marked `data-section` and each has a `data-dock`, where the cursor rests. Each section keeps its own requests in `<SectionAsks>`.
 - Dark mode is `data-lights="off"` on `<html>`, set before paint by `lib/lights-script.js`. Only pages with a `data-stage` root use it.
+- Hector's face is `face.jsx`: pictures of the same size in `public/hector/`, one per mood, that take each other's place. A new mood needs `<mood>-512.webp` and `<mood>-1024.webp` with a clear background, and a line in `LOOKS`. The about page picks a face for each question by its `id` in `lib/site.js`.
 - Every movement needs a calm version. Check `isCalm()` from `motion.js`, or use its `animate()` and `Loop`.
 
 ## Home page

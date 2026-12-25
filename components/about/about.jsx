@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import AskBar from "@/components/stage/ask-bar";
 import CursorView from "@/components/stage/cursor-view";
+import Face from "@/components/stage/face";
 import { animate, boxIn, isCalm, isSmall } from "@/components/stage/motion";
 import ProfileLinks from "@/components/stage/profile-links";
 import SiteNav from "@/components/stage/site-nav";
@@ -22,6 +23,14 @@ const ARRIVALS = {
   record: () => "I checked the dates.",
 };
 
+/** The face Hector makes at each question in lib/site.js. */
+const FACES = { who: "grin", work: "sweat", stack: "think", place: "bored", available: "grin", school: "eek" };
+const POKES = [
+  { mood: "eek", line: "Please don't poke Hector." },
+  { mood: "sweat", line: "That tickles, apparently." },
+  { mood: "bored", line: "I think that's enough." },
+];
+
 const RECORD = [
   { title: "Jobs", rows: EXPERIENCE.map(({ role, org, years, place }) => ({ years, what: role, where: `${org}, ${place}` })) },
   { title: "School", rows: EDUCATION.map(({ degree, school, years }) => ({ years, what: degree, where: school })) },
@@ -33,6 +42,11 @@ export default function About() {
   const { cursor } = stage;
   const questionsRef = useRef(null);
   const recordRef = useRef(null);
+  const faceRef = useRef(null);
+  const pokes = useRef(0);
+  const calmDown = useRef(null);
+  const [poked, setPoked] = useState("grin");
+  const [asked, setAsked] = useState("grin");
 
   /** The answer is the cursor's speech bubble, so it goes and stands at its corner. */
   async function speak(question) {
@@ -52,10 +66,37 @@ export default function About() {
     const question = event.currentTarget.parentElement;
     cursor.giveWay(null);
     if (question.open) return;
-    requestAnimationFrame(() => cursor.errand(() => speak(question)));
+    setAsked(FACES[question.dataset.question]);
+    cursor.later(() => cursor.errand(() => speak(question)), 20);
+  }
+
+  function poke() {
+    const { mood, line } = POKES[pokes.current++ % POKES.length];
+    cursor.giveWay(null);
+    cursor.say(line);
+    setPoked(mood);
+    cursor.cancel(calmDown.current);
+    calmDown.current = cursor.later(() => setPoked("grin"), 1900);
   }
 
   /* Requests */
+
+  async function pokeForMe() {
+    cursor.cancel(calmDown.current);
+    const finished = await cursor.task(null, async () => {
+      cursor.say("Watch this.");
+      await cursor.toElement(faceRef.current, 0.33, 0.56);
+      await cursor.press();
+      cursor.hush(0);
+      setPoked("eek");
+      await cursor.wait(1300);
+      setPoked("bored");
+      cursor.say("Worth it.");
+      await cursor.wait(1700);
+    });
+    // Something else it was asked for may be running by now.
+    if (finished || !cursor.busy) setPoked("grin");
+  }
 
   async function scrollTo(element, block) {
     element.scrollIntoView({ behavior: isCalm() ? "instant" : "smooth", block });
@@ -74,6 +115,7 @@ export default function About() {
       await cursor.toElement(question.firstElementChild, 0.5, 0.6);
       await cursor.press();
       question.open = true;
+      setAsked(FACES[question.dataset.question]);
       await speak(question);
     });
   }
@@ -101,33 +143,32 @@ export default function About() {
                 </p>
               </div>
               <div className={styles.picture}>
-                <img
-                  src="/portrait-1254.webp"
-                  srcSet="/portrait-640.webp 640w, /portrait-1254.webp 1254w"
-                  sizes="(max-width: 899px) 100vw, 50vw"
-                  width="1254"
-                  height="1254"
-                  alt="Drawing of Hector Mendoza, smiling, in a green cap and a black T-shirt"
-                />
+                <Face mood={poked} moods={["grin", "eek", "sweat", "bored"]} sizes="(max-width: 899px) 100vw, 60vw" className={styles.portrait} />
+                <button ref={faceRef} type="button" aria-label="Poke Hector" className={styles.poke} onClick={poke} />
                 <span data-dock="top" className={`${shared.dock} ${styles.topDock}`} />
               </div>
             </div>
             <SectionAsks section="top">
-              <Ask onClick={answerNext}>Who&apos;s Hector?</Ask>
-              <Ask onClick={showRecord}>The jobs</Ask>
+              <Ask onClick={answerNext}>Who&apos;s that?</Ask>
+              <Ask onClick={pokeForMe}>Poke Hector</Ask>
             </SectionAsks>
           </section>
           <AskBar />
 
           <section id="questions" data-section="" className={`${shared.section} ${styles.questions}`}>
-            <h2 className={shared.title}>
-              Ask me <br />
-              about Hector
-            </h2>
+            <div className={styles.side}>
+              <h2 className={shared.title}>
+                Ask me <br />
+                about Hector
+              </h2>
+              <div className={styles.stand}>
+                <Face mood={asked} moods={["grin", "sweat", "think", "bored", "eek"]} sizes="(max-width: 899px) 130px, 36vw" className={styles.listener} />
+              </div>
+            </div>
             <span data-dock="questions" className={`${shared.dock} ${styles.questionsDock}`} />
             <div ref={questionsRef} className={styles.talk}>
-              {FAQ.map(({ q, a }, index) => (
-                <details key={q} className={styles.question} open={index === 0}>
+              {FAQ.map(({ id, q, a }, index) => (
+                <details key={id} data-question={id} className={styles.question} open={index === 0}>
                   <summary onClick={onAsk}>{q}</summary>
                   <p className={styles.answer}>{a}</p>
                 </details>

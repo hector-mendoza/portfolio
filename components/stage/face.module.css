@@ -1,0 +1,19 @@
+/* All moods in one grid cell. Where it stands and how big it is comes from the page. */
+.face {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  transform-origin: 50% 100%;
+}
+
+.face img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+/* Loaded, but out of sight and not read out, until the mood changes. */
+.face img:not([data-on]) {
+  visibility: hidden;
+}

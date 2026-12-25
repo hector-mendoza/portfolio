@@ -69,6 +69,17 @@ describe("about page", () => {
     }
     expect(screen.getByRole("link", { name: PERSON.email })).toHaveAttribute("href", `mailto:${PERSON.email}`);
   });
+
+  it("has a face for every question", () => {
+    const { container } = render(<AboutPage />);
+    for (const { q } of FAQ) {
+      fireEvent.click(screen.getByText(q));
+      const faces = container.querySelectorAll("#questions img[data-on]");
+      expect(faces, q).toHaveLength(1);
+      const file = path.resolve(import.meta.dirname, `../public${faces[0].getAttribute("src")}`);
+      expect(fs.existsSync(file), file).toBe(true);
+    }
+  });
 });
 
 describe("llms.txt profile", () => {

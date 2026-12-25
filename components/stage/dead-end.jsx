@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import AskBar from "./ask-bar";
 import CursorView from "./cursor-view";
+import Face from "./face";
 import SiteNav from "./site-nav";
 import { Ask, SectionAsks, StageContext } from "./stage-context";
 import { useNewStage } from "./use-new-stage";
@@ -15,18 +16,21 @@ const EXCUSES = ["It does that.", "It really does that.", "I'll tell Hector."];
 
 /**
  * A whole page for when there is nothing to show. `code` is the status the second cursor tries to turn into a 200.
- * With `onRetry` it offers to try again, otherwise a link to the home page.
+ * With `onRetry` it offers to try again, otherwise a link to the home page. Hector looks on: `mood` is his face at
+ * first, and `after` when the fix did not hold.
  */
-export default function DeadEnd({ code, line, title, children, onRetry }) {
+export default function DeadEnd({ code, line, title, children, onRetry, mood, after = mood }) {
   const { stage, rootRef } = useNewStage({ welcome: line, arrivals: { top: () => line } });
   const { cursor } = stage;
   const codeRef = useRef(null);
   const tries = useRef(0);
   const [turned, setTurned] = useState(0);
+  const [face, setFace] = useState(mood);
   const button = `${shared.push} ${styles.go}`;
 
   async function fix() {
     setTurned(0);
+    setFace("sweat");
     const finished = await cursor.task(null, async () => {
       cursor.say("Let me try something.");
       for (let index = 0; index < code.length; index++) {
@@ -38,9 +42,13 @@ export default function DeadEnd({ code, line, title, children, onRetry }) {
       }
       await cursor.wait(500);
       cursor.say("There. 200.");
+      setFace("grin");
       await cursor.wait(1700);
     });
+    // Asked again before it was done: the new try goes on from here.
+    if (!finished && cursor.busy) return;
     setTurned(0);
+    setFace(after);
     if (finished) cursor.say(EXCUSES[Math.min(tries.current++, EXCUSES.length - 1)]);
   }
 
@@ -72,6 +80,7 @@ export default function DeadEnd({ code, line, title, children, onRetry }) {
               </Link>
             )}
           </div>
+          <Face mood={face} moods={[...new Set([mood, "sweat", "grin", after])]} sizes="(max-width: 899px) 340px, 40vw" className={styles.watcher} />
           <span data-dock="top" className={`${shared.dock} ${styles.dock}`} />
           <SectionAsks section="top">
             <Ask onClick={fix}>Fix it</Ask>

@@ -17,7 +17,7 @@
   margin: clamp(36px, 5vw, 76px) var(--gutter) 0;
   overflow: visible clip;
   color: #ffd13d;
-  font-size: clamp(150px, 31vw, 470px);
+  font-size: clamp(150px, min(28vw, 46svh), 470px);
   line-height: 1;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -42,11 +42,9 @@
 }
 
 .words {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 28px 60px;
+  display: grid;
+  justify-items: start;
+  gap: 28px;
   margin-top: clamp(34px, 3.6vw, 56px);
   padding: 0 var(--gutter);
 }
@@ -71,9 +69,18 @@
   color: #14181d;
 }
 
+/* Stands behind the bar at the bottom of the screen. */
+.watcher {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(41vw, 76svh);
+}
+
+/* Over Hector's head. */
 .dock {
-  left: 66%;
-  top: clamp(150px, 17vw, 270px);
+  right: min(33vw, 61svh);
+  bottom: calc(min(41vw, 76svh) + 40px);
 }
 
 @media (max-width: 899px) {
@@ -81,9 +88,16 @@
     font-size: min(47vw, 62svh);
   }
 
+  .watcher {
+    position: relative;
+    align-self: center;
+    width: min(88vw, 340px);
+    margin: auto 0 -150px;
+  }
+
   .dock {
-    left: 58%;
-    top: 68%;
+    right: 16%;
+    bottom: min(84vw, 326px);
   }
 }
 
