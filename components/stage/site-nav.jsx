@@ -1,11 +1,12 @@
 import Link from "next/link";
-import LightSwitch from "@/components/stage/light-switch";
+import { PUT_BACK } from "@/components/blog/put-back";
 import { PERSON } from "@/lib/site";
-import { PUT_BACK } from "./folder";
-import shared from "@/components/stage/stage.module.css";
-import styles from "./blog-nav.module.css";
+import LightSwitch from "./light-switch";
+import shared from "./stage.module.css";
+import styles from "./site-nav.module.css";
 
-export default function BlogNav() {
+/** The top of every page but the home page, which has its own in components/home/hero.jsx. */
+export default function SiteNav() {
   return (
     <header className={styles.header}>
       <Link href="/" className={`${shared.link} ${styles.name}`}>

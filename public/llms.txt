@@ -5,8 +5,7 @@
 ## Key pages
 
 - [Home](https://www.hectormendoza.me/): introduction, client sites and own projects with screenshots, experience by year, and contact.
-- [About and FAQ](https://www.hectormendoza.me/about): plain-text profile, experience, projects and answers to common questions.
-- [Classic portfolio](https://www.hectormendoza.me/classic): the earlier single-page portfolio.
+- [About](https://www.hectormendoza.me/about): answers to common questions, experience and education.
 - [Blog](https://www.hectormendoza.me/blog): articles on web development, design and building products.
 
 ## About
@@ -30,11 +29,15 @@ Hector Mendoza is a Senior Web Developer and Lead Developer with 8+ years of exp
 
 ## Projects
 
-- [Cantera Diez Hotel](https://canteradiezhotel.com) — Hotel & Hospitality website built with AngularJS & Firebase, featuring i18n bilingual support and room showcasing (2025)
-- [Vibe Theme](https://vibetheme.hectormendoza.me) — VS Code & Cursor theme collection, 8 premium dark themes, MIT licensed, free forever (2026)
-- [Astes](https://astes.com.mx) — Corporate website built with WordPress, SEO-optimized (2024)
-- [Mojito Cocktails](https://gsap-cocktails-hm.vercel.app) — GSAP animation showcase with scroll-driven animations and 3D transforms (2026)
-- [Our Wedding](https://wedding.hectormendoza.me) — Personal wedding website with RSVP management and countdown timer (2025)
+- [Agent Ready](https://github.com/hector-mendoza/agent-ready): npm packages that generate robots.txt, llms.txt, a sitemap and an API catalog for a web app. (2026)
+- [Emoji of the Day](https://emoji-day-hm.vercel.app/): Pick how you feel and get an emoji with a made-up diagnosis. (2026)
+- [Cantera Diez Hotel](https://canteradiezhotel.com): A boutique hotel in Morelia. (2025)
+- [Vibe Theme](https://vibetheme.hectormendoza.me/): Eight free dark themes for VS Code and Cursor. (2026)
+- [Astes](https://astes.com.mx/): A firm that designs, builds and gets permits for gas stations in Querétaro and Morelia. (2024)
+- [Mojito Cocktails](https://gsap-cocktails-hm.vercel.app/): A scroll animation exercise with GSAP. (2026)
+- [Milestone Massage Therapy](https://milestonemassage.com/): A massage therapist in Spanish Fork, Utah, with online booking. (2025)
+- [Michoacán Auto](https://michoacanautolv.com/): A tire shop and garage in Las Vegas. The site is in Spanish and English. (2025)
+- [Our Wedding](https://wedding.hectormendoza.me/): The site for our wedding in May 2025. The countdown did its job. (2025)
 
 ## Education
 

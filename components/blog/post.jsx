@@ -7,15 +7,16 @@ import AskBar from "@/components/stage/ask-bar";
 import CursorView from "@/components/stage/cursor-view";
 import { isCalm } from "@/components/stage/motion";
 import ProfileLinks from "@/components/stage/profile-links";
+import SiteNav from "@/components/stage/site-nav";
 import { Ask, SectionAsks, StageContext } from "@/components/stage/stage-context";
 import { useNewStage } from "@/components/stage/use-new-stage";
 import { readingTime, sayTime } from "@/lib/blog-folders";
 import { mailtoHref } from "@/lib/mail-draft";
 import { PERSON } from "@/lib/site";
-import BlogNav from "./blog-nav";
-import Folder, { Morph, PUT_BACK } from "./folder";
+import Folder, { Morph } from "./folder";
 import PostPhoto from "./post-photo";
 import { dropPhotos, measureFolder, pullPhoto } from "./pull-photo";
+import { PUT_BACK } from "./put-back";
 import { readAlong } from "./read-along";
 import shared from "@/components/stage/stage.module.css";
 import styles from "./post.module.css";
@@ -160,7 +161,7 @@ export default function Post({ folder, photo, next, url, children }) {
             <main>
               <article>
                 <section id="top" data-section="" className={styles.top}>
-                  <BlogNav />
+                  <SiteNav />
                   <Link href={`/blog#${slug}`} transitionTypes={[PUT_BACK]} className={styles.back}>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />

@@ -1,26 +1,17 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import AboutPage from "@/app/about/page";
 import HomePage from "@/app/page";
-import PortfolioHome from "@/components/portfolio-home";
 import { homeProjects } from "@/components/home/project-looks";
 import { projects } from "@/lib/projects";
 import { safeHref } from "@/lib/safe-href";
-import { EDUCATION, EXPERIENCE, PERSON, PROJECTS } from "@/lib/site";
+import { EDUCATION, EXPERIENCE, FAQ, PERSON } from "@/lib/site";
 
-vi.mock("next/font/google", () => ({ Onest: () => ({ variable: "font-onest" }) }));
-vi.mock("@/components/hairline-terminal", () => ({
-  default: () => null,
-  HairlineBranches: () => null,
-  HairlineCabinet: () => null,
-  HairlineKeyboard: () => null,
-  HairlinePhone: () => null,
-  HairlinePlot: () => null,
-  HairlineRiffle: () => null,
-}));
-vi.mock("@/components/hairline-logo", () => ({ default: () => null }));
-vi.mock("@/components/site-chrome", () => ({ SiteHeader: () => null, SiteFooter: () => null }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+
+afterEach(cleanup);
 
 describe("home page", () => {
   it("links every project once, the email, and each profile", () => {
@@ -62,25 +53,28 @@ describe("home page", () => {
   });
 });
 
-describe("classic page profile", () => {
-  it("prints experience and email from lib/site.js", () => {
-    render(<PortfolioHome />);
-    for (const job of EXPERIENCE) {
-      expect(screen.getByText(job.role)).toBeInTheDocument();
-      expect(screen.getByText(job.years)).toBeInTheDocument();
+describe("about page", () => {
+  it("prints the questions, experience, education and email from lib/site.js", () => {
+    render(<AboutPage />);
+    for (const { q, a } of FAQ) {
+      expect(screen.getByText(q)).toBeInTheDocument();
+      expect(screen.getByText(a)).toBeInTheDocument();
     }
-    for (const org of new Set(EXPERIENCE.map((job) => job.org))) {
-      expect(screen.getAllByText(org).length).toBeGreaterThan(0);
+    for (const { role, org, years, place } of EXPERIENCE) {
+      const row = screen.getByRole("heading", { name: role }).closest("li");
+      expect(row).toHaveTextContent(`${years}${role}${org}, ${place}`);
     }
-    const mail = screen.getAllByRole("link").filter((link) => link.getAttribute("href") === `mailto:${PERSON.email}`);
-    expect(mail.length).toBeGreaterThan(0);
+    for (const { degree, school, years } of EDUCATION) {
+      expect(screen.getByRole("heading", { name: degree }).closest("li")).toHaveTextContent(`${years}${degree}${school}`);
+    }
+    expect(screen.getByRole("link", { name: PERSON.email })).toHaveAttribute("href", `mailto:${PERSON.email}`);
   });
 });
 
 describe("llms.txt profile", () => {
   const llms = fs.readFileSync(path.resolve(import.meta.dirname, "../public/llms.txt"), "utf8");
 
-  it("repeats experience, education, projects, and email from lib/site.js", () => {
+  it("repeats experience, education and email from lib/site.js, and every project in lib/projects.js", () => {
     expect(llms).toContain(PERSON.email);
     for (const job of EXPERIENCE) {
       expect(llms).toContain(job.role);
@@ -91,9 +85,6 @@ describe("llms.txt profile", () => {
       expect(llms).toContain(school.degree);
       expect(llms).toContain(school.years);
     }
-    for (const project of PROJECTS) {
-      expect(llms).toContain(project.name);
-      expect(llms).toContain(project.url);
-    }
+    for (const { title, url, description } of projects) expect(llms).toContain(`[${title}](${url}): ${description}`);
   });
 });

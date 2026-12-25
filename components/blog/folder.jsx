@@ -2,10 +2,8 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { readingTime } from "@/lib/blog-folders";
 import { measureFolder } from "./pull-photo";
+import { PUT_BACK } from "./put-back";
 import styles from "./folder.module.css";
-
-/** A link with this transition type tucks the post back into its folder. */
-export const PUT_BACK = "put-back";
 
 /** The parts of a folder that turn into the parts of the post's page, and back. The styles are in app/globals.css. */
 export function Morph({ part, slug, children }) {

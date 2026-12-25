@@ -8,11 +8,11 @@ import AskBar from "@/components/stage/ask-bar";
 import CursorView from "@/components/stage/cursor-view";
 import { animate, isCalm, isTouch } from "@/components/stage/motion";
 import ProfileLinks from "@/components/stage/profile-links";
+import SiteNav from "@/components/stage/site-nav";
 import { Ask, SectionAsks, StageContext } from "@/components/stage/stage-context";
 import { useNewStage } from "@/components/stage/use-new-stage";
 import { blogLength, sayTime } from "@/lib/blog-folders";
 import { inWords } from "@/lib/in-words";
-import BlogNav from "./blog-nav";
 import Folder from "./folder";
 import { dropPhotos, measureFolder, pullPhoto } from "./pull-photo";
 import shared from "@/components/stage/stage.module.css";
@@ -204,7 +204,7 @@ export default function Drawer({ folders, notice }) {
     <StageContext value={stage}>
       <div ref={rootRef} className={shared.page} data-stage="" data-blog="">
         <section id="top" data-section="" className={styles.top}>
-          <BlogNav />
+          <SiteNav />
           <h1 className={styles.title}>
             {folders.length > 0 ? (
               <>
@@ -260,6 +260,9 @@ export default function Drawer({ folders, notice }) {
               <ProfileLinks>
                 <Link href="/" className={shared.link}>
                   Home
+                </Link>
+                <Link href="/about" className={shared.link}>
+                  About
                 </Link>
               </ProfileLinks>
               <a href="#top" className={shared.link}>

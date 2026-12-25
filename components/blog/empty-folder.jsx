@@ -3,9 +3,9 @@
 import Link from "next/link";
 import AskBar from "@/components/stage/ask-bar";
 import CursorView from "@/components/stage/cursor-view";
+import SiteNav from "@/components/stage/site-nav";
 import { StageContext } from "@/components/stage/stage-context";
 import { useNewStage } from "@/components/stage/use-new-stage";
-import BlogNav from "./blog-nav";
 import shared from "@/components/stage/stage.module.css";
 import styles from "./post.module.css";
 
@@ -16,7 +16,7 @@ export default function EmptyFolder() {
     <StageContext value={stage}>
       <div ref={rootRef} className={`${shared.page} ${styles.empty}`} data-stage="" data-blog="" style={{ "--bg": "#ffd13d", "--on-folder": "#14181d" }}>
         <main id="top" data-section="" className={styles.top}>
-          <BlogNav />
+          <SiteNav />
           <Link href="/blog" className={styles.back}>
             All posts
           </Link>
