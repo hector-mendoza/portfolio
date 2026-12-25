@@ -31,6 +31,7 @@ Live: https://www.hectormendoza.me
 | Person, experience, education, FAQ, JSON-LD helpers | `lib/site.js` | `/`, `/about`, SEO, `/api/agent` |
 | Projects (slug, one-line description, client or own, stack) | `lib/projects.js` | `/`, `/api/agent` |
 | How a project looks on the home page (order, colors, short label, the cursor's remark) | `components/home/project-looks.js` · pictures in `public/work/` | `/` |
+| Orbit's pets (names and order) | `components/home/pets.jsx` · shapes and pictures in `public/pets/` | `/` |
 | Year-by-year lines and timeline | `lib/career.js` (bars come from `lib/site.js`) | `/` |
 | Blog posts | Sanity (`sanity/schemaTypes/post.ts`) | `/blog` via `lib/blog.ts` |
 | Agent / crawler copy | `public/llms.txt` + `/api/agent` | AI crawlers |
@@ -63,7 +64,8 @@ Every page except the Studio is built on `components/stage/`.
 ## Home page
 
 - Projects open in place. `open-project.js` keeps the address and Back in step, and `seam.js` draws the page being pulled in. All project pages are in the server HTML and open through `:target` without JavaScript.
-- To add a project: add it to `lib/projects.js`, add its look to `project-looks.js`, and add `<slug>-800.webp`, `<slug>-1600.webp` and `<slug>-phone.webp` to `public/work/`.
+- To add a project: add it to `lib/projects.js`, add its look to `project-looks.js`, and add `<slug>-800.webp`, `<slug>-1600.webp` and `<slug>-phone.webp` to `public/work/`. `why` and `how` in `lib/projects.js` are optional.
+- The nine pets of Orbit sit on its tile, watch the tennis and live on its project page. Nine live ones are too slow, so the crowd moves picture sheets: `<id>.svg`, drawn from `<id>.json` by `node scripts/draw-pets.mjs`. Only the big one on the project page is live, and its package loads when that page opens. To add a pet: copy its `.avatar.json` from Orbit to `public/pets/<id>.json`, run the script, and add it to `PETS`.
 
 ## Blog
 

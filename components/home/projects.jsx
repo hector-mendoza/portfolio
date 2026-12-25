@@ -6,6 +6,7 @@ import { inWords } from "@/lib/in-words";
 import { Ask, SectionAsks, onPlainClick, useStage } from "@/components/stage/stage-context";
 import { EASE_POP, animate, boxIn, isCalm } from "@/components/stage/motion";
 import { findProject, homeProjects } from "./project-looks";
+import OrbitTile from "./orbit-tile";
 import { DesktopShot, PhoneShot } from "./shots";
 import shared from "@/components/stage/stage.module.css";
 import styles from "./projects.module.css";
@@ -31,6 +32,8 @@ function TilePicture({ project, wide }) {
           {file}
         </span>
       ));
+    case "pets":
+      return <OrbitTile />;
     default:
       return (
         <span aria-hidden="true" className={styles.countdown}>

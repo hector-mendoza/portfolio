@@ -6,6 +6,7 @@ import { safeHref } from "@/lib/safe-href";
 import { useStage } from "@/components/stage/stage-context";
 import { EASE_OUT, EASE_SWEEP, animate, boxIn, isCalm } from "@/components/stage/motion";
 import { findProject, homeProjects } from "./project-looks";
+import OrbitDemo from "./orbit-demo";
 import { Seam } from "./seam";
 import { DesktopShot, PhoneShot } from "./shots";
 import styles from "./project-pages.module.css";
@@ -28,7 +29,7 @@ const onScreen = (element) => {
   return box.bottom > 40 && box.top < window.innerHeight - 40;
 };
 
-function Figure({ project }) {
+function Figure({ project, open }) {
   switch (project.shape) {
     case "files":
       return (
@@ -41,6 +42,8 @@ function Figure({ project }) {
           ))}
         </div>
       );
+    case "pets":
+      return <OrbitDemo open={open} />;
     case "zero":
       return (
         <div aria-hidden="true" className={styles.countdown}>
@@ -69,13 +72,19 @@ function ProjectPage({ project, place }) {
       inert={place === "next"}
       style={{ background: project.background, color: project.color }}
     >
-      <div className={styles.columns}>
+      <div className={styles.columns} data-shape={project.shape}>
         <div className={styles.text}>
           <h2 className={styles.name}>
             <span data-big="">{project.name}</span>
           </h2>
           <div data-rest="">
             <p className={styles.description}>{project.description}</p>
+            {project.why && (
+              <div className={styles.story}>
+                <p>{project.why}</p>
+                <p>{project.how}</p>
+              </div>
+            )}
             <p className={styles.facts}>
               {project.year}, {project.client ? "for a client" : "my own"}
               {!project.client && (
@@ -91,7 +100,7 @@ function ProjectPage({ project, place }) {
           </div>
         </div>
         <div data-figure="" className={styles.figure}>
-          <Figure project={project} />
+          <Figure project={project} open={place === "current"} />
         </div>
       </div>
     </article>

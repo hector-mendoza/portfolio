@@ -1,0 +1,127 @@
+.demo {
+  display: grid;
+  justify-items: center;
+  padding-bottom: 64px;
+  color: #10312b;
+}
+
+.stand {
+  position: relative;
+  width: min(100%, 42svh, 440px);
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+
+/* Leaves room below: some of them have feet, and all of them jump. */
+.host,
+.picture {
+  position: absolute;
+  inset: 2% 7% 12%;
+}
+
+/* The pictures have a little more room around the pet than the live one. */
+.picture {
+  scale: 1.133;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+}
+
+.confetti span {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 11px;
+  height: 17px;
+  border-radius: 2px;
+}
+
+.line {
+  min-height: 1.4em;
+  font-size: clamp(20px, 1.75vw, 25px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.states {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.states button {
+  min-height: 44px;
+  padding: 0 17px;
+  border-radius: 22px;
+  background: rgb(16 49 43 / 0.1);
+  font-weight: 600;
+  transition: background 200ms, color 200ms, transform 180ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.states button:hover {
+  background: rgb(16 49 43 / 0.18);
+}
+
+.states button[aria-pressed="true"] {
+  background: #10312b;
+  color: #fff;
+}
+
+.states button:active {
+  transform: scale(0.95);
+}
+
+.pets {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.pets button {
+  display: grid;
+  flex: 0 1 72px;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 20px;
+  transition: background 200ms, transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.pets button:is(:hover, :focus-visible) {
+  transform: translateY(-6px);
+}
+
+.pets button[aria-pressed="true"] {
+  background: rgb(16 49 43 / 0.14);
+}
+
+@media (max-width: 690px) {
+  .demo {
+    padding-bottom: 0;
+  }
+
+  .stand {
+    width: min(58vw, 30svh);
+  }
+
+  .states {
+    margin-top: 10px;
+  }
+
+  .states button {
+    padding: 0 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .states button,
+  .pets button {
+    transition: none;
+  }
+}

@@ -6,6 +6,11 @@ globalThis.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 };
+globalThis.IntersectionObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
 Element.prototype.animate ??= () => ({ finished: Promise.resolve(), cancel() {} });
 window.matchMedia ??= (query) => ({
   media: query,

@@ -29,6 +29,7 @@ Hector Mendoza is a Senior Web Developer and Lead Developer with 8+ years of exp
 
 ## Projects
 
+- [Orbit](https://github.com/hector-mendoza/orbit): A desktop pet that shows what your Claude Code, Cursor and Codex sessions are doing. (2026)
 - [Agent Ready](https://github.com/hector-mendoza/agent-ready): npm packages that generate robots.txt, llms.txt, a sitemap and an API catalog for a web app. (2026)
 - [Emoji of the Day](https://emoji-day-hm.vercel.app/): Pick how you feel and get an emoji with a made-up diagnosis. (2026)
 - [Cantera Diez Hotel](https://canteradiezhotel.com): A boutique hotel in Morelia. (2025)

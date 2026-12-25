@@ -19,9 +19,9 @@ function heightAt(part, peak) {
  * racket that is near enough when it comes past hits it back by itself.
  */
 export class TennisMatch {
-  /** `parts`: court, mine, theirs, ball and shade elements. */
-  constructor({ parts, cursor, isEasy, onPoint, onEnd }) {
-    Object.assign(this, { parts, cursor, isEasy, onPoint, onEnd });
+  /** `parts`: court, mine, theirs, ball and shade elements. `onBall` gets where the ball is on the court, every frame. */
+  constructor({ parts, cursor, isEasy, onBall, onPoint, onEnd }) {
+    Object.assign(this, { parts, cursor, isEasy, onBall, onPoint, onEnd });
     this.width = parts.court.clientWidth;
     this.height = parts.court.clientHeight;
     const mine = { x: this.width * 0.14, y: this.height * 0.5 };
@@ -161,6 +161,7 @@ export class TennisMatch {
     put(parts.shade, ball.x + 5 + lift * 0.35, ball.y + 7 + lift * 0.45);
     const court = boxIn(parts.court.closest("[data-stage]"), parts.court);
     this.cursor.place(court.x + them.x + 5, court.y + them.y + 8);
+    this.onBall(ball.x, ball.y - lift);
   }
 
   point(winner) {

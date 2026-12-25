@@ -69,6 +69,14 @@ html:has(.panel[data-open]) {
   line-height: 1.32;
 }
 
+.story {
+  display: grid;
+  gap: 0.7em;
+  max-width: 31em;
+  margin-top: 22px;
+  line-height: 1.45;
+}
+
 .facts {
   margin-top: 20px;
   line-height: 1.5;
@@ -230,5 +238,17 @@ html:has(.panel[data-open]) {
 @media (prefers-reduced-motion: reduce) {
   .handle svg {
     transition: none;
+  }
+}
+
+/* On a phone Orbit's pet comes first: it says what the project is quicker than the text does. */
+@media (max-width: 690px) {
+  .columns[data-shape="pets"] {
+    padding-bottom: 120px;
+  }
+
+  .columns[data-shape="pets"] .figure {
+    order: -1;
+    flex-basis: 100%;
   }
 }
