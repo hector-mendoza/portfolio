@@ -13,12 +13,6 @@ export default async function sitemap() {
       priority: 1,
     },
     {
-      url: `${base}/classic`,
-      lastModified: new Date(SITE_UPDATED),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
       url: `${base}/about`,
       lastModified: new Date(SITE_UPDATED),
       changeFrequency: "monthly",

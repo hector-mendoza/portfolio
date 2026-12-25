@@ -1,0 +1,296 @@
+.top {
+  position: relative;
+}
+
+.intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 70px);
+  min-height: calc(100svh - 112px);
+  margin-top: 34px;
+  padding-left: var(--gutter);
+}
+
+.words {
+  align-self: center;
+  padding-bottom: 100px;
+}
+
+.name {
+  font-size: clamp(64px, 10.4vw, 168px);
+  line-height: 0.86;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+
+.job {
+  max-width: 17em;
+  margin-top: clamp(24px, 2.6vw, 38px);
+  font-size: clamp(22px, 2.1vw, 31px);
+  line-height: 1.24;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* Runs off the page on the right and into the next section. */
+.picture {
+  position: relative;
+  min-height: 420px;
+  background: #ffd13d;
+  border-radius: 40px 0 0 0;
+  overflow: hidden;
+}
+
+.portrait {
+  position: absolute;
+  inset: 4% 0 0;
+}
+
+/* Hector's face. The picture behind it says what there is to see. */
+.poke {
+  position: absolute;
+  inset: 22% 18% 20%;
+  border-radius: 40%;
+}
+
+/* On the shoulder, above the bar with the requests. */
+.topDock {
+  left: 5%;
+  bottom: 215px;
+}
+
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 36px clamp(30px, 4vw, 70px);
+  background: #14181d;
+  color: #fff;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  /* Down to the end of the section. */
+  margin-bottom: calc(-1 * clamp(60px, 6vw, 90px));
+}
+
+.stand {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  margin-top: 84px;
+}
+
+/* Stays at the bottom of the screen for as long as the questions are on it. */
+.listener {
+  position: sticky;
+  bottom: 0;
+  width: min(100%, 56svh);
+}
+
+/* Next to the title. */
+.questionsDock {
+  left: calc(var(--gutter) + 23vw);
+  top: calc(clamp(100px, 8.4vw, 124px) + clamp(90px, 9.6vw, 146px));
+}
+
+.talk {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.question {
+  max-width: 100%;
+  interpolate-size: allow-keywords;
+}
+
+/* The answers open like the cursor's bubble: see .bubble in cursor-view.module.css. */
+.question::details-content {
+  height: 0;
+  overflow: visible clip;
+  transition: height 380ms cubic-bezier(0.2, 0.9, 0.2, 1), content-visibility 380ms allow-discrete;
+}
+
+.question[open]::details-content {
+  height: auto;
+}
+
+.question summary {
+  width: fit-content;
+  max-width: 100%;
+  padding: 15px 24px 17px;
+  border-radius: 28px;
+  background: #2b333d;
+  font-size: clamp(20px, 1.9vw, 27px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  list-style: none;
+  cursor: pointer;
+  transition: background 200ms, color 200ms;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+.question summary:hover {
+  background: #3d4855;
+}
+
+.question[open] summary {
+  background: #fff;
+  color: #14181d;
+}
+
+.answer {
+  width: fit-content;
+  max-width: min(34em, 100% - 60px);
+  margin: 34px 0 22px 60px;
+  padding: 15px 23px 17px;
+  border-radius: 5px 26px 26px 26px;
+  background: #c93206;
+  color: #fff;
+  font-size: clamp(18px, 1.45vw, 21px);
+  line-height: 1.42;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  transform-origin: 0 0;
+}
+
+.record {
+  background: var(--bench);
+}
+
+.recordDock {
+  left: calc(var(--gutter) + 4vw);
+  top: calc(clamp(100px, 8.4vw, 124px) + clamp(56px, 6.6vw, 96px));
+}
+
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 20px clamp(30px, 4vw, 70px);
+}
+
+.part + .part {
+  margin-top: clamp(56px, 6vw, 90px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 18px 0 20px;
+  border-top: 3px solid var(--ink);
+}
+
+.years {
+  padding-top: 0.2em;
+  font-size: clamp(18px, 1.4vw, 21px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.row h3 {
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.row p {
+  margin-top: 4px;
+  font-size: clamp(18px, 1.4vw, 21px);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 40px;
+  margin-top: clamp(64px, 7vw, 110px);
+  padding-top: 18px;
+  border-top: 3px solid var(--ink);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+@media (max-width: 899px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    min-height: 0;
+    margin-top: 40px;
+  }
+
+  .words {
+    padding: 0 var(--gutter) 0 0;
+  }
+
+  .picture {
+    min-height: 0;
+    aspect-ratio: 1 / 1.06;
+  }
+
+  /* On the cap: the bar with the requests covers the shoulders. */
+  .topDock {
+    left: 86%;
+    top: 6%;
+    bottom: auto;
+  }
+
+  .side {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0;
+  }
+
+  .stand {
+    flex: none;
+    margin: 0;
+  }
+
+  .listener {
+    position: static;
+    width: 112px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #ffd13d;
+  }
+
+  .questionsDock {
+    left: 62%;
+    top: 176px;
+  }
+
+  .questions,
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .answer {
+    max-width: calc(100% - 34px);
+    margin-left: 34px;
+  }
+
+  .recordDock {
+    left: 30%;
+    top: 106px;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question::details-content,
+  .question summary {
+    transition: none;
+  }
+}

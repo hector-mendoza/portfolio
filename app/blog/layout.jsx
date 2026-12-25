@@ -1,5 +1,3 @@
-import { onest } from "../fonts";
-
 export const metadata = {
   title: "Blog | Hector Mendoza",
   description:
@@ -14,10 +12,6 @@ export const metadata = {
   },
 };
 
-export const viewport = {
-  themeColor: "#e6eaee",
-};
-
 export default function BlogLayout({ children }) {
-  return <div className={onest.variable}>{children}</div>;
+  return children;
 }

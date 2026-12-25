@@ -1,0 +1,108 @@
+.top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-bottom: 150px;
+  background: var(--court);
+  color: #fff;
+}
+
+/* Cut to the height of the digits, so only one digit of each wheel shows. */
+.code {
+  flex: none;
+  display: flex;
+  width: fit-content;
+  height: 0.75em;
+  margin: clamp(36px, 5vw, 76px) var(--gutter) 0;
+  overflow: visible clip;
+  color: #ffd13d;
+  font-size: clamp(150px, min(28vw, 46svh), 470px);
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wheel {
+  display: block;
+  margin-top: -0.112em;
+  transition: transform 620ms cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+.wheel[data-turned] {
+  transform: translateY(-1em);
+}
+
+.wheel span {
+  display: block;
+  height: 1em;
+}
+
+.words {
+  display: grid;
+  justify-items: start;
+  gap: 28px;
+  margin-top: clamp(34px, 3.6vw, 56px);
+  padding: 0 var(--gutter);
+}
+
+.text {
+  max-width: 32em;
+  margin-top: 16px;
+  font-size: clamp(20px, 1.75vw, 25px);
+  line-height: 1.32;
+}
+
+.text a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.go {
+  --edge: #b48c0c;
+
+  background: #ffd13d;
+  color: #14181d;
+}
+
+/* Stands behind the bar at the bottom of the screen. */
+.watcher {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(41vw, 76svh);
+}
+
+/* Over Hector's head. */
+.dock {
+  right: min(33vw, 61svh);
+  bottom: calc(min(41vw, 76svh) + 40px);
+}
+
+@media (max-width: 899px) {
+  .code {
+    font-size: min(47vw, 62svh);
+  }
+
+  .watcher {
+    position: relative;
+    align-self: center;
+    width: min(88vw, 340px);
+    margin: auto 0 -150px;
+  }
+
+  .dock {
+    right: 16%;
+    bottom: min(84vw, 326px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel {
+    transition: none;
+  }
+}

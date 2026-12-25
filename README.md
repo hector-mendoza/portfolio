@@ -24,7 +24,7 @@ Personal site and blog.
 
 ## Overview
 
-This repository powers [hectormendoza.me](https://hectormendoza.me): a home page where a second cursor shows the projects and carries out requests, a Sanity-backed blog, and the earlier single-page portfolio at `/classic`.
+This repository powers [hectormendoza.me](https://hectormendoza.me): a home page where a second cursor shows the projects and carries out requests, an about page where it answers questions, and a Sanity-backed blog.
 
 ---
 
@@ -52,7 +52,7 @@ Every post is a folder. The second cursor pulls out its picture, the folder grow
 
 ### Instant perceived speed
 
-Every page a visitor sees is static and prefetched, so a post opens without a loading state. [Boneyard](https://github.com/hectormendoza/boneyard-js) skeletons of the post cards can be captured at `/bones`.
+Every page a visitor sees is static and prefetched, so a post opens without a loading state.
 
 </td>
 <td width="50%" valign="top">
@@ -73,6 +73,7 @@ Structured endpoints (`/api/agent`, `/llms.txt`, `/robots.txt`) expose profile, 
 flowchart TB
   subgraph Client["Browser"]
     Home["/ — Portfolio"]
+    About["/about — Questions"]
     Blog["/blog — Posts"]
     Studio["/studio — Sanity CMS"]
   end
@@ -80,7 +81,6 @@ flowchart TB
   subgraph Next["Next.js 16 App Router"]
     RSC["React Server Components"]
     Edge["Edge API Routes"]
-    Bones["Boneyard Snapshots"]
   end
 
   subgraph CMS["Sanity"]
@@ -89,20 +89,19 @@ flowchart TB
   end
 
   Home --> RSC
+  About --> RSC
   Blog --> RSC
   Blog --> Schema
   Studio --> Content
-  RSC --> Bones
   Edge --> Agent["/api/agent"]
 ```
 
 | Layer | Technology |
 | --- | --- |
 | Framework | Next.js 16 · React 19 · App Router |
-| Styling | Tailwind CSS 4 · CSS custom properties · Outfit & JetBrains Mono |
-| Motion | Framer Motion · scroll-linked animations |
+| Styling | CSS modules · Onest & JetBrains Mono · Tailwind CSS 4 for its reset |
+| Motion | Web Animations API · springs · view transitions |
 | Content | Sanity 6 · Portable Text · embedded Studio |
-| Loading | Boneyard JS · route-level skeletons |
 | Quality | Vitest · Testing Library · ESLint |
 
 ---
@@ -112,19 +111,18 @@ flowchart TB
 ```
 app/
 ├── page.jsx              # Home
-├── classic/              # Earlier single-page portfolio
+├── about/                # Profile and FAQ
 ├── blog/                 # Blog index & dynamic post routes
 ├── studio/               # Sanity Studio (embedded CMS)
-├── bones/                # Boneyard snapshot target
 └── api/                  # Agent metadata & crawl rules
 
 components/
 ├── home/                 # Home page sections
+├── about/                # About page
 ├── blog/                 # Folders and posts
 └── stage/                # The second cursor, its request bar, the light switch
 lib/                      # Utilities & blog helpers
 sanity/                   # Schema, client, GROQ queries
-bones/                    # Pre-built skeleton snapshots
 public/                   # Static assets, llms.txt
 ```
 
@@ -181,7 +179,6 @@ Open [http://localhost:3000](http://localhost:3000) for the site, [http://localh
 | `npm run lint` | Run ESLint across the codebase |
 | `npm test` | Run Vitest test suite |
 | `npm run test:watch` | Run tests in watch mode |
-| `npm run bones:build` | Rebuild Boneyard snapshots *(requires dev server)* |
 | `npm run sanity` | Launch Sanity Studio standalone |
 | `npm run sanity:deploy` | Deploy Studio to Sanity hosting |
 
@@ -194,9 +191,9 @@ Open [http://localhost:3000](http://localhost:3000) for the site, [http://localh
 | Home page sections and text | `components/home/` |
 | Projects and their one-line descriptions | `lib/projects.js` |
 | Project colors, order and pictures on the home page | `components/home/project-looks.js` · `public/work/` |
-| Classic page: hero, work, experience, contact | `components/portfolio-home.jsx` |
+| Jobs, education and the questions on the about page | `lib/site.js` |
 | Blog posts | Sanity Studio at `/studio` |
-| Theme & design tokens | CSS variables in `app/globals.css` |
+| Colors, light and dark | `components/stage/stage.module.css` |
 | SEO & metadata | `app/layout.jsx` and route-level exports |
 | Agent profile data | `app/api/agent/route.js` · `public/llms.txt` |
 

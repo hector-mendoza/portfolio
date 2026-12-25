@@ -115,6 +115,9 @@ export default function Contact() {
           <Link href="/blog" className={shared.link}>
             Blog
           </Link>
+          <Link href="/about" className={shared.link}>
+            About
+          </Link>
         </ProfileLinks>
         <a href="#top" className={shared.link}>
           Back to the top

@@ -31,6 +31,8 @@ const nextConfig = {
       { source: "/light/:path*", destination: "/", permanent: true },
       { source: "/pastel", destination: "/", permanent: true },
       { source: "/pastel/:path*", destination: "/", permanent: true },
+      { source: "/classic", destination: "/", permanent: true },
+      { source: "/pp.png", destination: "/hector/profile.jpg", permanent: true },
     ];
   },
   async rewrites() {

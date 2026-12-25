@@ -1,18 +1,15 @@
-import { Outfit, JetBrains_Mono } from "next/font/google";
-import { ToasterProvider } from "@/components/toaster-provider";
-import ErrorBoundary from "@/components/error-boundary";
-import CuelumeProvider from "@/components/cuelume-provider";
-import SiteSpotlight from "@/components/site-spotlight";
+import { JetBrains_Mono, Onest } from "next/font/google";
 import JsonLd from "@/components/seo/json-ld";
 import { LIGHTS_SCRIPT } from "@/lib/lights-script";
 import { siteGraph } from "@/lib/site";
 import "./globals.css";
 
-const outfit = Outfit({
+const onest = Onest({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-onest",
 });
 
+/** For code in blog posts. */
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
@@ -68,28 +65,19 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#F7F7F5",
+  themeColor: "#e6eaee",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="mono" data-mode="light" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <JsonLd data={siteGraph()} />
         <script dangerouslySetInnerHTML={{ __html: LIGHTS_SCRIPT }} />
       </head>
-      <body
-        className={`${outfit.variable} ${jetbrainsMono.variable} font-sans antialiased`}
-      >
-        <ErrorBoundary>
-          <CuelumeProvider />
-          <ToasterProvider />
-          <SiteSpotlight />
-          {children}
-        </ErrorBoundary>
-      </body>
+      <body className={`${onest.variable} ${jetbrainsMono.variable}`}>{children}</body>
     </html>
   );
 }
