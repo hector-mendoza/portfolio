@@ -40,13 +40,6 @@ export const post = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "featured",
-      title: "Featured",
-      type: "boolean",
-      description: "Featured posts appear in the highlighted row on the blog index.",
-      initialValue: false,
-    }),
-    defineField({
       name: "category",
       title: "Category",
       type: "string",
@@ -67,18 +60,6 @@ export const post = defineType({
       type: "array",
       of: [{ type: "string" }],
       options: { layout: "tags" },
-    }),
-    defineField({
-      name: "accent",
-      title: "Accent color",
-      type: "string",
-      description: "Hex color for card accents, e.g. #E15A3D",
-      initialValue: "#E15A3D",
-      validation: (rule) =>
-        rule.regex(/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/, {
-          name: "hex color",
-          invert: false,
-        }),
     }),
     defineField({
       name: "coverImage",
