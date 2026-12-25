@@ -3,7 +3,8 @@
 import { useEffect, useImperativeHandle, useRef } from "react";
 import { isCalm } from "@/components/stage/motion";
 import { useStage } from "@/components/stage/stage-context";
-import { Crowd, PETS, Pet } from "./pets";
+import Pet from "./pet";
+import { Crowd, PETS } from "./pets";
 import styles from "./tennis-crowd.module.css";
 
 const nameOf = (id) => PETS.find((pet) => pet.id === id).name;

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, isCalm } from "@/components/stage/motion";
-import { PETS, Pet } from "./pets";
+import Pet from "./pet";
+import { PETS } from "./pets";
 import styles from "./orbit-demo.module.css";
 
 /** Orbit's states. `pose` is what the avatar package calls them, as in Orbit's own src/config.js. */
@@ -19,6 +20,12 @@ const RUN = ["working", "blocked", "working", "failed", "working", "done", "idle
 const CONFETTI = ["#e65c5c", "#f5c15d", "#8b72cf", "#3f5f8f", "#f48aab", "#fff"];
 
 const poseOf = (id) => STATES.find((state) => state.id === id).pose;
+
+async function loadCharacter(id) {
+  const response = await fetch(`/pets/${id}.json`);
+  if (!response.ok) throw new Error(`No character for ${id}`);
+  return response.json();
+}
 
 function throwConfetti(box) {
   if (isCalm()) return;
@@ -62,7 +69,7 @@ export default function OrbitDemo({ open }) {
   useEffect(() => {
     if (!open) return;
     let left = false;
-    Promise.all([import("@bible-strong/avatar-web"), fetch(`/pets/${pet.id}.json`).then((response) => response.json())])
+    Promise.all([import("@bible-strong/avatar-web"), loadCharacter(pet.id)])
       .then(([{ createAvatar }, character]) => {
         if (left) return;
         avatarRef.current = createAvatar(hostRef.current, {
@@ -105,11 +112,11 @@ export default function OrbitDemo({ open }) {
 
   return (
     <div className={styles.demo}>
-      <div className={styles.stand} onClick={() => avatarRef.current?.poke("bounce")}>
+      <button type="button" aria-label={`Poke ${pet.name}`} className={styles.stand} onClick={() => avatarRef.current?.poke("bounce")}>
         <span ref={confettiRef} aria-hidden="true" className={styles.confetti} />
         <span ref={hostRef} className={styles.host} />
         {!alive && <Pet id={pet.id} className={styles.picture} />}
-      </div>
+      </button>
       <p className={styles.line}>{STATES.find(({ id }) => id === state).line}</p>
       <div role="group" aria-label="State" className={styles.states}>
         {STATES.map(({ id }) => (

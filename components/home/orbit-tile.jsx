@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import { useStage } from "@/components/stage/stage-context";
 import { boxIn, isCalm } from "@/components/stage/motion";
-import { Crowd, PETS, Pet } from "./pets";
+import Pet from "./pet";
+import { Crowd, PETS } from "./pets";
 import styles from "./orbit-tile.module.css";
 
 const BACK_ROW = PETS.slice(0, 4);
@@ -51,8 +52,8 @@ export default function OrbitTile() {
 
   return (
     <span ref={boxRef} className={styles.box}>
-      {[BACK_ROW, FRONT_ROW].map((row, index) => (
-        <span key={index} className={styles.row}>
+      {[BACK_ROW, FRONT_ROW].map((row) => (
+        <span key={row[0].id} className={styles.row}>
           {row.map(({ id }) => (
             <Pet key={id} id={id} className={styles.pet} />
           ))}

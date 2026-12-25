@@ -31,7 +31,7 @@ Live: https://www.hectormendoza.me
 | Person, experience, education, FAQ, JSON-LD helpers | `lib/site.js` | `/`, `/about`, SEO, `/api/agent` |
 | Projects (slug, one-line description, client or own, stack) | `lib/projects.js` | `/`, `/api/agent` |
 | How a project looks on the home page (order, colors, short label, the cursor's remark) | `components/home/project-looks.js` · pictures in `public/work/` | `/` |
-| Orbit's pets (names and order) | `components/home/pets.jsx` · shapes and pictures in `public/pets/` | `/` |
+| Orbit's pets (names and order) | `components/home/pets.js` · shapes and pictures in `public/pets/` | `/` |
 | Year-by-year lines and timeline | `lib/career.js` (bars come from `lib/site.js`) | `/` |
 | Blog posts | Sanity (`sanity/schemaTypes/post.ts`) | `/blog` via `lib/blog.ts` |
 | Agent / crawler copy | `public/llms.txt` + `/api/agent` | AI crawlers |

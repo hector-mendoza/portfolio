@@ -9,6 +9,8 @@
   position: relative;
   width: min(100%, 42svh, 440px);
   aspect-ratio: 1;
+  margin-bottom: 8px;
+  border-radius: 44px;
   cursor: pointer;
 }
 

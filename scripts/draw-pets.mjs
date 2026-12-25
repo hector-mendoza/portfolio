@@ -1,7 +1,7 @@
 /**
  * Draws public/pets/<id>.svg from public/pets/<id>.json, the characters of Orbit (src/characters/ in its repository).
  * Moving nine of them live costs more time than a frame has, so the crowd on the home page switches between pictures:
- * nine directions looking up, nine looking down, and the faces in FACES. components/home/pets.jsx knows this order.
+ * nine directions looking up, nine looking down, and the faces in FACES. components/home/pets.js knows this order.
  *
  *   node scripts/draw-pets.mjs
  */
