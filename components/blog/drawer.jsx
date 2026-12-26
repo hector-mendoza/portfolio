@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { replaceQuery } from "@/lib/filter-url";
 import { flushSync } from "react-dom";
 import AskBar from "@/components/stage/ask-bar";
 import CursorView from "@/components/stage/cursor-view";
-import { animate, isCalm, isTouch } from "@/components/stage/motion";
+import { EASE_POP, animate, isCalm, isTouch } from "@/components/stage/motion";
 import ProfileLinks from "@/components/stage/profile-links";
 import SiteNav from "@/components/stage/site-nav";
 import { Ask, SectionAsks, StageContext } from "@/components/stage/stage-context";
@@ -24,7 +25,12 @@ const ALL = "All";
 /** The blog: every post is a folder in a drawer, newest at the back. */
 export default function Drawer({ folders, notice }) {
   const router = useRouter();
-  const [category, setCategory] = useState(ALL);
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const categories = useMemo(() => [ALL, ...new Set(folders.map((folder) => folder.category))], [folders]);
+  const fromUrl = searchParams.get("category");
+  const initial = fromUrl && categories.includes(fromUrl) ? fromUrl : ALL;
+  const [category, setCategory] = useState(initial);
   const [raised, setRaised] = useState(null);
   const { stage, rootRef } = useNewStage({
     welcome: WELCOME,
@@ -41,7 +47,13 @@ export default function Drawer({ folders, notice }) {
 
   const isShown = (folder) => category === ALL || folder.category === category;
   const shown = folders.filter(isShown);
-  const categories = [ALL, ...new Set(folders.map((folder) => folder.category))];
+  const at = categories.findIndex((name) => name === category);
+
+  useEffect(() => {
+    const next = searchParams.get("category");
+    const name = next && categories.includes(next) ? next : ALL;
+    setCategory(name);
+  }, [searchParams, categories]);
 
   const element = (slug) => drawerRef.current.querySelector(`[data-folder="${slug}"]`);
 
@@ -105,6 +117,7 @@ export default function Drawer({ folders, notice }) {
   function sort(next) {
     const items = [...drawerRef.current.children];
     const before = new Map(items.map((item) => [item, item.firstChild.hidden ? null : item.offsetTop]));
+    replaceQuery(router, pathname, searchParams, { category: next === ALL ? null : next });
     flushSync(() => {
       setCategory(next);
       setRaised(null);
@@ -229,7 +242,13 @@ export default function Drawer({ folders, notice }) {
         <main id="posts" data-section="" className={styles.posts}>
           <span data-dock="posts" className={`${shared.dock} ${styles.postsDock}`} />
           {folders.length > 0 && (
-            <div role="group" aria-label="Filter posts" className={styles.filters}>
+            <div
+              role="group"
+              aria-label="Filter posts"
+              className={styles.filters}
+              style={{ "--count": categories.length, "--at": at }}
+            >
+              <span aria-hidden="true" className={styles.thumb} style={{ transitionTimingFunction: EASE_POP }} />
               {categories.map((name) => (
                 <button key={name} type="button" data-filter={name} aria-pressed={name === category} onClick={() => choose(name)}>
                   {name}

@@ -92,7 +92,18 @@ html[data-lights="off"]:has(.page) {
 .links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0 28px;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  background: none;
 }
 
 /* A thick button that goes down when pressed. */

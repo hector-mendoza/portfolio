@@ -1,8 +1,10 @@
 import { JetBrains_Mono, Onest } from "next/font/google";
 import JsonLd from "@/components/seo/json-ld";
 import { LIGHTS_SCRIPT } from "@/lib/lights-script";
-import { siteGraph } from "@/lib/site";
+import { PERSON, siteGraph } from "@/lib/site";
 import "./globals.css";
+
+const siteTitle = `${PERSON.name} | ${PERSON.jobTitle}`;
 
 const onest = Onest({
   subsets: ["latin"],
@@ -17,9 +19,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   metadataBase: new URL("https://www.hectormendoza.me"),
-  title: "Hector Mendoza | Senior Software Engineer",
-  description:
-    "Senior Web Developer with 8+ years of experience specializing in Next.js, WordPress, and Shopify. Based in Morelia, Mexico.",
+  title: siteTitle,
+  description: PERSON.summary,
   keywords: [
     "Hector Mendoza",
     "Software Engineer",
@@ -39,9 +40,8 @@ export const metadata = {
     apple: "/logos/logo.svg",
   },
   openGraph: {
-    title: "Hector Mendoza | Senior Software Engineer",
-    description:
-      "Senior Web Developer with 8+ years of experience specializing in Next.js, WordPress, and Shopify. Based in Morelia, Mexico.",
+    title: siteTitle,
+    description: PERSON.summary,
     url: "https://www.hectormendoza.me",
     siteName: "Hector Mendoza",
     locale: "en_US",
@@ -57,9 +57,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hector Mendoza | Senior Software Engineer",
-    description:
-      "Senior Web Developer with 8+ years of experience specializing in Next.js, WordPress, and Shopify. Based in Morelia, Mexico.",
+    title: siteTitle,
+    description: PERSON.summary,
     images: ["/og/hector-mendoza.png"],
   },
 };

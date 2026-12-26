@@ -3,7 +3,7 @@ import JsonLd from "@/components/seo/json-ld";
 import { PERSON, SITE_URL, breadcrumbJsonLd, faqJsonLd, profilePageJsonLd } from "@/lib/site";
 
 export const metadata = {
-  title: "About Hector Mendoza | Senior Software Engineer in Morelia, Mexico",
+  title: `About ${PERSON.name} | ${PERSON.jobTitle} in ${PERSON.city}, ${PERSON.country}`,
   description: `${PERSON.summary} Experience, skills and answers to common questions.`,
   alternates: { canonical: "/about" },
   openGraph: {

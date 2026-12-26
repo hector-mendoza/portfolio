@@ -125,7 +125,6 @@
 .step[data-state="doing"] circle {
   fill: #ff4d1c;
   transform: none;
-  animation: pulse 900ms ease-in-out infinite alternate;
 }
 
 .step[data-state="done"] circle {
@@ -144,12 +143,6 @@
   from {
     transform: translateY(12px);
     opacity: 0;
-  }
-}
-
-@keyframes pulse {
-  to {
-    transform: scale(0.55);
   }
 }
 
