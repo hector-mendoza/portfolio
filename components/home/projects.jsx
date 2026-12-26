@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { replaceQuery } from "@/lib/filter-url";
 import { flushSync } from "react-dom";
 import { inWords } from "@/lib/in-words";
 import { Ask, SectionAsks, onPlainClick, useStage } from "@/components/stage/stage-context";
@@ -45,19 +47,31 @@ function TilePicture({ project, wide }) {
 }
 
 export default function Projects() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const { cursor, openProject } = useStage();
-  const [filterId, setFilterId] = useState("all");
+  const fromUrl = searchParams.get("filter");
+  const initial = FILTERS.some((item) => item.id === fromUrl) ? fromUrl : "all";
+  const [filterId, setFilterId] = useState(initial);
   const wallRef = useRef(null);
   const filtersRef = useRef(null);
   const peekTimer = useRef(null);
   const at = FILTERS.findIndex(({ id }) => id === filterId);
   const filter = FILTERS[at];
 
+  useEffect(() => {
+    const next = searchParams.get("filter");
+    const id = FILTERS.some((item) => item.id === next) ? next : "all";
+    setFilterId(id);
+  }, [searchParams]);
+
   /** Tiles that stay slide to their new place, and tiles that come back rise in. */
   function sort(id) {
     const tiles = [...wallRef.current.children];
     const wall = wallRef.current;
     const before = new Map(tiles.map((tile) => [tile, tile.offsetWidth ? boxIn(wall, tile) : null]));
+    replaceQuery(router, pathname, searchParams, { filter: id === "all" ? null : id });
     flushSync(() => setFilterId(id));
     let order = 0;
     for (const tile of tiles) {

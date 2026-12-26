@@ -15,7 +15,7 @@ const SYSTEMS = [
   { name: "the door", asking: "Telling the door", cable: "#0d7a52", jack: "80%" },
 ];
 const WHEN = "Saturday, 10 pm";
-const BUTTON = { idle: "Book it", asking: "Booking", stuck: "Waiting", done: "Again" };
+const BUTTON = { idle: "Book it", asking: "Booking", stuck: "Waiting", done: "Book again" };
 const CAUGHT = ["I saw that.", "Really?", "Again?"];
 const FIXED = ["There.", "Fixed. Again."];
 const IDLE = { phase: "idle", step: 0, answered: 0 };

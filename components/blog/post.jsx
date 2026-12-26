@@ -12,6 +12,7 @@ import { Ask, SectionAsks, StageContext } from "@/components/stage/stage-context
 import { useNewStage } from "@/components/stage/use-new-stage";
 import { readingTime, sayTime } from "@/lib/blog-folders";
 import { mailtoHref } from "@/lib/mail-draft";
+import { LinkedInIcon, XIcon } from "@/components/stage/brand-icons";
 import { PERSON } from "@/lib/site";
 import Folder, { Morph } from "./folder";
 import PostPhoto from "./post-photo";
@@ -26,8 +27,8 @@ const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home
 function shareLinks(url, title) {
   const query = (values) => new URLSearchParams(values).toString();
   return [
-    { name: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?${query({ url })}` },
-    { name: "X", href: `https://twitter.com/intent/tweet?${query({ text: title, url })}` },
+    { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?${query({ url })}`, Icon: LinkedInIcon },
+    { label: "X", href: `https://twitter.com/intent/tweet?${query({ text: title, url })}`, Icon: XIcon },
   ];
 }
 
@@ -51,7 +52,6 @@ export default function Post({ folder, photo, next, url, children }) {
   const nextTimer = useRef(null);
   const [reading, setReading] = useState(false);
   const [nextUp, setNextUp] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [canShare, setCanShare] = useState(false);
 
   useEffect(() => setCanShare(typeof navigator.share === "function"), []);
@@ -130,7 +130,6 @@ export default function Post({ folder, photo, next, url, children }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(url);
-      setCopied(true);
       cursor.say("Copied. Paste it somewhere nice.");
     } catch {
       cursor.say("I'm not allowed to copy here. It's in the address bar.");
@@ -201,18 +200,22 @@ export default function Post({ folder, photo, next, url, children }) {
                       </a>
                     </div>
                     <div className={styles.share}>
-                      <span>Share</span>
-                      {shareLinks(url, title).map(({ name, href }) => (
-                        <a key={name} href={href} target="_blank" rel="noopener noreferrer" className={shared.link}>
-                          {name}
+                      {shareLinks(url, title).map(({ label, href, Icon }) => (
+                        <a
+                          key={label}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`${shared.link} ${styles.shareBrand}`}
+                          aria-label={`Share on ${label}`}
+                          title={`Share on ${label}`}
+                        >
+                          <Icon />
                         </a>
                       ))}
-                      <button type="button" className={shared.link} onClick={copy}>
-                        <span aria-live="polite">{copied ? "Link copied" : "Copy the link"}</span>
-                      </button>
                       {canShare && (
                         <button type="button" className={shared.link} onClick={share}>
-                          More
+                          Share
                         </button>
                       )}
                     </div>

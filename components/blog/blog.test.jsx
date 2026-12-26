@@ -7,7 +7,11 @@ import Post from "./post";
 import PostBody from "./post-body";
 import { scheduleWords } from "./read-along";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+  usePathname: () => "/blog",
+  useSearchParams: () => new URLSearchParams(),
+}));
 
 afterEach(cleanup);
 

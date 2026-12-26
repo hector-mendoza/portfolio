@@ -18,10 +18,6 @@
   text-wrap: balance;
 }
 
-.text p {
-  max-width: 25em;
-}
-
 .text .hint {
   margin-top: 14px;
   font-weight: 600;

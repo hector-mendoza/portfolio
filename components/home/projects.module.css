@@ -180,7 +180,7 @@
   border-radius: 50%;
   background: #fff;
   color: #14181d;
-  transform: scale(0);
+  transform: scale(0.92);
   transition: transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
@@ -194,7 +194,13 @@
 }
 
 .tile:is(:hover, :focus-visible) .arrow {
-  transform: none;
+  transform: scale(1);
+}
+
+@media (hover: none) {
+  .arrow {
+    transform: scale(1);
+  }
 }
 
 .tile:is(:hover, :focus-visible) .file {

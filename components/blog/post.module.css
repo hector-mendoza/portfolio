@@ -59,7 +59,6 @@
 
 .title {
   width: fit-content;
-  max-width: 14.5em;
   font-size: clamp(36px, 5.2vw, 78px);
   line-height: 0.98;
   font-weight: 700;
@@ -154,13 +153,18 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 20px;
+  gap: 0 12px;
   font-weight: 600;
 }
 
-.share > span {
-  font-weight: 500;
-  opacity: 0.75;
+.shareBrand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  background: none;
 }
 
 .textDock {

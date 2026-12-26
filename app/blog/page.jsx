@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Drawer from "@/components/blog/drawer";
 import { getPosts } from "@/lib/blog";
 import { toFolders } from "@/lib/blog-folders";
@@ -11,5 +12,9 @@ export default async function BlogPage() {
     ? "Nothing is published yet."
     : "It isn't connected to Sanity here. Add the project ID and dataset to .env.local.";
 
-  return <Drawer folders={folders} notice={folders.length ? undefined : notice} />;
+  return (
+    <Suspense>
+      <Drawer folders={folders} notice={folders.length ? undefined : notice} />
+    </Suspense>
+  );
 }

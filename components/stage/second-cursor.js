@@ -1,4 +1,4 @@
-import { boxIn, clamp, isCalm } from "./motion";
+import { boxIn, clamp, isCalm, isSmall } from "./motion";
 
 /** Thrown into a running task when the visitor takes over. */
 const STOPPED = Symbol("stopped");
@@ -41,7 +41,8 @@ export class SecondCursor {
     parts.body.hidden = false;
     const start = this.dock("top");
     this.place(start.x, start.y);
-    this.hush();
+    if (isSmall()) this.show({ quiet: true });
+    else this.hush();
   }
 
   detach() {

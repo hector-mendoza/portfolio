@@ -15,7 +15,6 @@
 }
 
 .lead {
-  max-width: 34em;
   margin-top: 22px;
   padding: 0 var(--gutter);
   font-size: clamp(20px, 1.75vw, 25px);
@@ -41,29 +40,51 @@
 }
 
 .filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0 var(--gutter);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin: 0 var(--gutter);
+  padding: 5px;
+  border-radius: 30px;
+  background: var(--card);
   font-weight: 600;
 }
 
 .filters button {
+  position: relative;
+  z-index: 1;
   min-height: 46px;
-  padding: 0 18px;
+  padding: 0 clamp(12px, 2vw, 18px);
   border-radius: 25px;
-  background: var(--card);
-  transition: background 200ms, color 200ms;
+  transition: color 200ms;
 }
 
 .filters button[aria-pressed="true"] {
-  background: #14181d;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
   color: #fff;
 }
 
-:global(html[data-lights="off"]) .filters button[aria-pressed="true"] {
+.thumb {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  bottom: 5px;
+  width: calc((100% - 10px) / var(--count));
+  border-radius: 25px;
+  background: #14181d;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 420ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  pointer-events: none;
+}
+
+:global(html[data-lights="off"]) .thumb {
   background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(16 24 34 / 0.12);
+}
+
+:global(html[data-lights="off"]) .filters button[aria-pressed="true"] {
   color: #14181d;
 }
 
@@ -110,6 +131,13 @@
   gap: 6px 40px;
   font-size: 19px;
   font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filters button,
+  .thumb {
+    transition: none;
+  }
 }
 
 @media (max-width: 899px) {

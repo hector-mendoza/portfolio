@@ -9,7 +9,11 @@ import { projects } from "@/lib/projects";
 import { safeHref } from "@/lib/safe-href";
 import { EDUCATION, EXPERIENCE, FAQ, PERSON } from "@/lib/site";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+  usePathname: () => "/",
+  useSearchParams: () => new URLSearchParams(),
+}));
 
 afterEach(cleanup);
 
