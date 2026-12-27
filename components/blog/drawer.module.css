@@ -51,13 +51,6 @@
   border-radius: 30px;
   background: var(--card);
   font-weight: 600;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-.filters::-webkit-scrollbar {
-  display: none;
 }
 
 .filters button {
@@ -163,6 +156,20 @@
   .postsDock {
     left: 62%;
     top: 58px;
+  }
+
+  .filters {
+    width: calc(100% - 2 * var(--gutter));
+    grid-auto-columns: unset;
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  }
+
+  .filters button {
+    min-height: 40px;
+    padding: 0 clamp(2px, 1vw, 8px);
+    font-size: clamp(10px, 2.65vw, 14px);
+    letter-spacing: -0.02em;
+    text-align: center;
   }
 }
 

@@ -263,7 +263,13 @@ export default function Drawer({ folders, notice }) {
         <main id="posts" data-section="" className={styles.posts}>
           <span data-dock="posts" className={`${shared.dock} ${styles.postsDock}`} />
           {folders.length > 0 && (
-            <div ref={filtersRef} role="group" aria-label="Filter posts" className={styles.filters}>
+            <div
+              ref={filtersRef}
+              role="group"
+              aria-label="Filter posts"
+              className={styles.filters}
+              style={{ "--count": categories.length }}
+            >
               <span aria-hidden="true" className={styles.thumb} style={{ transitionTimingFunction: EASE_POP }} />
               {categories.map((name) => (
                 <button key={name} type="button" data-filter={name} aria-pressed={name === category} onClick={() => choose(name)}>
