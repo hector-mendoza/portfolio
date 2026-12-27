@@ -15,11 +15,11 @@ vi.mock("next/navigation", () => ({
 
 afterEach(cleanup);
 
-const posts = ["newest", "middle", "oldest"].map((slug, index) => ({
+const posts = ["newest", "middle", "oldest", "eng"].map((slug, index) => ({
   _id: slug,
-  title: `The ${slug} post`,
+  title: `The ${slug === "eng" ? "engineering" : slug} post`,
   slug,
-  category: index === 1 ? "Design" : "Notes",
+  category: index === 1 ? "Design" : index === 3 ? "Engineering" : "Notes",
   tags: ["linkedin"],
   description: "",
   publishedAt: `2026-07-${20 - index}T12:00:00Z`,
@@ -34,7 +34,7 @@ describe("the drawer", () => {
       expect(screen.getByRole("link", { name: new RegExp(title) })).toHaveAttribute("href", `/blog/${slug}`);
     }
     const filters = within(screen.getByRole("group", { name: "Filter posts" })).getAllByRole("button");
-    expect(filters.map((button) => button.textContent)).toEqual(["All", "Notes", "Design"]);
+    expect(filters.map((button) => button.textContent)).toEqual(["All", "Notes", "Design", "Engineering"]);
   });
 
   it("says so when there is nothing in it", () => {
