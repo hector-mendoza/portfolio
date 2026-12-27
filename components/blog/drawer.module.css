@@ -42,7 +42,8 @@
 .filters {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
   width: fit-content;
   max-width: calc(100% - 2 * var(--gutter));
   margin: 0 var(--gutter);
@@ -58,6 +59,7 @@
   min-height: 46px;
   padding: 0 clamp(12px, 2vw, 18px);
   border-radius: 25px;
+  white-space: nowrap;
   transition: color 200ms;
 }
 
@@ -67,15 +69,17 @@
 
 .thumb {
   position: absolute;
-  left: 5px;
+  left: 0;
   top: 5px;
   bottom: 5px;
-  width: calc((100% - 10px) / var(--count));
+  width: var(--thumb-w, 0);
   border-radius: 25px;
   background: #14181d;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
-  transform: translateX(calc(var(--at) * 100%));
-  transition: transform 420ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  transform: translateX(var(--thumb-x, 5px));
+  transition:
+    transform 420ms cubic-bezier(0.3, 1.5, 0.5, 1),
+    width 420ms cubic-bezier(0.3, 1.5, 0.5, 1);
   pointer-events: none;
 }
 
@@ -152,6 +156,20 @@
   .postsDock {
     left: 62%;
     top: 58px;
+  }
+
+  .filters {
+    width: calc(100% - 2 * var(--gutter));
+    grid-auto-columns: unset;
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  }
+
+  .filters button {
+    min-height: 40px;
+    padding: 0 clamp(2px, 1vw, 8px);
+    font-size: clamp(10px, 2.65vw, 14px);
+    letter-spacing: -0.02em;
+    text-align: center;
   }
 }
 

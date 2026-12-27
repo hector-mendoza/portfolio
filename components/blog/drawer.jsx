@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { replaceQuery } from "@/lib/filter-url";
 import { flushSync } from "react-dom";
 import AskBar from "@/components/stage/ask-bar";
@@ -42,12 +42,33 @@ export default function Drawer({ folders, notice }) {
   });
   const { cursor } = stage;
   const drawerRef = useRef(null);
+  const filtersRef = useRef(null);
   const pullTimer = useRef(null);
   const lastPick = useRef(null);
 
   const isShown = (folder) => category === ALL || folder.category === category;
   const shown = folders.filter(isShown);
-  const at = categories.findIndex((name) => name === category);
+  useLayoutEffect(() => {
+    const root = filtersRef.current;
+    if (!root) return;
+
+    const placeThumb = () => {
+      const button = root.querySelector(`[data-filter="${category}"]`);
+      if (!button) return;
+      root.style.setProperty("--thumb-x", `${button.offsetLeft}px`);
+      root.style.setProperty("--thumb-w", `${button.offsetWidth}px`);
+    };
+
+    placeThumb();
+    const watch = new ResizeObserver(placeThumb);
+    watch.observe(root);
+    for (const button of root.querySelectorAll("button")) watch.observe(button);
+    window.addEventListener("resize", placeThumb);
+    return () => {
+      watch.disconnect();
+      window.removeEventListener("resize", placeThumb);
+    };
+  }, [category, categories]);
 
   useEffect(() => {
     const next = searchParams.get("category");
@@ -243,10 +264,11 @@ export default function Drawer({ folders, notice }) {
           <span data-dock="posts" className={`${shared.dock} ${styles.postsDock}`} />
           {folders.length > 0 && (
             <div
+              ref={filtersRef}
               role="group"
               aria-label="Filter posts"
               className={styles.filters}
-              style={{ "--count": categories.length, "--at": at }}
+              style={{ "--count": categories.length }}
             >
               <span aria-hidden="true" className={styles.thumb} style={{ transitionTimingFunction: EASE_POP }} />
               {categories.map((name) => (
