@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { replaceQuery } from "@/lib/filter-url";
+import { matchesFilter, queryChoice, replaceQuery } from "@/lib/filter-url";
 import { flushSync } from "react-dom";
 import AskBar from "@/components/stage/ask-bar";
 import CursorView from "@/components/stage/cursor-view";
@@ -28,9 +28,7 @@ export default function Drawer({ folders, notice }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const categories = useMemo(() => [ALL, ...new Set(folders.map((folder) => folder.category))], [folders]);
-  const fromUrl = searchParams.get("category");
-  const initial = fromUrl && categories.includes(fromUrl) ? fromUrl : ALL;
-  const [category, setCategory] = useState(initial);
+  const [category, setCategory] = useState(() => queryChoice(searchParams, "category", categories, ALL));
   const [raised, setRaised] = useState(null);
   const { stage, rootRef } = useNewStage({
     welcome: WELCOME,
@@ -46,7 +44,7 @@ export default function Drawer({ folders, notice }) {
   const pullTimer = useRef(null);
   const lastPick = useRef(null);
 
-  const isShown = (folder) => category === ALL || folder.category === category;
+  const isShown = (folder) => matchesFilter(folder.category, category, ALL);
   const shown = folders.filter(isShown);
   useLayoutEffect(() => {
     const root = filtersRef.current;
@@ -71,9 +69,7 @@ export default function Drawer({ folders, notice }) {
   }, [category, categories]);
 
   useEffect(() => {
-    const next = searchParams.get("category");
-    const name = next && categories.includes(next) ? next : ALL;
-    setCategory(name);
+    setCategory(queryChoice(searchParams, "category", categories, ALL));
   }, [searchParams, categories]);
 
   const element = (slug) => drawerRef.current.querySelector(`[data-folder="${slug}"]`);
@@ -160,7 +156,7 @@ export default function Drawer({ folders, notice }) {
     if (next === category) return;
     dropPhotos(drawerRef.current);
     sort(next);
-    const list = folders.filter((folder) => next === ALL || folder.category === next);
+    const list = folders.filter((folder) => matchesFilter(folder.category, next, ALL));
     const seconds = list.reduce((sum, folder) => sum + folder.seconds, 0);
     cursor.say(next === ALL ? "Everything back in." : `${inWords(list.length)} of those. ${sayTime(seconds)} in total.`);
   }
