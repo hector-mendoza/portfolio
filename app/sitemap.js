@@ -1,8 +1,8 @@
 import { getPostSlugs } from "@/lib/blog";
-import { SITE_UPDATED } from "@/lib/site";
+import { SITE_URL, SITE_UPDATED } from "@/lib/site";
 
 export default async function sitemap() {
-  const base = "https://www.hectormendoza.me";
+  const base = SITE_URL;
   const posts = await getPostSlugs();
 
   return [
