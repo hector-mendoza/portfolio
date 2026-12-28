@@ -25,6 +25,8 @@ export default function OrbitTile() {
     let timer = 0;
 
     const look = () => {
+      // A filter has just hidden the tile, and the observer below has not noticed yet.
+      if (!box.offsetParent) return;
       const { left, top } = box.getBoundingClientRect();
       if (pointer && performance.now() - pointer.time < BORED_AFTER) return crowd.lookAt(pointer.x - left, pointer.y - top);
       const { x, y } = boxIn(box.closest("[data-stage]"), box);

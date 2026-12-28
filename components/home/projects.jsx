@@ -1,10 +1,11 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 import { replaceQuery } from "@/lib/filter-url";
 import { flushSync } from "react-dom";
 import { inWords } from "@/lib/in-words";
+import FilterFromAddress from "@/components/stage/filter-from-address";
 import { Ask, SectionAsks, onPlainClick, useStage } from "@/components/stage/stage-context";
 import { EASE_POP, animate, boxIn, isCalm } from "@/components/stage/motion";
 import { findProject, homeProjects } from "./project-looks";
@@ -18,6 +19,7 @@ const FILTERS = [
   { id: "client", label: "Clients", line: "The ones with invoices.", shows: (project) => Boolean(project.client) },
   { id: "mine", label: "Mine", line: "The ones without invoices.", shows: (project) => !project.client },
 ];
+const FILTER_IDS = FILTERS.map(({ id }) => id);
 
 const clientCount = homeProjects.filter((project) => project.client).length;
 const FAVORITE = "agent-ready";
@@ -48,30 +50,20 @@ function TilePicture({ project, wide }) {
 
 export default function Projects() {
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
   const { cursor, openProject } = useStage();
-  const fromUrl = searchParams.get("filter");
-  const initial = FILTERS.some((item) => item.id === fromUrl) ? fromUrl : "all";
-  const [filterId, setFilterId] = useState(initial);
+  const [filterId, setFilterId] = useState("all");
   const wallRef = useRef(null);
   const filtersRef = useRef(null);
   const peekTimer = useRef(null);
   const at = FILTERS.findIndex(({ id }) => id === filterId);
   const filter = FILTERS[at];
 
-  useEffect(() => {
-    const next = searchParams.get("filter");
-    const id = FILTERS.some((item) => item.id === next) ? next : "all";
-    setFilterId(id);
-  }, [searchParams]);
-
   /** Tiles that stay slide to their new place, and tiles that come back rise in. */
   function sort(id) {
     const tiles = [...wallRef.current.children];
     const wall = wallRef.current;
     const before = new Map(tiles.map((tile) => [tile, tile.offsetWidth ? boxIn(wall, tile) : null]));
-    replaceQuery(router, pathname, searchParams, { filter: id === "all" ? null : id });
+    replaceQuery(router, { filter: id === "all" ? null : id });
     flushSync(() => setFilterId(id));
     let order = 0;
     for (const tile of tiles) {
@@ -138,6 +130,7 @@ export default function Projects() {
 
   return (
     <section id="projects" data-section="" className={`${shared.section} ${styles.section}`}>
+      <FilterFromAddress name="filter" options={FILTER_IDS} onRead={setFilterId} />
       <span data-dock="projects" className={`${shared.dock} ${styles.dock}`} />
       <div className={styles.head}>
         <h2 className={`${shared.title} ${styles.title}`}>
