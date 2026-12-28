@@ -21,7 +21,7 @@ Live: https://www.hectormendoza.me
 | Framework | Next.js 16 (App Router) · React 19 |
 | Styling | CSS modules · colors and shared pieces in `components/stage/stage.module.css` · Tailwind CSS 4 for its reset only |
 | Motion | Web Animations API and springs in `components/stage/motion.js` · React `<ViewTransition>` |
-| CMS | Sanity 6 · `next-sanity` · embedded Studio at `/studio` |
+| CMS | Sanity 7 · `next-sanity` · embedded Studio at `/studio` |
 | Tests | Vitest · Testing Library |
 
 ## Source of truth (do not duplicate)
@@ -79,7 +79,6 @@ Every page except the Studio is built on `components/stage/`.
 npm install
 cp .env.local.example .env.local   # optional Sanity
 npm run dev                        # http://localhost:3000
-npm run lint
 npm test
 npm run build
 ```
