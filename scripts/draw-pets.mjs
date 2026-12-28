@@ -1,7 +1,7 @@
 /**
  * Draws public/pets/<id>.svg from public/pets/<id>.json, the characters of Orbit (src/characters/ in its repository).
  * Moving nine of them live costs more time than a frame has, so the crowd on the home page switches between pictures:
- * nine directions looking up, nine looking down, and the faces in FACES. components/home/pets.js knows this order.
+ * nine directions looking up, nine looking down, and the faces in FACES. lib/pet-sheet.js owns this order.
  *
  *   node scripts/draw-pets.mjs
  */
@@ -17,10 +17,11 @@ import {
   setEngineLookAt,
   setEngineState,
 } from "@bible-strong/avatar-core";
+import { PET_CELL, PET_DIRECTIONS, PET_FACES, PET_SHEET_HEIGHT, PET_SHEET_WIDTH } from "../lib/pet-sheet.js";
 
-const DIRECTIONS = 9;
-const FACES = ["happy", "surprised", "sad", "asleep"];
-const CELL = 340;
+const DIRECTIONS = PET_DIRECTIONS;
+const FACES = PET_FACES;
+const CELL = PET_CELL;
 /** How far an outline may be from the real one, in units of the drawing. */
 const TOLERANCE = 0.6;
 const FRAME = 1 / 60;
@@ -148,7 +149,7 @@ function drawSheet(character) {
   const cells = rows.flatMap((row, y) =>
     row.map((picture, x) => `<g transform="translate(${(x + 0.5) * CELL} ${(y + 0.5) * CELL})">${picture}</g>`),
   );
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${DIRECTIONS * CELL} ${rows.length * CELL}">${cells.join("")}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PET_SHEET_WIDTH} ${PET_SHEET_HEIGHT}">${cells.join("")}</svg>\n`;
 }
 
 for (const file of fs.readdirSync(folder).filter((name) => name.endsWith(".json"))) {

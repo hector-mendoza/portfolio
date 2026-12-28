@@ -1,4 +1,5 @@
 import { animate, clamp, isCalm } from "@/components/stage/motion";
+import { PET_DIRECTIONS, PET_FACES } from "@/lib/pet-sheet";
 
 /** The nine characters of Orbit. Each has a picture sheet and its shape in public/pets/, see scripts/draw-pets.mjs. */
 export const PETS = [
@@ -14,8 +15,8 @@ export const PETS = [
 ];
 
 /** The columns of a sheet: directions from left to right in the first two rows, faces in the last. */
-const DIRECTIONS = 9;
-export const FACES = ["happy", "surprised", "sad", "asleep"];
+const DIRECTIONS = PET_DIRECTIONS;
+export const FACES = PET_FACES;
 
 /** Pets that look the same way and react together. `box` is the element around them that `lookAt` measures from. */
 export class Crowd {
