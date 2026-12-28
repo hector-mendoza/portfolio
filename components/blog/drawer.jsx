@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { matchesFilter, queryChoice, replaceQuery } from "@/lib/filter-url";
+import { matchesFilter, replaceQuery } from "@/lib/filter-url";
 import { flushSync } from "react-dom";
 import AskBar from "@/components/stage/ask-bar";
 import CursorView from "@/components/stage/cursor-view";
+import FilterFromAddress from "@/components/stage/filter-from-address";
 import { EASE_POP, animate, isCalm, isTouch } from "@/components/stage/motion";
 import ProfileLinks from "@/components/stage/profile-links";
 import SiteNav from "@/components/stage/site-nav";
@@ -25,10 +26,8 @@ const ALL = "All";
 /** The blog: every post is a folder in a drawer, newest at the back. */
 export default function Drawer({ folders, notice }) {
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
   const categories = useMemo(() => [ALL, ...new Set(folders.map((folder) => folder.category))], [folders]);
-  const [category, setCategory] = useState(() => queryChoice(searchParams, "category", categories, ALL));
+  const [category, setCategory] = useState(ALL);
   const [raised, setRaised] = useState(null);
   const { stage, rootRef } = useNewStage({
     welcome: WELCOME,
@@ -55,6 +54,10 @@ export default function Drawer({ folders, notice }) {
       if (!button) return;
       root.style.setProperty("--thumb-x", `${button.offsetLeft}px`);
       root.style.setProperty("--thumb-w", `${button.offsetWidth}px`);
+      if ("placed" in root.dataset) return;
+      // The first time it is there at once: reading its size applies the new one before it may slide.
+      void root.firstElementChild.offsetWidth;
+      root.dataset.placed = "";
     };
 
     placeThumb();
@@ -67,10 +70,6 @@ export default function Drawer({ folders, notice }) {
       window.removeEventListener("resize", placeThumb);
     };
   }, [category, categories]);
-
-  useEffect(() => {
-    setCategory(queryChoice(searchParams, "category", categories, ALL));
-  }, [searchParams, categories]);
 
   const element = (slug) => drawerRef.current.querySelector(`[data-folder="${slug}"]`);
 
@@ -134,7 +133,7 @@ export default function Drawer({ folders, notice }) {
   function sort(next) {
     const items = [...drawerRef.current.children];
     const before = new Map(items.map((item) => [item, item.firstChild.hidden ? null : item.offsetTop]));
-    replaceQuery(router, pathname, searchParams, { category: next === ALL ? null : next });
+    replaceQuery(router, { category: next === ALL ? null : next });
     flushSync(() => {
       setCategory(next);
       setRaised(null);
@@ -233,6 +232,7 @@ export default function Drawer({ folders, notice }) {
   return (
     <StageContext value={stage}>
       <div ref={rootRef} className={shared.page} data-stage="" data-blog="">
+        <FilterFromAddress name="category" options={categories} onRead={setCategory} />
         <section id="top" data-section="" className={styles.top}>
           <SiteNav />
           <h1 className={styles.title}>
