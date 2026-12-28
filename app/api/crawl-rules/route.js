@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/lib/site";
+
 export const runtime = "edge";
 
 const ROBOTS_TXT = `User-agent: *
@@ -45,8 +47,8 @@ Allow: /
 
 Content-Signal: ai-train=no, search=yes, ai-input=yes
 
-Sitemap: https://www.hectormendoza.me/sitemap.xml
-Host: https://www.hectormendoza.me
+Sitemap: ${SITE_URL}/sitemap.xml
+Host: ${SITE_URL}
 `;
 
 export function GET() {
