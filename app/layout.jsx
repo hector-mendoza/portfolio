@@ -1,7 +1,7 @@
 import { JetBrains_Mono, Onest } from "next/font/google";
 import JsonLd from "@/components/seo/json-ld";
 import { LIGHTS_SCRIPT } from "@/lib/lights-script";
-import { PERSON, siteGraph } from "@/lib/site";
+import { PERSON, SITE_URL, siteGraph } from "@/lib/site";
 import "./globals.css";
 
 const siteTitle = `${PERSON.name} | ${PERSON.jobTitle}`;
@@ -18,11 +18,11 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://www.hectormendoza.me"),
+  metadataBase: new URL(SITE_URL),
   title: siteTitle,
   description: PERSON.summary,
   keywords: [
-    "Hector Mendoza",
+    PERSON.name,
     "Software Engineer",
     "Web Developer",
     "Next.js",
@@ -31,8 +31,8 @@ export const metadata = {
     "Shopify",
   ],
   alternates: { canonical: "/" },
-  authors: [{ name: "Hector Mendoza", url: "https://www.hectormendoza.me/about" }],
-  creator: "Hector Mendoza",
+  authors: [{ name: PERSON.name, url: `${SITE_URL}/about` }],
+  creator: PERSON.name,
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   icons: {
     icon: "/logos/logo.svg",
@@ -42,8 +42,8 @@ export const metadata = {
   openGraph: {
     title: siteTitle,
     description: PERSON.summary,
-    url: "https://www.hectormendoza.me",
-    siteName: "Hector Mendoza",
+    url: SITE_URL,
+    siteName: PERSON.name,
     locale: "en_US",
     type: "website",
     images: [
@@ -51,7 +51,7 @@ export const metadata = {
         url: "/og/hector-mendoza.png",
         width: 1200,
         height: 630,
-        alt: "Hector Mendoza, software engineer in Morelia, Mexico",
+        alt: `${PERSON.name}, software engineer in Morelia, Mexico`,
       },
     ],
   },

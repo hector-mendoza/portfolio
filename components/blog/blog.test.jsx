@@ -2,6 +2,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { toFolders } from "@/lib/blog-folders";
+import { PERSON, SITE_URL } from "@/lib/site";
 import Drawer from "./drawer";
 import Post from "./post";
 import PostBody from "./post-body";
@@ -48,7 +49,7 @@ describe("the drawer", () => {
 describe("a post", () => {
   it("leads back to its folder, on to the next post, and to an email about it", () => {
     render(
-      <Post folder={folders[1]} photo={null} next={folders[2]} url="https://www.hectormendoza.me/blog/middle">
+      <Post folder={folders[1]} photo={null} next={folders[2]} url={`${SITE_URL}/blog/middle`}>
         <p>What do you use?</p>
       </Post>,
     );
@@ -56,7 +57,7 @@ describe("a post", () => {
     expect(screen.getByRole("link", { name: /The oldest post/ })).toHaveAttribute("href", "/blog/oldest");
     expect(screen.getByRole("link", { name: "Answer by email" })).toHaveAttribute(
       "href",
-      "mailto:hey@hectormendoza.me?subject=Re%3A%20The%20middle%20post",
+      `mailto:${PERSON.email}?subject=Re%3A%20The%20middle%20post`,
     );
     expect(screen.getByText("That question was for you.")).toBeInTheDocument();
     expect(screen.queryByText("linkedin")).toBeNull();

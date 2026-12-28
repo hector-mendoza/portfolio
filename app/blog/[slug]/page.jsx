@@ -4,7 +4,7 @@ import PostBody from "@/components/blog/post-body";
 import JsonLd from "@/components/seo/json-ld";
 import { getPostBySlug, getPostSlugs, getPosts } from "@/lib/blog";
 import { toFolders } from "@/lib/blog-folders";
-import { articleJsonLd } from "@/lib/site";
+import { PERSON, SITE_URL, articleJsonLd } from "@/lib/site";
 import { urlForImage } from "@/sanity/lib/image";
 
 export const revalidate = 60;
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
   const post = await getPostBySlug(slug);
 
   if (!post) {
-    return { title: "Post not found | Hector Mendoza" };
+    return { title: `Post not found | ${PERSON.name}` };
   }
 
   const coverImage = post.coverImage
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
     : undefined;
 
   return {
-    title: `${post.title} | Hector Mendoza`,
+    title: `${post.title} | ${PERSON.name}`,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
     twitter: { card: "summary_large_image", title: post.title, description: post.description, ...(coverImage ? { images: [coverImage] } : {}) },
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
       description: post.description,
       type: "article",
       publishedTime: post.publishedAt,
-      url: `https://www.hectormendoza.me/blog/${post.slug}`,
+      url: `${SITE_URL}/blog/${post.slug}`,
       ...(coverImage ? { images: [{ url: coverImage, width: 1200, height: 630, alt: post.title }] } : {}),
     },
   };
@@ -68,7 +68,7 @@ export default async function BlogPostPage({ params }) {
   return (
     <>
       <JsonLd data={articleJsonLd({ ...post, image: large ?? undefined })} />
-      <Post folder={folder} photo={photo} next={next} url={`https://www.hectormendoza.me/blog/${post.slug}`}>
+      <Post folder={folder} photo={photo} next={next} url={`${SITE_URL}/blog/${post.slug}`}>
         <PostBody value={post.body} />
       </Post>
     </>
