@@ -93,6 +93,7 @@ npm run preview                    # the site in the Workers runtime
 - Pages are prerendered and served from the KV namespace `NEXT_INC_CACHE_KV`. The blog's `revalidate` runs through the Durable Object queue `NEXT_CACHE_DO_QUEUE`.
 - The adapter is OpenNext and not vinext, because vinext does not animate `<ViewTransition>`, which the blog needs.
 - Do not set `runtime = "edge"` on a route: the adapter can't build it.
+- For up to a minute after a deploy, the new page can ask an old version of the Worker for its files and get 404. `lib/fresh-files-script.js` then reloads the page, at most three times. OpenNext's skew protection does not cover this: the old version does not know the new one.
 - `/studio` renders only in the browser. Rendering it on the server puts Sanity in the Worker and doubles its size.
 - Files in `public/` and `/_next/static` never reach Next.js, so `headers()` in `next.config.mjs` does not apply to them. Theirs are in `public/_headers`.
 

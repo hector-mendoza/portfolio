@@ -1,5 +1,6 @@
 import { JetBrains_Mono, Onest } from "next/font/google";
 import JsonLd from "@/components/seo/json-ld";
+import { FRESH_FILES_SCRIPT } from "@/lib/fresh-files-script";
 import { LIGHTS_SCRIPT } from "@/lib/lights-script";
 import { PERSON, SITE_URL, siteGraph, socialMetadata } from "@/lib/site";
 import "./globals.css";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }) {
       <head>
         <JsonLd data={siteGraph()} />
         <script dangerouslySetInnerHTML={{ __html: LIGHTS_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: FRESH_FILES_SCRIPT }} />
       </head>
       <body className={`${onest.variable} ${jetbrainsMono.variable}`}>{children}</body>
     </html>
