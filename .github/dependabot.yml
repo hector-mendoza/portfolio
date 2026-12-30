@@ -1,7 +1,5 @@
 # https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 #
-# Slack: .github/workflows/dependabot-slack.yml — SLACK_WEBHOOK_URL in Dependabot secrets (never commit URLs)
-#
 # Sanity packages and motion/framer-motion share peer ranges, so majors have to
 # land together. Those groups include major updates and stay manual.
 # Other minor/patch updates stay grouped so they can auto-merge.

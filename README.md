@@ -101,8 +101,8 @@ flowchart TB
 | Framework | Next.js 16 · React 19 · App Router |
 | Styling | CSS modules · Onest & JetBrains Mono · Tailwind CSS 4 for its reset |
 | Motion | Web Animations API · springs · view transitions |
-| Content | Sanity 6 · Portable Text · embedded Studio |
-| Quality | Vitest · Testing Library · ESLint |
+| Content | Sanity 7 · Portable Text · embedded Studio |
+| Quality | Vitest · Testing Library |
 
 ---
 
@@ -132,14 +132,13 @@ public/                   # Static assets, llms.txt
 
 ### Prerequisites
 
-- **Node.js** 20+
-- **npm** 10+
+- **Node.js** 24, with the npm that comes with it
 - A [Sanity](https://www.sanity.io/manage) project *(optional — the home page runs without CMS credentials)*
 
 ### Installation
 
 ```bash
-git clone https://github.com/hectormendoza/portfolio.git
+git clone https://github.com/hector-mendoza/portfolio.git
 cd portfolio
 npm install
 ```
@@ -157,7 +156,7 @@ cp .env.local.example .env.local
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity project identifier |
 | `NEXT_PUBLIC_SANITY_DATASET` | Dataset name (default: `production`) |
 | `NEXT_PUBLIC_SANITY_API_VERSION` | API version date |
-| `SANITY_API_READ_TOKEN` | Optional — enables draft preview |
+| `SANITY_API_READ_TOKEN` | Not used yet. Reserved for a draft preview, server-side only |
 
 ### Development
 
@@ -176,7 +175,6 @@ Open [http://localhost:3000](http://localhost:3000) for the site, [http://localh
 | `npm run dev` | Start the development server |
 | `npm run build` | Create a production build |
 | `npm run start` | Serve the production build |
-| `npm run lint` | Run ESLint across the codebase |
 | `npm test` | Run Vitest test suite |
 | `npm run test:watch` | Run tests in watch mode |
 | `npm run sanity` | Launch Sanity Studio standalone |
