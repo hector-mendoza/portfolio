@@ -3,9 +3,12 @@
   background: none;
 }
 
+/* Fills the screen and takes no room. Sticky, because contrast checkers don't see a fixed one behind the text. */
 .backdrop {
-  position: fixed;
-  inset: 0;
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  margin-bottom: -100lvh;
   background: var(--folder);
 }
 
