@@ -49,12 +49,13 @@ export default function AskBar() {
   const pillRef = useRef(null);
   const lastWidth = useRef(0);
 
-  // The requests rise into place, and the bar stretches or shrinks to fit them.
+  // The requests rise into place, and the bar stretches or shrinks to fit them. The first time it is there at its full
+  // width: stretching would count as the page shifting while it loads.
   useLayoutEffect(() => {
+    if (!askSlot) return;
     const pill = pillRef.current;
     const before = lastWidth.current;
     lastWidth.current = pill.offsetWidth;
-    if (!askSlot) return;
     if (before && Math.abs(before - pill.offsetWidth) > 3) {
       animate(pill, { width: [`${before}px`, `${pill.offsetWidth}px`] }, { duration: 420, easing: EASE_OUT });
     }
