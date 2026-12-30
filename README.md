@@ -80,7 +80,7 @@ flowchart TB
 
   subgraph Next["Next.js 16 App Router"]
     RSC["React Server Components"]
-    Edge["Edge API Routes"]
+    Edge["API Routes"]
   end
 
   subgraph CMS["Sanity"]
@@ -102,6 +102,7 @@ flowchart TB
 | Styling | CSS modules · Onest & JetBrains Mono · Tailwind CSS 4 for its reset |
 | Motion | Web Animations API · springs · view transitions |
 | Content | Sanity 7 · Portable Text · embedded Studio |
+| Hosting | Cloudflare Workers · OpenNext |
 | Quality | Vitest · Testing Library |
 
 ---
@@ -175,6 +176,9 @@ Open [http://localhost:3000](http://localhost:3000) for the site, [http://localh
 | `npm run dev` | Start the development server |
 | `npm run build` | Create a production build |
 | `npm run start` | Serve the production build |
+| `npm run preview` | Build and serve the site in the Workers runtime |
+| `npm run build:worker` | Build the Worker without serving it |
+| `npm run deploy` | Deploy the built Worker to Cloudflare |
 | `npm test` | Run Vitest test suite |
 | `npm run test:watch` | Run tests in watch mode |
 | `npm run sanity` | Launch Sanity Studio standalone |
