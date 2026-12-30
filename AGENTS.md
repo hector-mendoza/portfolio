@@ -22,6 +22,7 @@ Live: https://www.hectormendoza.me
 | Styling | CSS modules · colors and shared pieces in `components/stage/stage.module.css` · Tailwind CSS 4 for its reset only |
 | Motion | Web Animations API and springs in `components/stage/motion.js` · React `<ViewTransition>` |
 | CMS | Sanity 7 · `next-sanity` · embedded Studio at `/studio` |
+| Hosting | Cloudflare Workers through `@opennextjs/cloudflare` |
 | Tests | Vitest · Testing Library |
 
 ## Source of truth (do not duplicate)
@@ -83,7 +84,17 @@ cp .env.local.example .env.local   # optional Sanity
 npm run dev                        # http://localhost:3000
 npm test
 npm run build
+npm run preview                    # the site in the Workers runtime
 ```
+
+## Hosting
+
+- `wrangler.jsonc` describes the Worker, `open-next.config.ts` how Next.js runs on it. `npm run preview` builds and serves the site in the Workers runtime. Use it to check anything that depends on hosting.
+- Pages are prerendered and served from the KV namespace `NEXT_INC_CACHE_KV`. The blog's `revalidate` runs through the Durable Object queue `NEXT_CACHE_DO_QUEUE`.
+- The adapter is OpenNext and not vinext, because vinext does not animate `<ViewTransition>`, which the blog needs.
+- Do not set `runtime = "edge"` on a route: the adapter can't build it.
+- `/studio` renders only in the browser. Rendering it on the server puts Sanity in the Worker and doubles its size.
+- Files in `public/` and `/_next/static` never reach Next.js, so `headers()` in `next.config.mjs` does not apply to them. Theirs are in `public/_headers`.
 
 ## Environment
 

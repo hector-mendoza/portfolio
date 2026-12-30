@@ -1,6 +1,6 @@
 import { SITE_URL } from "@/lib/site";
 
-export const runtime = "edge";
+export const dynamic = "force-static";
 
 /**
  * One group for everyone, AI crawlers included. A crawler with a group of its own ignores this one, so naming one
