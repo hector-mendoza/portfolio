@@ -2,13 +2,13 @@
 
 What this site chooses when two good things conflict. Use them with `/design-principles`.
 
-**Every principle here is proposed.** They were drafted from the repository on 2026-12-28 and Hector has not confirmed any of them. To confirm one, Hector changes its status to `confirmed` with the date. After that it changes only when Hector agrees to a proposed revision.
+Hector confirmed all of them on 2026-12-29. A confirmed principle changes only when Hector agrees to a proposed revision. A new one starts as `proposed`, and becomes `confirmed` with the date when Hector says so.
 
 The sources are decisions that were merged. Coding agents wrote most of those pull request texts, so a merge shows that Hector accepted the decision, not that the wording is Hector's.
 
 ## 1. The visitor is in charge
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 The site may show, suggest and play, but anything the visitor does wins at once.
 
@@ -17,7 +17,7 @@ The site may show, suggest and play, but anything the visitor does wins at once.
 
 ## 2. Personality over neutrality
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 The site has a voice and things to play with, and they are about Hector. When a plain, familiar pattern and a more personal one both work, take the personal one.
 
@@ -26,7 +26,7 @@ The site has a voice and things to play with, and they are about Hector. When a 
 
 ## 3. The page works without the effect
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 Every effect sits on a page that is complete without it: without motion, a mouse, JavaScript, Sanity or an extra package.
 
@@ -35,7 +35,7 @@ Every effect sits on a page that is complete without it: without motion, a mouse
 
 ## 4. One home for each fact, guarded by a test
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 A fact lives in one file and everything else reads it. Where a copy can't be avoided, a test fails when it drifts. A written rule alone doesn't count.
 
@@ -44,7 +44,7 @@ A fact lives in one file and everything else reads it. Where a copy can't be avo
 
 ## 5. Replace, don't keep
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 When something new takes over, the old version leaves in full: code, styles, assets and packages. Its public addresses redirect.
 
@@ -53,7 +53,7 @@ When something new takes over, the old version leaves in full: code, styles, ass
 
 ## 6. True and exact over impressive
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 Say what is so, in the words that fit exactly, and leave out what can't be stood behind.
 
@@ -62,7 +62,7 @@ Say what is so, in the words that fit exactly, and leave out what can't be stood
 
 ## 7. Machines read what people see
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 Search engines and AI agents get the same facts as visitors, from the same sources. Nothing is written only for them and hidden from people.
 
@@ -71,7 +71,7 @@ Search engines and AI agents get the same facts as visitors, from the same sourc
 
 ## 8. Heavy things only where they are the point
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 Load and run the expensive version only where the visitor is looking at it. Everywhere else, use a cheap stand-in that looks right.
 
@@ -80,7 +80,7 @@ Load and run the expensive version only where the visitor is looking at it. Ever
 
 ## 9. Judge the rendered page
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 Whether something works is decided on a production build in a real browser, at phone and desktop sizes. Say what was not checked.
 

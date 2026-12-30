@@ -2,7 +2,7 @@
 
 How we know the site is doing its job, as a whole and part by part. Use them with `/project-goals`.
 
-**Every goal here is proposed.** They were drafted from the repository on 2026-12-28 and Hector has not confirmed any of them. To confirm one, Hector changes its status to `confirmed` with the date. Cutoffs marked † are suggestions that no document or pull request had set.
+Hector confirmed all of them on 2026-12-29. A confirmed goal or check changes only when Hector agrees to a proposed revision. A new one starts as `proposed`, and becomes `confirmed` with the date when Hector says so. Cutoffs marked † were first set here, not in an earlier document or pull request.
 
 ## How to run the checks
 
@@ -20,7 +20,7 @@ SITE=http://localhost:3000   # in a second terminal
 
 ## Whole project
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 **Goal:** anyone who opens the site can find out who Hector is, see the work and get in touch.
 
@@ -36,7 +36,7 @@ Sources: `AGENTS.md` (project pages are in the server HTML), #189 (one `h1` per 
 
 ## Second cursor (`components/stage/`)
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 **Goal:** it does what it is asked, in view, and never gets in the way.
 
@@ -51,7 +51,7 @@ Sources: `AGENTS.md` (The second cursor; accessibility), #237.
 
 ## Home page (`components/home/`)
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 **Goal:** every project can be seen, opened and shared, and an email to Hector is one request away.
 
@@ -67,7 +67,7 @@ Sources: `AGENTS.md` (Home page), #102 (contact form removed), #237 ("Nothing is
 
 ## Orbit's pets (`public/pets/`, `components/home/`)
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 **Goal:** the pets are fun to watch without slowing the page down.
 
@@ -81,7 +81,7 @@ Sources: `AGENTS.md` (Home page), #239, #244.
 
 ## About (`components/about/`)
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 **Goal:** the plain answer to "who is this?", for people and for crawlers.
 
@@ -95,7 +95,7 @@ Sources: `AGENTS.md` (Routes), #189, #238.
 
 ## Blog (`components/blog/`, `lib/blog*.ts`)
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 **Goal:** every published post can be found and read, and the reading time shown is true.
 
@@ -111,7 +111,7 @@ Sources: `AGENTS.md` (Blog; Environment), #237, #241.
 
 ## Studio and content model (`sanity/`, `/studio`)
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 **Goal:** Hector can publish a post without touching code, and nobody else finds the way in.
 
@@ -126,7 +126,7 @@ Sources: `AGENTS.md` (Security rules), `app/blog/page.jsx` (`revalidate = 60`), 
 
 ## Agents, crawlers and search (`/api/agent`, `llms.txt`, `lib/site.js`)
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 **Goal:** a machine gets the same true facts as a visitor.
 
@@ -144,7 +144,7 @@ Sources: `AGENTS.md` (Source of truth), #189, #213, #214.
 
 ## Security
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 **Goal:** nothing from the CMS or the outside runs code here, and no secret leaves the repo.
 
@@ -161,7 +161,7 @@ Sources: `AGENTS.md` (Security rules), `next.config.mjs`, #204.
 
 ## Code health and updates
 
-Status: proposed
+Status: confirmed 2026-12-29
 
 **Goal:** the repository holds only what the site uses, and stays current without surprises.
 
