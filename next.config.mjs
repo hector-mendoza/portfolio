@@ -26,6 +26,12 @@ const nextConfig = {
   transpilePackages: ["sanity", "@sanity/vision", "@sanity/code-input"],
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "hectormendoza.me" }],
+        destination: "https://www.hectormendoza.me/:path*",
+        permanent: true,
+      },
       { source: "/theme/:path*", destination: "/", permanent: true },
       { source: "/light", destination: "/", permanent: true },
       { source: "/light/:path*", destination: "/", permanent: true },
@@ -50,6 +56,12 @@ const nextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        // The Worker's own address shows the same pages. Search engines should only list www.
+        source: "/:path*",
+        has: [{ type: "host", value: "(.*)\\.workers\\.dev" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
       {
         source: "/",

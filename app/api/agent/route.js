@@ -6,7 +6,7 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-export const runtime = "edge";
+export const dynamic = "force-static";
 
 const payload = {
   schema: "https://schema.org/Person",
