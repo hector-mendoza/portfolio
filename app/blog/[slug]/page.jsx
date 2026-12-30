@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 import Post from "@/components/blog/post";
 import PostBody from "@/components/blog/post-body";
 import JsonLd from "@/components/seo/json-ld";
-import { getPostBySlug, getPostSlugs, getPosts } from "@/lib/blog";
+import { getPostBySlug, getPostSlugs, getPosts, lastChanged } from "@/lib/blog";
 import { toFolders } from "@/lib/blog-folders";
-import { PERSON, SITE_URL, articleJsonLd } from "@/lib/site";
+import { PERSON, SITE_URL, articleJsonLd, breadcrumbJsonLd, socialMetadata } from "@/lib/site";
 import { urlForImage } from "@/sanity/lib/image";
 
 export const revalidate = 60;
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
   const post = await getPostBySlug(slug);
 
   if (!post) {
-    return { title: `Post not found | ${PERSON.name}` };
+    return {}; // not-found.jsx has its own.
   }
 
   const coverImage = post.coverImage
@@ -30,15 +30,16 @@ export async function generateMetadata({ params }) {
     title: `${post.title} | ${PERSON.name}`,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
-    twitter: { card: "summary_large_image", title: post.title, description: post.description, ...(coverImage ? { images: [coverImage] } : {}) },
-    openGraph: {
+    ...socialMetadata({
       title: post.title,
       description: post.description,
+      path: `/blog/${post.slug}`,
       type: "article",
+      ...(coverImage ? { image: { url: coverImage, width: 1200, height: 630, alt: post.title } } : {}),
       publishedTime: post.publishedAt,
-      url: `${SITE_URL}/blog/${post.slug}`,
-      ...(coverImage ? { images: [{ url: coverImage, width: 1200, height: 630, alt: post.title }] } : {}),
-    },
+      modifiedTime: lastChanged(post),
+      authors: [`${SITE_URL}/about`],
+    }),
   };
 }
 
@@ -67,7 +68,14 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <>
-      <JsonLd data={articleJsonLd({ ...post, image: large ?? undefined })} />
+      <JsonLd data={articleJsonLd({ ...post, updatedAt: lastChanged(post), image: large ?? undefined })} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", url: SITE_URL },
+          { name: "Blog", url: `${SITE_URL}/blog` },
+          { name: post.title, url: `${SITE_URL}/blog/${post.slug}` },
+        ])}
+      />
       <Post folder={folder} photo={photo} next={next} url={`${SITE_URL}/blog/${post.slug}`}>
         <PostBody value={post.body} />
       </Post>

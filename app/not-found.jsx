@@ -1,7 +1,9 @@
 import DeadEnd from "@/components/stage/dead-end";
+import { NOT_FOUND_METADATA, PERSON } from "@/lib/site";
 
 export const metadata = {
-  title: "Page not found | Hector Mendoza",
+  ...NOT_FOUND_METADATA,
+  title: `Page not found | ${PERSON.name}`,
 };
 
 export default function NotFound() {

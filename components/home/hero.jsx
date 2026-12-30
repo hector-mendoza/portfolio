@@ -20,7 +20,7 @@ const WINDOWS = [
   { slug: "vibe-theme", left: 4.9, top: 50.9, width: 29.9, tilt: 1.8, phone: { left: 8, top: 62 } },
 ];
 
-const FORMAL = `I lead web integrations at ${PERSON.employer}. I also build websites for people I like.`;
+const FORMAL = `I'm a software engineer in ${PERSON.city}, ${PERSON.country}. I lead web integrations at ${PERSON.employer}, and I build websites for people I like.`;
 const PLAIN = "I get booking systems to talk to websites. If I do it well, nobody notices.";
 
 export default function Hero() {

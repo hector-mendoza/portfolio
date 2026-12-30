@@ -24,7 +24,7 @@ const ARRIVALS = {
 };
 
 /** The face Hector makes at each question in lib/site.js. */
-const FACES = { who: "grin", work: "sweat", stack: "think", place: "bored", available: "grin", school: "eek" };
+const FACES = { who: "grin", work: "sweat", built: "eek", stack: "think", place: "bored", available: "grin", school: "eek" };
 const POKES = [
   { mood: "eek", line: "Please don't poke Hector." },
   { mood: "sweat", line: "That tickles, apparently." },
