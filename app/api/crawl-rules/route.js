@@ -2,53 +2,16 @@ import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
+/**
+ * One group for everyone, AI crawlers included. A crawler with a group of its own ignores this one, so naming one
+ * here without repeating the rules would open the Studio to it.
+ */
 const ROBOTS_TXT = `User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
 Disallow: /studio
 
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Amazonbot
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-Content-Signal: ai-train=no, search=yes, ai-input=yes
-
 Sitemap: ${SITE_URL}/sitemap.xml
-Host: ${SITE_URL}
 `;
 
 export function GET() {

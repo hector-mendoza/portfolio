@@ -9,6 +9,7 @@ export const postsQuery = groq`
     description,
     category,
     publishedAt,
+    "updatedAt": _updatedAt,
     coverImage,
     "text": pt::text(body)
   }
@@ -17,7 +18,8 @@ export const postsQuery = groq`
 export const postSlugsQuery = groq`
   *[_type == "post" && defined(slug.current)] {
     "slug": slug.current,
-    publishedAt
+    publishedAt,
+    "updatedAt": _updatedAt
   }
 `;
 
@@ -30,6 +32,7 @@ export const postBySlugQuery = groq`
     description,
     category,
     publishedAt,
+    "updatedAt": _updatedAt,
     coverImage,
     body,
     "text": pt::text(body)

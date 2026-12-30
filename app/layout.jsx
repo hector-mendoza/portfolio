@@ -1,10 +1,10 @@
 import { JetBrains_Mono, Onest } from "next/font/google";
 import JsonLd from "@/components/seo/json-ld";
 import { LIGHTS_SCRIPT } from "@/lib/lights-script";
-import { PERSON, SITE_URL, siteGraph } from "@/lib/site";
+import { PERSON, SITE_URL, siteGraph, socialMetadata } from "@/lib/site";
 import "./globals.css";
 
-const siteTitle = `${PERSON.name} | ${PERSON.jobTitle}`;
+const siteTitle = `${PERSON.name} | ${PERSON.occupation} in ${PERSON.city}, ${PERSON.country}`;
 
 const onest = Onest({
   subsets: ["latin"],
@@ -39,28 +39,7 @@ export const metadata = {
     shortcut: "/logos/logo.svg",
     apple: "/logos/logo.svg",
   },
-  openGraph: {
-    title: siteTitle,
-    description: PERSON.summary,
-    url: SITE_URL,
-    siteName: PERSON.name,
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/og/hector-mendoza.png",
-        width: 1200,
-        height: 630,
-        alt: `${PERSON.name}, software engineer in Morelia, Mexico`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteTitle,
-    description: PERSON.summary,
-    images: ["/og/hector-mendoza.png"],
-  },
+  ...socialMetadata({ title: siteTitle, description: PERSON.summary, path: "/" }),
 };
 
 export const viewport = {

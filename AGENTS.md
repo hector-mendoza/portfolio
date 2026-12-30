@@ -39,6 +39,8 @@ Live: https://www.hectormendoza.me
 
 `public/llms.txt` repeats experience, education and email from `lib/site.js` and the projects from `lib/projects.js`. `lib/profile-sources.test.jsx` fails when it drifts.
 
+What a page says about itself in search and when it is shared: `title`, `description` and `alternates.canonical` in the page, the rest from `socialMetadata()` in `lib/site.js`. `lib/search-metadata.test.js` checks it, together with the sitemap and `robots.txt`.
+
 ## Routes
 
 | Path | Role |

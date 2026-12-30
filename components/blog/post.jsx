@@ -175,6 +175,11 @@ export default function Post({ folder, photo, next, url, children }) {
                       {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
                       <p className={styles.facts}>
                         {category}, {date}
+                        <br />
+                        by{" "}
+                        <Link href="/about" rel="author" className={shared.link}>
+                          {PERSON.name}
+                        </Link>
                         <span data-dock="top" className={`${shared.dock} ${styles.factsDock}`} />
                       </p>
                     </div>

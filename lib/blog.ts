@@ -9,6 +9,8 @@ export type BlogPost = {
   description: string;
   category: string;
   publishedAt: string;
+  /** When Sanity last saved it. */
+  updatedAt?: string;
   coverImage?: {
     asset?: { _ref: string };
     alt?: string;
@@ -17,6 +19,11 @@ export type BlogPost = {
   /** The body as plain text. */
   text?: string;
 };
+
+/** A post written ahead of its date was last changed when it came out, not when it was saved. */
+export function lastChanged({ publishedAt, updatedAt }: Pick<BlogPost, "publishedAt" | "updatedAt">): string {
+  return updatedAt && new Date(updatedAt) > new Date(publishedAt) ? updatedAt : publishedAt;
+}
 
 export async function getPosts(): Promise<BlogPost[]> {
   if (!client) {
@@ -30,7 +37,7 @@ export async function getPosts(): Promise<BlogPost[]> {
   }
 }
 
-export async function getPostSlugs(): Promise<{ slug: string; publishedAt: string }[]> {
+export async function getPostSlugs(): Promise<Pick<BlogPost, "slug" | "publishedAt" | "updatedAt">[]> {
   if (!client) {
     return [];
   }

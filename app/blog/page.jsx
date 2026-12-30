@@ -1,6 +1,8 @@
 import Drawer from "@/components/blog/drawer";
+import JsonLd from "@/components/seo/json-ld";
 import { getPosts } from "@/lib/blog";
 import { toFolders } from "@/lib/blog-folders";
+import { SITE_URL, breadcrumbJsonLd } from "@/lib/site";
 import { isSanityConfigured } from "@/sanity/env";
 
 export const revalidate = 60;
@@ -11,5 +13,15 @@ export default async function BlogPage() {
     ? "Nothing is published yet."
     : "It isn't connected to Sanity here. Add the project ID and dataset to .env.local.";
 
-  return <Drawer folders={folders} notice={folders.length ? undefined : notice} />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", url: SITE_URL },
+          { name: "Blog", url: `${SITE_URL}/blog` },
+        ])}
+      />
+      <Drawer folders={folders} notice={folders.length ? undefined : notice} />
+    </>
+  );
 }
