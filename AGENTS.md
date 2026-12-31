@@ -94,7 +94,7 @@ npm run preview                    # the site in the Workers runtime
 - The adapter is OpenNext and not vinext, because vinext does not animate `<ViewTransition>`, which the blog needs.
 - Do not set `runtime = "edge"` on a route: the adapter can't build it.
 - For up to a minute after a deploy, the new page can ask an old version of the Worker for its files and get 404. `lib/fresh-files-script.js` then reloads the page, at most three times. OpenNext's skew protection does not cover this: the old version does not know the new one.
-- `/studio` renders only in the browser. Rendering it on the server puts Sanity in the Worker and doubles its size.
+- `/studio` renders only in the browser. Only `studio.jsx` may import `next-sanity/studio`: the same import in the layout or the page puts Sanity in the Worker and triples its size.
 - Files in `public/` and `/_next/static` never reach Next.js, so `headers()` in `next.config.mjs` does not apply to them. Theirs are in `public/_headers`.
 
 ## Environment
